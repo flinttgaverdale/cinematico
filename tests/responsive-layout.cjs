@@ -29,9 +29,33 @@ async function overflow(page,where){
  assert.ok(d.htmlWidth<=d.width+1&&d.bodyWidth<=d.width+1,
    where+' horizontal document overflow '+JSON.stringify(d));
 }
+async function checkSafeAreas(browser){
+ for(const {viewport,insets} of [
+  {viewport:{width:412,height:915},insets:{top:40,right:0,bottom:24,left:0}},
+  {viewport:{width:915,height:412},insets:{top:0,right:24,bottom:0,left:40}},
+ ]){
+  const page=await browser.newPage({viewport,isMobile:true,hasTouch:true});
+  try{
+   const session=await page.context().newCDPSession(page);
+   await session.send('Emulation.setSafeAreaInsetsOverride',{insets});
+   for(const path of ['','actualizar.html']){
+    await page.goto(new URL(path,BASE).href,{waitUntil:'domcontentloaded'});
+    const padding=await page.locator('.shell').evaluate(el=>{
+     const style=getComputedStyle(el);
+     return ['top','right','bottom','left'].map(side=>parseFloat(style.getPropertyValue('padding-'+side)));
+    });
+    const gutter=viewport.width<680?viewport.width*.062:40;
+    const expected=[22+insets.top,gutter+insets.right,28+insets.bottom,gutter+insets.left];
+    assert.ok(padding.every((value,i)=>Math.abs(value-expected[i])<1),'The browser adds the insets once: '+padding);
+    await overflow(page,'Browser safe area '+viewport.width+' '+path);
+   }
+  }finally{await page.close();}
+ }
+}
 (async()=>{
  const browser=await chromium.launch({headless:true});
  try{
+  await checkSafeAreas(browser);
   const viewports=[320,360,375,390,412,430,768,1024,1440,1920].map(width=>({width,height:850}));
   viewports.push({width:844,height:390},{width:400,height:340},{width:390,height:844,fontScale:1.25},
    {width:320,height:780,fontScale:1.5},{width:430,height:932,fontScale:1.5});
@@ -46,8 +70,13 @@ async function overflow(page,where){
    },fontScale);
    await page.evaluate(()=>document.fonts.ready);
    const gutter=await page.locator('.shell').evaluate(el=>parseFloat(getComputedStyle(el).paddingLeft));
-   const expectedGutter=Math.max(20,Math.min(width*.062,40));
+   const expectedGutter=Math.max(20,Math.min(width*.062,width<680?26:40));
    assert.ok(Math.abs(gutter-expectedGutter)<=1,'Fluid outer gutter: '+width+' => '+gutter);
+   const breathingRoom=await page.locator('.shell').evaluate(el=>{
+     const style=getComputedStyle(el);
+     return {top:parseFloat(style.paddingTop),bottom:parseFloat(style.paddingBottom)};
+   });
+   assert.deepEqual(breathingRoom,{top:22,bottom:28},'Visual gutters stay independent of text scaling');
    await check(page,'.simple-create',gutter,width,'Create');
    await check(page,'.workspace-switch',gutter,width,'Workspace switch');
    await check(page,'#simpleChords',gutter,width,'Progression input');
@@ -63,10 +92,12 @@ async function overflow(page,where){
    assert.ok(brand.size>=18*fontScale-1&&brand.size<=21*fontScale+1&&brand.weight<=600,'Light compact wordmark');
    assert.ok((await page.locator('.top').boundingBox()).height<=52*fontScale+2,'Compact header');
    assert.equal(await page.locator('#simpleExplore').evaluate(el=>getComputedStyle(el).backgroundColor),'rgb(235, 236, 233)','Ivory main action');
-   const color=selector=>page.locator(selector).first().evaluate(el=>getComputedStyle(el).color);
+   const color=(selector,property='color')=>page.locator(selector).first().evaluate((el,key)=>getComputedStyle(el)[key],property);
    assert.equal(await color('#simpleIntentTitle'),'rgb(217, 175, 123)','Intention uses amber');
    assert.equal(await color('.simple-intent-pills button[aria-pressed="true"]'),'rgb(217, 175, 123)','Selected intention uses amber');
    assert.equal(await color('label[for="simpleReference"]'),'rgb(179, 163, 210)','Reference uses lavender');
+   assert.equal(await color('.simple-intent-pills button[aria-pressed="true"]','backgroundColor'),'rgb(53, 45, 36)','Selected intention has an amber surface');
+   assert.equal(await color('.simple-reference-fields > :has(#simpleReference)','backgroundColor'),'rgb(45, 40, 55)','Reference has a lavender surface');
 
    for(const button of await page.locator('.simple-intent-pills button').all()) assert.ok((await button.boundingBox()).height>=48,'Intent target reaches 48px');
    assert.ok((await page.locator('#simpleExplore').boundingBox()).height>=48,'Primary action reaches 48px');
@@ -103,6 +134,8 @@ async function overflow(page,where){
    await page.locator('#simpleExplore').click();
    assert.equal(await page.locator('.simple-path').count(),3,'Three musical routes still appear');
    assert.equal(await color('.simple-results-intro h3'),'rgb(161, 195, 180)','Proposals use sage');
+   assert.equal(await color('.simple-results-intro','borderInlineStartColor'),'rgb(161, 195, 180)','The proposal section has a sage edge');
+   assert.equal(await color('.simple-chips .new'),'rgb(235, 236, 233)','Chord notation stays ivory');
    await check(page,'.simple-path',gutter,width,'Route cards');
    await overflow(page,'Suggestions '+width);
    await page.locator('#simpleReference').selectOption('horner');
@@ -168,7 +201,10 @@ async function overflow(page,where){
    assert.equal(await page.locator('#studioGuide').count(),0,'Advanced study should start with the area chooser');
    await overflow(page,'Advanced home '+width);
    for(const mode of ['chords','inspire','tools']){
-     await page.locator('[data-study-open="'+mode+'"]').click();
+     const modeButton='[data-study-open="'+mode+'"]';
+     await page.locator(modeButton).click();
+     assert.equal(await color(modeButton,'backgroundColor'),mode==='inspire'?'rgb(45, 40, 55)':'rgb(38, 49, 58)',
+       'The selected advanced mode uses its semantic surface');
      if(mode==='chords'&&width<=430){
        await page.locator('#studyVoicesDetails > summary').click();
        await page.locator('#labLockDetails > summary').click();
