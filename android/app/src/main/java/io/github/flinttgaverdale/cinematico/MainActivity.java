@@ -1,16 +1,18 @@
 package io.github.flinttgaverdale.cinematico;
 
 import android.app.Activity;
+import android.graphics.Insets;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
+import android.view.WindowInsets;
 import android.webkit.WebChromeClient;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebResourceResponse;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
-import android.view.WindowInsets;
+import android.widget.FrameLayout;
 import androidx.webkit.WebViewAssetLoader;
 
 /**
@@ -26,18 +28,24 @@ public final class MainActivity extends Activity {
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
+        FrameLayout viewport = new FrameLayout(this);
+        viewport.setBackgroundColor(0xFF18191B);
         webView = new WebView(this);
         webView.setBackgroundColor(0xFF18191B);
-        setContentView(webView);
+        viewport.addView(webView, new FrameLayout.LayoutParams(
+                FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT));
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
-            webView.setOnApplyWindowInsetsListener((view, insets) -> {
-                android.graphics.Insets edge = insets.getInsets(
-                        WindowInsets.Type.systemBars() | WindowInsets.Type.displayCutout() | WindowInsets.Type.ime());
+            getWindow().setDecorFitsSystemWindows(false);
+            // Fit the actual WebView bounds. The web shell adds its own visual gutter.
+            viewport.setOnApplyWindowInsetsListener((view, insets) -> {
+                Insets edge = insets.getInsets(WindowInsets.Type.systemBars()
+                        | WindowInsets.Type.displayCutout() | WindowInsets.Type.ime());
                 view.setPadding(edge.left, edge.top, edge.right, edge.bottom);
                 return WindowInsets.CONSUMED;
             });
         }
+        setContentView(viewport);
 
         final WebSettings settings = webView.getSettings();
         settings.setUseWideViewPort(true);
