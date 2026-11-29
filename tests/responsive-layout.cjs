@@ -79,6 +79,9 @@ async function checkSafeAreas(browser){
    assert.deepEqual(breathingRoom,{top:22,bottom:28},'Visual gutters stay independent of text scaling');
    await check(page,'.simple-create',gutter,width,'Create');
    await check(page,'.workspace-switch',gutter,width,'Workspace switch');
+   assert.equal(await page.locator('.workspace-tabs button').count(),4,'Four persistent workspace tabs');
+   assert.equal(await page.locator('[data-study-open]:visible').count(),3,'All advanced areas accessible directly from Create');
+   assert.equal(await page.locator('.workspace-tabs [aria-pressed="true"]').count(),1,'Only one workspace selected');
    await check(page,'#simpleChords',gutter,width,'Progression input');
    const form=await page.locator('#simpleChords').evaluate(el=>{
     const style=getComputedStyle(el);
@@ -239,7 +242,10 @@ async function checkSafeAreas(browser){
    for(const mode of ['chords','inspire','tools']){
      const modeButton='[data-study-open="'+mode+'"]';
      await page.locator(modeButton).click();
-     assert.equal(await color(modeButton,'backgroundColor'),mode==='inspire'?'rgb(45, 40, 55)':'rgb(38, 49, 58)',
+     assert.equal(await page.locator('.workspace-tabs [aria-pressed="true"]').count(),1);
+     assert.ok(await page.locator('#workspaceExplore').isVisible(),'Create remains accessible');
+     assert.equal(await page.locator('#areaHeading').innerText(),({chords:'Mis acordes',inspire:'Inspiración',tools:'Herramientas'})[mode]);
+     assert.equal(await color(modeButton,'backgroundColor'),mode==='inspire'?'rgb(45, 40, 55)':mode==='tools'?'rgb(37, 49, 45)':'rgb(38, 49, 58)',
        'The selected advanced mode uses its semantic surface');
      if(mode==='chords'&&width<=430){
        await page.locator('#studyVoicesDetails > summary').click();
@@ -359,7 +365,6 @@ async function checkSafeAreas(browser){
      await page.mouse.move(0,0);
      await page.evaluate(()=>{document.activeElement?.blur();scrollTo(0,0)});
      await capture(page,`${width}x${height}-text${fontScale}-${mode}`);
-     await page.locator('#workspaceAdvanced').click();
    }
    assert.deepEqual(errors,[],'Runtime errors at '+width+': '+errors.join('; '));
    await page.close();
