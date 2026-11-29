@@ -164,10 +164,12 @@ const BASE = process.env.CINEMATICO_TEST_URL || 'http://127.0.0.1:4173/';
       assert.equal(await page.locator('[data-quick-intent][aria-pressed="true"]').count(),0,'Custom nuance is not misrepresented by one of four presets');
       // Direct navigation must carry unsent edits into advanced mode.
       await page.locator('#simpleChords').fill('Dm G7 C');
-      await page.locator('#workspaceAdvanced').click();
+      await page.locator('#workspaceExplore').click();
+      assert.equal(await page.locator('#simpleChords').inputValue(),'Dm G7 C','Clicking the current tab preserves unsent chords');
+      await page.locator('[data-study-open="chords"]').click();
       assert.equal(await page.locator('#userChords').inputValue(), 'Dm G7 C');
-      assert.equal(await page.locator('body').getAttribute('data-study'),'home','Ordinary access returns to area selection');
-      assert.ok(!await page.locator('#userChords').isVisible(),'Synced unsent progression remains hidden until selected');
+      assert.equal(await page.locator('body').getAttribute('data-study'),'chords','Direct navigation opens the selected area');
+      assert.ok(await page.locator('#userChords').isVisible(),'Synced unsent progression is ready for editing');
       assert.notEqual(await page.evaluate(()=>document.activeElement.id),'userChords','No automatic focus after sync');
       await page.locator('[data-study-open="chords"]').click();
       assert.ok(await page.locator('#userChords').isVisible(),'Progression editor opens only on request');

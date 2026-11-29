@@ -51,7 +51,7 @@ const BASE=process.env.CINEMATICO_TEST_URL||'http://127.0.0.1:4173/';
   await page.waitForFunction(()=>document.querySelector('#status').textContent.includes('Comprueba la conexión'));
   assert.ok(await page.locator('#update').isEnabled(),'A network failure should allow a retry');
   await page.getByRole('link',{name:'Abrir el estudio'}).click();
-  assert.ok(await page.locator('#workspaceAdvanced').isVisible(),'The update screen can return to the cached studio');
+  assert.ok(await page.locator('#workspaceExplore').isVisible(),'The update screen can return to the cached studio');
   assert.deepEqual(failures,[],'No errors during offline navigation');
   await ctx.close();
   console.log('PASS Android-size PWA offline: cached HTML, engine and fonts, 3 proposals, piano playback and reference navigation');

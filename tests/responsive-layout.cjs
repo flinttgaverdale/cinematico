@@ -79,6 +79,9 @@ async function checkSafeAreas(browser){
    assert.deepEqual(breathingRoom,{top:22,bottom:28},'Visual gutters stay independent of text scaling');
    await check(page,'.simple-create',gutter,width,'Create');
    await check(page,'.workspace-switch',gutter,width,'Workspace switch');
+   assert.equal(await page.locator('.workspace-tabs button').count(),4,'Four persistent workspace tabs');
+   assert.equal(await page.locator('[data-study-open]:visible').count(),3,'All advanced areas accessible directly from Create');
+   assert.equal(await page.locator('.workspace-tabs [aria-pressed="true"]').count(),1,'Only one workspace selected');
    await check(page,'#simpleChords',gutter,width,'Progression input');
    const form=await page.locator('#simpleChords').evaluate(el=>{
     const style=getComputedStyle(el);
@@ -86,12 +89,16 @@ async function checkSafeAreas(browser){
    });
    assert.match(form.font,/^Inter\b/,'The progression keeps the chord typeface');
    assert.equal(form.weight,'500');
-   assert.ok(form.size>=21*fontScale-1&&form.size<=24*fontScale+1,'Compact chord typography respects text enlargement');
+   assert.ok(form.size>=23*fontScale-1&&form.size<=28*fontScale+1,'Prominent chord typography respects text enlargement');
    assert.ok(form.height>=48,'Progression display retains 48px target');
    const brand=await page.locator('.brand h1').evaluate(el=>({size:parseFloat(getComputedStyle(el).fontSize),weight:Number(getComputedStyle(el).fontWeight)}));
-   assert.ok(brand.size>=18*fontScale-1&&brand.size<=21*fontScale+1&&brand.weight<=600,'Light compact wordmark');
-   assert.ok((await page.locator('.top').boundingBox()).height<=52*fontScale+2,'Compact header');
-   assert.equal(await page.locator('#simpleExplore').evaluate(el=>getComputedStyle(el).backgroundColor),'rgb(235, 236, 233)','Ivory main action');
+   assert.ok(brand.size>=20*fontScale-1&&brand.size<=26*fontScale+1&&brand.weight===700,'The wordmark has a bold display hierarchy');
+   assert.ok((await page.locator('.brand').boundingBox()).height<=52*fontScale+2,'The brand row stays compact');
+   for(const tab of await page.locator('.workspace-tabs button').all()){
+    const target=await tab.boundingBox();
+    assert.ok(Math.min(target.width,target.height)>=48,'Workspace navigation keeps a 48px target');
+   }
+   assert.equal(await page.locator('#simpleExplore').evaluate(el=>getComputedStyle(el).backgroundColor),'rgb(255, 153, 79)','Orange primary action');
    const color=(selector,property='color')=>page.locator(selector).first().evaluate((el,key)=>getComputedStyle(el)[key],property);
    assert.equal(await color('#simpleIntentTitle'),'rgb(217, 175, 123)','Intention uses amber');
    assert.equal(await color('.simple-intent-pills button[aria-pressed="true"]'),'rgb(217, 175, 123)','Selected intention uses amber');
@@ -143,8 +150,27 @@ async function checkSafeAreas(browser){
    await page.locator('#simpleExplore').click();
    assert.equal(await page.locator('.simple-path').count(),3);
    await check(page,'#simpleReference',gutter,width,'Composer selection');
-   assert.ok(await page.locator('.simple-path').first().locator('.simple-chips').evaluate(el=>getComputedStyle(el).backgroundColor==='rgba(0, 0, 0, 0)'),'Proposals are flat, not boxed');
+   assert.ok(await page.locator('.simple-path').first().locator('.simple-chips').evaluate(el=>getComputedStyle(el).backgroundColor==='rgba(0, 0, 0, 0)'),'Chord glyphs remain unboxed within the proposal card');
    assert.ok(!(await page.locator('.route-index').first().isVisible()),'Decorative route number is absent visually');
+   const routeStyles=await page.locator('.simple-path').evaluateAll(cards=>cards.map(card=>{
+     const style=getComputedStyle(card);
+     const art=card.querySelector('.route-art');
+     const artwork=art.getBoundingClientRect(), chords=card.querySelector('.simple-chips').getBoundingClientRect();
+     return {
+       tone: style.getPropertyValue('--route-tone').trim(),
+       width: artwork.width,
+       height: artwork.height,
+       type: card.dataset.routeType,
+       source: art.querySelector('use').getAttribute('href'),
+       hidden: art.getAttribute('aria-hidden'),
+       overlapsChord: artwork.left<chords.right-1&&artwork.right>chords.left+1&&artwork.top<chords.bottom-1&&artwork.bottom>chords.top+1
+     };
+   }));
+   assert.deepEqual(routeStyles.map(s=>s.tone),['#f6b16d','#b6d9aa','#d1b9f2'],'Three route cards have distinct accents');
+   assert.ok(routeStyles.every(s=>s.source==='#art-'+s.type),'Each named route uses its matching drawing');
+   assert.ok(routeStyles.every(s=>s.width>=48&&s.height>=32&&s.hidden==='true'&&!s.overlapsChord),
+    'Artwork remains visible without intersecting the readable chord area or adding screen-reader noise');
+
    if(width===390||width===412){
      if(fontScale===1&&height>=800){
        const density=await page.locator('.simple-path').evaluateAll(rows=>{
@@ -152,8 +178,8 @@ async function checkSafeAreas(browser){
          return {firstTop:Math.round(rects[0].top+scrollY),totalHeight:Math.round(rects.at(-1).bottom-rects[0].top),rows:rects.map(r=>Math.round(r.height))};
        });
        console.log('COMPACT DENSITY',width,JSON.stringify(density));
-       assert.ok(density.firstTop<=680,'First proposal starts within 680 CSS px of document top');
-       assert.ok(density.totalHeight<=420,'Three compact proposals fit in 420 CSS px');
+       assert.ok(density.firstTop<=720,'First proposal stays close to composition controls');
+       assert.ok(density.totalHeight<=480,'Three compact cards fit in 480 CSS px including surfaces');
      }
    }
    for(const card of await page.locator('.simple-path').all()){
@@ -216,7 +242,10 @@ async function checkSafeAreas(browser){
    for(const mode of ['chords','inspire','tools']){
      const modeButton='[data-study-open="'+mode+'"]';
      await page.locator(modeButton).click();
-     assert.equal(await color(modeButton,'backgroundColor'),mode==='inspire'?'rgb(45, 40, 55)':'rgb(38, 49, 58)',
+     assert.equal(await page.locator('.workspace-tabs [aria-pressed="true"]').count(),1);
+     assert.ok(await page.locator('#workspaceExplore').isVisible(),'Create remains accessible');
+     assert.equal(await page.locator('#areaHeading').innerText(),({chords:'Mis acordes',inspire:'Inspiración',tools:'Herramientas'})[mode]);
+     assert.equal(await color(modeButton,'backgroundColor'),mode==='inspire'?'rgb(45, 40, 55)':mode==='tools'?'rgb(37, 49, 45)':'rgb(38, 49, 58)',
        'The selected advanced mode uses its semantic surface');
      if(mode==='chords'&&width<=430){
        await page.locator('#studyVoicesDetails > summary').click();
@@ -336,7 +365,6 @@ async function checkSafeAreas(browser){
      await page.mouse.move(0,0);
      await page.evaluate(()=>{document.activeElement?.blur();scrollTo(0,0)});
      await capture(page,`${width}x${height}-text${fontScale}-${mode}`);
-     await page.locator('#workspaceAdvanced').click();
    }
    assert.deepEqual(errors,[],'Runtime errors at '+width+': '+errors.join('; '));
    await page.close();
