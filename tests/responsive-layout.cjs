@@ -259,6 +259,17 @@ async function checkSafeAreas(browser){
      }
      if(mode==='tools'){
        for(const panel of await page.locator('.study-tool > summary').all()) await panel.click();
+       assert.deepEqual(await page.locator('.study-tool > summary').allTextContents(),['Conducción de voces','Transformaciones de acordes','Otros centros tonales']);
+       assert.equal(await page.locator('#vlStyleNote').isVisible(),false,'Style explanation is optional');
+       assert.equal(await page.locator('#voiceLeading .vl-movements').isVisible(),false,'Detailed intervals are optional');
+       assert.ok(await page.locator('#mods .mod').count()>0,'Tonal routes remain available');
+       assert.equal(await page.locator('#mods .mod-details[open]').count(),0,'Tonal explanations are collapsed initially');
+       const firstRoute=page.locator('#mods .mod-details').first();
+       await firstRoute.locator('summary').click();
+       assert.ok(await firstRoute.locator('.mod-feel').isVisible(),'Tonal explanation opens on request');
+       await firstRoute.locator('summary').click();
+       await overflow(page,'Optional tool explanations '+width);
+
        const chart=page.getByRole('region',{name:'Gráfico de conducción de voces'});
        assert.ok(await chart.isVisible());
        if(width<=430){
