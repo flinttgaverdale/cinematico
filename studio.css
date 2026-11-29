@@ -778,3 +778,152 @@ label.composer-listen-note { display: flex; align-items: center; gap: var(--spac
 @media (forced-colors: active) {
  :is(.simple-path .simple-audio-row .simple-play-button,.composer-path-card .composer-audio-button) { color: ButtonText; background: ButtonFace; border: 1px solid ButtonText; }
 }
+
+/* Cinemático / visual identity — presentation only, no new musical features. */
+:root {
+  --bg: #151416;
+  --p2: #242225;
+  --display: #201e22;
+  --line: #403b40;
+  --edge: #756b73;
+  --radius: .75rem;
+  --title-font: Manrope, Inter, system-ui, sans-serif;
+  --action-orange: #ff994f;
+  --ink-on-accent: #24170f;
+  --card-bg: #242125;
+  --card-outline: #443d44;
+}
+body {
+  background-image: radial-gradient(ellipse 65rem 32rem at 88% -12rem,#39262a 0,transparent 76%),
+    radial-gradient(ellipse 34rem 24rem at -15rem 28rem,#252333 0,transparent 86%);
+  background-attachment: fixed;
+}
+.brand { justify-content: flex-start; gap: .625rem; }
+.brand .mark { order: 0; inline-size: 1.55rem; color: var(--action-orange); }
+.brand h1 { color: var(--txt); font-weight: 600; }
+.workspace-tabs {
+  padding: 3px; gap: 3px; border: 1px solid var(--card-outline); border-radius: .85rem;
+  background: #211e21; max-inline-size: 29rem;
+}
+.workspace-tabs button {
+  flex: 1 1 auto; text-align: center; border: 1px solid transparent; border-radius: .65rem;
+  padding-inline: .625rem;
+}
+.workspace-tabs button[aria-pressed="true"] {
+  color: var(--ink-on-accent); background: #f4ddc7; border-color: #f4ddc7; font-weight: 650;
+}
+.primary { background: var(--action-orange); color: var(--ink-on-accent); border-color: #ffb47f; font-weight: 650; }
+#simpleExplore { background: var(--action-orange); border-radius: .8rem; }
+#simpleChords, #userChords {
+  background: var(--display); border: 1px solid #51454b; border-radius: .8rem;
+  box-shadow: inset 0 1px 4px #0003;
+}
+.simple-intent-pills { gap: 4px; }
+.simple-intent-pills button { border: 1px solid #433b41; border-radius: .65rem; }
+.simple-intent-pills button[aria-pressed="true"] { border-color: var(--intent-accent); }
+.simple-reference-fields { border: 0; gap: 3px; }
+.simple-reference-fields > div { border: 1px solid #453b4f; border-radius: .65rem; padding-inline: .5rem; }
+.simple-reference-fields > :has(#simpleReference) { border-inline-start: 2px solid var(--reference-accent); }
+.simple-results { gap: .5rem; }
+.simple-results-intro { border: 1px solid #3d5449; border-inline-start: 2px solid var(--proposal-accent); border-radius: .65rem; }
+.simple-path:not([data-composer-experiment]) {
+  --route-tone: #f6b16d;
+  --route-surface: #30231d;
+  --route-border: #6c4632;
+  --route-art: repeating-radial-gradient(ellipse at 0% 100%, transparent 0 8px,#f5ab6540 9px 10px,transparent 11px 16px),
+    linear-gradient(145deg,#30231d,#86502e);
+  position: relative; isolation: isolate;
+  padding: .5rem .625rem;
+  border: 1px solid var(--route-border);
+  border-radius: .85rem;
+  background: linear-gradient(115deg,var(--route-surface),#211e22 75%);
+  grid-template-columns: minmax(0,1fr) auto auto;
+}
+.simple-path:not([data-composer-experiment]):nth-of-type(2) {
+  --route-tone: #b6d9aa; --route-surface: #25332a; --route-border: #465b4a;
+  --route-art: repeating-radial-gradient(ellipse at 90% 110%,transparent 0 8px,#d1e8a94a 9px 10px,transparent 11px 17px),
+    linear-gradient(145deg,#25332a,#5c7957);
+}
+.simple-path:not([data-composer-experiment]):nth-of-type(3) {
+  --route-tone: #d1b9f2; --route-surface: #2f263e; --route-border: #5c4a73;
+  --route-art: repeating-linear-gradient(142deg,transparent 0 15px,#d1b9f235 16px 18px,transparent 19px 32px),
+    linear-gradient(145deg,#30263f,#68508b);
+}
+.simple-path:not([data-composer-experiment]) .simple-path-heading { gap: .4rem; }
+.simple-path:not([data-composer-experiment]) h3 { color: var(--route-tone); font-weight: 650; }
+.simple-path:not([data-composer-experiment]) .simple-audio-row .simple-play-button {
+  background: var(--route-tone); color: #201b21; font-weight: 650; border: 1px solid transparent; border-radius: .65rem;
+}
+.simple-path:not([data-composer-experiment]) .simple-audio-row .simple-play-button::before { background: currentColor; }
+.simple-path:not([data-composer-experiment]) .simple-audio-row .simple-play-button[aria-pressed="true"] {
+  background: #201b21; color: var(--route-tone); border-color: var(--route-tone);
+}
+.simple-path > details > summary { color: var(--txt); }
+.simple-path:not([data-composer-experiment]) .route-mark { display: block; flex: none; width: 1.15rem; height: 1.15rem; stroke: var(--route-tone); fill: none; stroke-width: 1.5; }
+.advanced-navigation h2 { color: var(--txt); font-size: 1.125rem; }
+.advanced-tabs { gap: .375rem; }
+.advanced-tabs button {
+  border: 1px solid var(--card-outline); background: #211e22; border-radius: .75rem;
+  padding-inline: .5rem;
+}
+.advanced-tabs button[aria-pressed="true"] { border: 1px solid var(--module-accent); background: var(--module-surface); }
+.layout .card, .reference-language-panel, .heroresult, .study-tool {
+  border: 1px solid var(--card-outline); border-radius: .9rem; background: var(--card-bg);
+}
+.layout .card, .reference-language-panel, .heroresult { padding: clamp(.5rem,1.2vw,1rem); }
+.reference-flow { background: transparent; border: 0; }
+.reference-flow > article { border: 1px solid var(--card-outline); }
+.reference-flow > .head { padding: .5rem 0 0; }
+.reference-controls { background: var(--card-bg); border: 1px solid var(--card-outline); border-radius: .9rem; padding: .5rem .75rem; }
+.cardhead { border-radius: .55rem; }
+.study-tool > summary { padding-inline: .75rem; border: 0; border-radius: .85rem; font-weight: 650; }
+.study-tool > article.panel { border: 0; background: transparent; }
+.study-tool[open] > summary { border-end-start-radius: 0; border-end-end-radius: 0; }
+.study-inspect { border: 1px solid var(--card-outline); border-radius: .65rem; margin-block: .375rem; padding-inline: .5rem; background: #201e22; }
+.study-inspect > div { min-width: 0; }
+#userProgress button { background: #302a30; border-color: #59505b; border-radius: .55rem; }
+#userProgress button[aria-pressed="true"] { background: var(--analysis-surface); border-color: var(--analysis-accent); }
+.tech-card, .mod, .composer-path-card, .tile, .chord {
+  background: #201e22; border: 1px solid #443b44; border-radius: .75rem; padding: .625rem;
+}
+#labVoiceOutput .tech-card { background: #201e22; }
+#userAlternatives .tech-card { border-inline-start: 2px solid var(--proposal-accent); }
+.composer-path-card { background: linear-gradient(145deg,#2c2737,#211e25); border-color: #544761; }
+.composer-path-card .composer-audio-button { border-radius: .65rem; }
+.neo-route { border: 1px solid #54505a; border-radius: .75rem; }
+.neo-route .chord { background: transparent; }
+.voiceleading { background: #1c1b20; border: 1px solid #49434e; border-radius: .75rem; }
+.circle .core { fill: #25232b; stroke: #4c4659; }
+.node-disc { fill: #27252c; stroke: #4a4455; }
+.node[aria-pressed="true"] .node-disc { fill: var(--analysis-surface); stroke: var(--analysis-accent); }
+.mod[data-kind="color"] { border-color: #6c4632; background: #30231d; }
+@container (min-width: 47rem) {
+  .simple-results { grid-template-columns: repeat(3,minmax(0,1fr)); gap: .875rem; }
+  .simple-path:not([data-composer-experiment]) {
+    padding: .875rem;
+    grid-template-columns: minmax(0,1fr) auto;
+    gap: .25rem .5rem;
+    grid-template-rows: auto auto auto auto;
+  }
+  .simple-path:not([data-composer-experiment])::before {
+    content: ""; grid-column: 1 / -1; grid-row: 1;
+    height: clamp(64px,7vw,104px); border-radius: .55rem;
+    background: var(--route-art); border: 1px solid var(--route-border);
+    pointer-events: none;
+  }
+  .simple-path:not([data-composer-experiment]) .simple-path-heading { grid-column: 1 / -1; grid-row: 2; }
+  .simple-path:not([data-composer-experiment]) .simple-chips { grid-column: 1 / -1; grid-row: 3; }
+  .simple-path:not([data-composer-experiment]) .simple-audio-row { grid-column: 1; grid-row: 4; }
+  .simple-path:not([data-composer-experiment]) > details:not([open]) { grid-column: 2; grid-row: 4; }
+  .simple-path:not([data-composer-experiment]) > details[open] { grid-column: 1 / -1; grid-row: 5; }
+  .simple-path[data-composer-experiment] { grid-column: 1 / -1; }
+}
+@media (forced-colors: active) {
+  body { background-image: none; }
+  .workspace-tabs button[aria-pressed="true"], #simpleExplore,
+  .simple-path:not([data-composer-experiment]) .simple-audio-row .simple-play-button {
+    color: ButtonText; background: ButtonFace; border: 2px solid ButtonText;
+  }
+  .simple-path:not([data-composer-experiment]) h3 { color: CanvasText; }
+  .simple-path:not([data-composer-experiment])::before { display: none; }
+}
