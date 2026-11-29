@@ -1,0 +1,102 @@
+name: Publish Cinemático v91 and Android beta 0.2.7
+
+on:
+  push:
+    branches: [maintenance/publicar-descargas-beta-0.2.7]
+    paths: [.github/workflows/publicar-descargas-beta-0.2.7.yml]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cinematico-beta-0.2.7-release
+  cancel-in-progress: false
+
+jobs:
+  verify-pages:
+    name: Verify public GitHub Pages and PWA update
+    if: github.repository == 'flinttgaverdale/cinematico'
+    runs-on: ubuntu-latest
+    timeout-minutes: 9
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Fetch the live index and compare the full web shell
+        env:
+          PAGES: https://flinttgaverdale.github.io/cinematico
+        run: |
+          set -euo pipefail
+          source=$(jq -er .sourceCommit release-0.2.7/build-info.json)
+          test "$(git rev-parse HEAD^)" = "$source"
+          expected="$(mktemp -d)"
+          live="$(mktemp -d)"
+          for file in index.html studio.css engine.js actualizar.html service-worker.js; do
+            git show "$source:$file" > "$expected/$file"
+          done
+
+          for attempt in {1..25}; do
+            if curl --fail --silent --show-error --location --max-time 12 "$PAGES/" -o "$live/index.html" &&
+              cmp -s "$expected/index.html" "$live/index.html"; then
+              break
+            fi
+            sleep 12
+          done
+          cmp "$expected/index.html" "$live/index.html"
+          grep -Fq 'name="cinematico-design" content="v91"' "$live/index.html"
+          grep -Fq '0.2.0-beta.7 · Diseño v91' "$live/index.html"
+          for file in studio.css engine.js actualizar.html service-worker.js; do
+            curl --fail --silent --show-error --location --retry 3 --max-time 20 "$PAGES/$file" -o "$live/$file"
+            cmp "$expected/$file" "$live/$file"
+          done
+          grep -Fxq 'const CACHE = "cinematico-studio-v91";' "$live/service-worker.js"
+          printf 'GitHub Pages and the PWA update route serve the verified v91 shell from %s.\n' "$source" | tee -a "$GITHUB_STEP_SUMMARY"
+
+  publish:
+    name: Verify and publish the signed Android beta
+    if: github.repository == 'flinttgaverdale/cinematico'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Verify release source and upload the reviewed package
+        working-directory: release-0.2.7
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RELEASE_TAG: beta-0.2.7
+          APK: Cinematico-Android-Beta-0.2.7.apk
+        run: |
+          set -euo pipefail
+          source=$(jq -er .sourceCommit build-info.json)
+          test "$(git rev-parse HEAD^)" = "$source"
+          test "$(git ls-remote origin "refs/tags/${RELEASE_TAG}^{}" | cut -f1)" = "$source"
+          test "$(jq -er .versionCode build-info.json)" = 7
+          test "$(jq -er .certificateSha256 build-info.json)" = e0e4962de0056ee7a4044bf38eae136720a3961fe77a694fecc4765af8345289
+          test "$(sha256sum "$APK" | cut -d ' ' -f1)" = "$(jq -er .apkSha256 build-info.json)"
+          sha256sum --check --strict SHA256SUMS.txt
+
+          files=("$APK" SHA256SUMS.txt build-info.json)
+          if ! gh release view "$RELEASE_TAG" >/dev/null 2>&1; then
+            gh release create "$RELEASE_TAG" --verify-tag --draft --prerelease --latest=false \
+              --title 'Cinemático Studio 0.2.0-beta.7 · Android' --notes-file NOTAS.md "${files[@]}"
+          fi
+          working=$(mktemp -d)
+          gh release download "$RELEASE_TAG" --dir "$working" --pattern '*'
+          for file in "${files[@]}"; do
+            cmp "$file" "$working/$file"
+          done
+          (cd "$working" && sha256sum --check --strict SHA256SUMS.txt)
+
+          gh release view "$RELEASE_TAG" --json isPrerelease --jq '.isPrerelease' | grep -qx true
+          if gh release view "$RELEASE_TAG" --json isDraft --jq '.isDraft' | grep -qx true; then
+            gh release edit "$RELEASE_TAG" --draft=false --prerelease --latest=false
+          fi
+          gh release view "$RELEASE_TAG" --json isDraft --jq '.isDraft' | grep -qx false
+          gh release view "$RELEASE_TAG" --json url,isDraft,isPrerelease,assets
