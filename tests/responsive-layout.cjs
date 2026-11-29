@@ -157,7 +157,7 @@ async function checkSafeAreas(browser){
      }
    }
    for(const card of await page.locator('.simple-path').all()){
-     for(const selector of [':scope > details > summary','[data-open-advanced]']){
+     for(const selector of [':scope > details > summary','.simple-audio-row button']){
        const control=card.locator(selector);
        assert.ok((await control.boundingBox()).height>=48,'Analysis and explanation controls preserve touch height');
      }
@@ -168,6 +168,9 @@ async function checkSafeAreas(browser){
    for(const card of await page.locator('.simple-path').all()){
     const action=card.locator('.simple-audio-row');
     assert.ok(await action.isVisible());
+    assert.equal(await action.locator('button').count(),1,'One prominent listening action');
+    assert.equal(await card.locator('[data-open-advanced]').isVisible(),false,'Advanced analysis is optional');
+    assert.equal(await card.locator('.simple-extra-actions').isVisible(),false,'Extra actions stay collapsed');
     if(width<=430)for(const button of await action.locator('button').all())assert.ok((await button.boundingBox()).height>=48,'Audio touch target');
    }
    await page.locator('.simple-path').first().locator(':scope > details > summary').click();
@@ -284,7 +287,7 @@ async function checkSafeAreas(browser){
      }
      if(mode==='tools'){
        for(const panel of await page.locator('.study-tool > summary').all()) await panel.click();
-       assert.deepEqual(await page.locator('.study-tool > summary').allTextContents(),['Conducción de voces','Transformaciones de acordes','Otros centros tonales']);
+       assert.deepEqual(await page.locator('.study-tool > summary').allTextContents(),['Cómo enlazar los acordes','Otros acordes','Explorar tonalidades']);
        assert.equal(await page.locator('#vlStyleNote').isVisible(),false,'Style explanation is optional');
        assert.equal(await page.locator('#vlChord').isVisible(),false,'Voice note locks are optional');
        assert.ok(await page.locator('#voiceLeading').evaluate(el=>Boolean(el.compareDocumentPosition(document.querySelector('#vlEditDetails'))&Node.DOCUMENT_POSITION_FOLLOWING)),'Graph precedes editing controls');
