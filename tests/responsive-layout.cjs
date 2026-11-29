@@ -274,6 +274,8 @@ async function checkSafeAreas(browser){
        assert.ok(await alternatives.count()>0,'Chord alternatives still render');
        assert.ok(await alternatives.first().locator('.alternative-notes').isVisible(),'Notes remain visible');
        assert.ok(await alternatives.first().locator('.alternative-common').first().isVisible(),'Common tones remain visible');
+       assert.equal(await alternatives.first().locator('.alternative-common').first().evaluate(el=>getComputedStyle(el).backgroundColor),'rgb(24, 59, 50)','Common tones have a distinct mint surface');
+
        assert.equal(await page.locator('#userAlternatives .alternative-details[open]').count(),0,'Analysis is optional by default');
        const explanation=alternatives.first().locator('.alternative-details');
        await explanation.locator('summary').click();
@@ -298,6 +300,10 @@ async function checkSafeAreas(browser){
        assert.equal(await color('article[data-study-panel="inspire"] > .cardhead b'),'rgb(161, 195, 180)','Creative resources use sage');
 
        const wheel=page.locator('#circle [data-key]');
+       const wheelColors=await wheel.evaluateAll(nodes=>nodes.map(n=>getComputedStyle(n).getPropertyValue('--wheel-tone').trim()));
+       assert.equal(new Set(wheelColors).size,4,'Decorative fifths-wheel palette has four color groups');
+       assert.equal(await wheel.count(),12,'The wheel preserves twelve selectable keys');
+
        const separated=await page.locator('#circle').evaluate(svg=>{
         const label=svg.querySelector('.corelabel').getBBox(), key=svg.querySelector('.corekey').getBBox();
         return label.y+label.height<=key.y+1;
