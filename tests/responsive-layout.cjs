@@ -197,6 +197,15 @@ async function checkSafeAreas(browser){
    await check(page,'.advanced-navigation',gutter,width,'Advanced choice');
    assert.equal(await color('[data-study-open="chords"] .module-title'),'rgb(163, 185, 206)','Analysis uses blue');
    assert.equal(await color('[data-study-open="inspire"] .module-title'),'rgb(179, 163, 210)','Inspiration uses lavender');
+   const navBroken=await page.locator('.advanced-tabs .module-title').evaluateAll(labels=>labels.flatMap(label=>{
+     const node=label.firstChild,range=document.createRange();
+     return [...node.textContent.matchAll(/\p{L}+/gu)].filter(word=>{
+       range.setStart(node,word.index);range.setEnd(node,word.index+word[0].length);
+       return range.getClientRects().length!==1;
+     }).map(word=>word[0]);
+   }));
+   assert.deepEqual(navBroken,[],'Advanced navigation keeps words intact');
+
 
    assert.equal(await page.locator('#studioGuide').count(),0,'Advanced study should start with the area chooser');
    await overflow(page,'Advanced home '+width);
@@ -277,6 +286,12 @@ async function checkSafeAreas(browser){
        for(const panel of await page.locator('.study-tool > summary').all()) await panel.click();
        assert.deepEqual(await page.locator('.study-tool > summary').allTextContents(),['Conducción de voces','Transformaciones de acordes','Otros centros tonales']);
        assert.equal(await page.locator('#vlStyleNote').isVisible(),false,'Style explanation is optional');
+       assert.equal(await page.locator('#vlChord').isVisible(),false,'Voice note locks are optional');
+       assert.ok(await page.locator('#voiceLeading').evaluate(el=>Boolean(el.compareDocumentPosition(document.querySelector('#vlEditDetails'))&Node.DOCUMENT_POSITION_FOLLOWING)),'Graph precedes editing controls');
+       await page.locator('#vlEditDetails > summary').click();
+       assert.ok(await page.locator('#vlChord').isVisible(),'Voice editing remains accessible');
+       await page.locator('#vlEditDetails > summary').click();
+
        assert.equal(await page.locator('#voiceLeading .vl-movements').isVisible(),false,'Detailed intervals are optional');
        assert.ok(await page.locator('#mods .mod').count()>0,'Tonal routes remain available');
        assert.equal(await page.locator('#mods .mod-details[open]').count(),0,'Tonal explanations are collapsed initially');
