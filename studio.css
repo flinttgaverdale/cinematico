@@ -723,3 +723,33 @@ label.composer-listen-note { display: flex; align-items: center; gap: var(--spac
   .advanced-tabs button { flex-basis: auto; }
 }
 .voice-edit .vl-controls { margin-block-start: var(--space-2); }
+
+/* Proposal-first: one visible listening action, everything else in Más. */
+.simple-path:not([data-composer-experiment]) {
+  grid-template-columns: minmax(0,1fr) auto auto;
+  gap: 0 var(--space-2);
+}
+.simple-path:not([data-composer-experiment]) .simple-path-heading { grid-column: 1 / -1; grid-row: 1; }
+.simple-path:not([data-composer-experiment]) .simple-chips { grid-column: 1 / -1; grid-row: 2; }
+.simple-path:not([data-composer-experiment]) .simple-audio-row { grid-column: 1 / 3; grid-row: 3; }
+.simple-path:not([data-composer-experiment]) > details:not([open]) { grid-column: 3; grid-row: 3; }
+.simple-path:not([data-composer-experiment]) > details[open] { grid-column: 1 / -1; grid-row: 4; }
+.simple-path .simple-audio-row .simple-play-button {
+  background: var(--proposal-surface);
+  color: var(--proposal-accent);
+  border-color: transparent;
+  padding-inline: var(--space-3);
+}
+.simple-path .simple-extra-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
+.simple-path .simple-extra-actions button { min-block-size: var(--tap); }
+@container (min-width: 47rem) {
+  .simple-path:not([data-composer-experiment]) { grid-template-columns: minmax(8rem,.8fr) minmax(0,1.6fr) auto auto; }
+  .simple-path:not([data-composer-experiment]) .simple-path-heading { grid-column: 1; grid-row: 1; }
+  .simple-path:not([data-composer-experiment]) .simple-chips { grid-column: 2; grid-row: 1; }
+  .simple-path:not([data-composer-experiment]) .simple-audio-row { grid-column: 3; grid-row: 1; }
+  .simple-path:not([data-composer-experiment]) > details:not([open]) { grid-column: 4; grid-row: 1; }
+  .simple-path:not([data-composer-experiment]) > details[open] { grid-column: 1 / -1; grid-row: 2; }
+}
+@media (forced-colors: active) {
+ .simple-path .simple-audio-row .simple-play-button { color: ButtonText; background: ButtonFace; border: 1px solid ButtonText; }
+}
