@@ -1224,3 +1224,71 @@ body[data-study="tools"] #areaHeading { color: var(--proposal-accent); }
   }
   .simple-fields h2 { color: CanvasText; }
 }
+
+/* Quiet studio, expressive musical results — visual refinement v88. */
+:root {
+  --panel-ink: #1d1b20;
+  --panel-edge: #39343d;
+  --panel-radius: .75rem;
+}
+body {
+  background-image: radial-gradient(ellipse 36rem 20rem at 95% 0%,#29202e 0%,transparent 80%);
+}
+.workspace-tabs.advanced-tabs { background: transparent; border-color: transparent; padding: 0; }
+.workspace-tabs.advanced-tabs button { border-radius: .5rem; }
+.workspace-tabs.advanced-tabs button:not([aria-pressed="true"]) {
+  background: transparent; border-color: transparent;
+}
+.workspace-tabs.advanced-tabs button:not([aria-pressed="true"]) .module-icon { opacity: .82; }
+.create-grid {
+  background: transparent; border: 0; padding: 0;
+  gap: .65rem;
+}
+.simple-fields h2 { letter-spacing: .045em; font-size: .8rem; }
+#simpleChords {
+  background: #1d1a20; border-color: #564139; border-radius: .55rem;
+}
+.simple-intent-pills button { background-image: none; border-color: #39343d; }
+.simple-intent-pills button:not([aria-pressed="true"]) { background-color: #211e24; }
+.simple-intent-pills button[data-quick-intent="suspense"]:not([aria-pressed="true"]) svg { color: #ff9ba9; }
+.simple-intent-pills button[data-quick-intent="asombro"]:not([aria-pressed="true"]) svg { color: #c5a5f0; }
+.simple-intent-pills button[data-quick-intent="contraste"]:not([aria-pressed="true"]) svg { color: #83d8d3; }
+.simple-reference-fields > :has(#simpleReference) { background-image: none; }
+.simple-actions button { border-radius: .55rem; }
+.simple-results-intro {
+  background: transparent; border-block: 0; border-inline-end: 0; border-radius: 0;
+  padding-block: .15rem;
+}
+.simple-path[data-route-art="continuity"] { --route-surface: #47271e; --route-edge: #654233; }
+.simple-path[data-route-art="transformation"] { --route-surface: #193c40; --route-edge: #345d60; }
+.simple-path[data-route-art="contrast"] { --route-surface: #42273d; --route-edge: #61435d; }
+.simple-path:not([data-composer-experiment]) {
+  background: linear-gradient(125deg,var(--route-surface),var(--panel-ink) 74%);
+  border-radius: .65rem; padding: .5rem .625rem;
+}
+.route-art {
+  border-radius: .4rem; background: radial-gradient(ellipse at 64% 75%,var(--route-surface),#18161b 90%);
+}
+.simple-path:not([data-composer-experiment]) h3 { color: var(--txt); }
+.simple-path:not([data-composer-experiment]) .simple-audio-row .simple-play-button { border-radius: .5rem; }
+.layout .cardhead, .reference-language-panel > .cardhead { padding-block-end: .5rem; }
+#userAlternatives .tech-card { background: linear-gradient(125deg,#233f3a,var(--panel-ink) 75%); border-color: #3b5b55; }
+.reference-flow .circlewrap { background: radial-gradient(circle,#382b48, #1c1a20 72%); border-color: #463b50; }
+.reference-flow .tile, .reference-flow .chord { background: #242128; border-color: #39343d; }
+.composer-path-card, .heroresult { background: linear-gradient(125deg,#36283e,var(--panel-ink) 78%); border-color: #4e3b58; }
+.study-tool { --tool-bg: #283b44; --tool-border: #40545d; }
+.study-tool:has(#neoResult) { --tool-bg: #392d4a; --tool-border: #514163; }
+.study-tool:has(#mods) { --tool-bg: #233d36; --tool-border: #3a574c; }
+.study-tool > summary::before { border: 0; background: repeating-linear-gradient(145deg,transparent 0 4px,currentColor 5px 6px,transparent 7px 10px); }
+@media (min-width: 870px) {
+  .create-grid { gap: .75rem; }
+  .simple-fields h2 { font-size: .9rem; }
+  .simple-path:not([data-composer-experiment]) { padding: .625rem; }
+  .route-art { min-block-size: clamp(80px,8vw,112px); }
+}
+@media (forced-colors: active) {
+  body,.simple-path:not([data-composer-experiment]),.reference-flow .circlewrap,
+  #userAlternatives .tech-card,.composer-path-card,.heroresult,.study-tool { background-image: none; }
+  .workspace-tabs.advanced-tabs button[aria-pressed="true"] { border: 2px solid Highlight; background: Highlight; }
+  .study-tool > summary::before { background: none; }
+}
