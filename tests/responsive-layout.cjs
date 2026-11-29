@@ -224,6 +224,22 @@ async function checkSafeAreas(browser){
      }
      if(mode==='chords'){
        assert.equal(await color('label[for="userChords"]'),'rgb(163, 185, 206)','Own material uses analysis blue');
+       await page.locator('#userChords').fill('Am F C G');
+       await page.locator('#userAnalyze').click();
+       const alternatives=page.locator('#userAlternatives .tech-card');
+       assert.ok(await alternatives.count()>0,'Chord alternatives still render');
+       assert.ok(await alternatives.first().locator('.alternative-notes').isVisible(),'Notes remain visible');
+       assert.ok(await alternatives.first().locator('.alternative-common').first().isVisible(),'Common tones remain visible');
+       assert.equal(await page.locator('#userAlternatives .alternative-details[open]').count(),0,'Analysis is optional by default');
+       const explanation=alternatives.first().locator('.alternative-details');
+       await explanation.locator('summary').click();
+       assert.ok(await explanation.locator('p').first().isVisible(),'Explanation remains available');
+       await explanation.locator('summary').click();
+       await page.locator('#contrastLens').selectOption('contrast');
+       assert.ok(await page.locator('#userAlternatives .tech-card').count()>0,'Contrast alternatives remain available');
+       assert.equal(await page.locator('#userAlternatives .alternative-details[open]').count(),0);
+       await overflow(page,'Compact alternatives '+width);
+
      }
      if(mode==='inspire'){
        assert.equal(await color('label[for="emotion"]'),'rgb(217, 175, 123)','Advanced intention uses amber');
