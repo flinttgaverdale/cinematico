@@ -91,6 +91,8 @@ async function checkSafeAreas(browser){
    assert.equal(form.weight,'500');
    assert.ok(form.size>=23*fontScale-1&&form.size<=28*fontScale+1,'Prominent chord typography respects text enlargement');
    assert.ok(form.height>=48,'Progression display retains 48px target');
+   assert.ok(form.height<=Math.max(56,56*fontScale),'One-line progression stays compact');
+   if(width>=870)assert.equal(await page.locator('.simple-fields').evaluate(el=>getComputedStyle(el,'::after').display),'none','No decorative vertical filler beneath progression');
    const brand=await page.locator('.brand h1').evaluate(el=>({size:parseFloat(getComputedStyle(el).fontSize),weight:Number(getComputedStyle(el).fontWeight)}));
    assert.ok(brand.size>=20*fontScale-1&&brand.size<=26*fontScale+1&&brand.weight===700,'The wordmark has a bold display hierarchy');
    assert.ok((await page.locator('.brand').boundingBox()).height<=52*fontScale+2,'The brand row stays compact');
@@ -166,7 +168,7 @@ async function checkSafeAreas(browser){
        overlapsChord: artwork.left<chords.right-1&&artwork.right>chords.left+1&&artwork.top<chords.bottom-1&&artwork.bottom>chords.top+1
      };
    }));
-   assert.deepEqual(routeStyles.map(s=>s.tone),['#f6b16d','#b6d9aa','#d1b9f2'],'Three route cards have distinct accents');
+   assert.deepEqual(routeStyles.map(s=>s.tone),['#ffc076','#a9edc9','#d8baff'],'Three route cards have distinct accents');
    assert.ok(routeStyles.every(s=>s.source==='#art-'+s.type),'Each named route uses its matching drawing');
    assert.ok(routeStyles.every(s=>s.width>=48&&s.height>=32&&s.hidden==='true'&&!s.overlapsChord),
     'Artwork remains visible without intersecting the readable chord area or adding screen-reader noise');
@@ -272,6 +274,8 @@ async function checkSafeAreas(browser){
        assert.ok(await alternatives.count()>0,'Chord alternatives still render');
        assert.ok(await alternatives.first().locator('.alternative-notes').isVisible(),'Notes remain visible');
        assert.ok(await alternatives.first().locator('.alternative-common').first().isVisible(),'Common tones remain visible');
+       assert.equal(await alternatives.first().locator('.alternative-common').first().evaluate(el=>getComputedStyle(el).backgroundColor),'rgb(24, 59, 50)','Common tones have a distinct mint surface');
+
        assert.equal(await page.locator('#userAlternatives .alternative-details[open]').count(),0,'Analysis is optional by default');
        const explanation=alternatives.first().locator('.alternative-details');
        await explanation.locator('summary').click();
@@ -296,6 +300,10 @@ async function checkSafeAreas(browser){
        assert.equal(await color('article[data-study-panel="inspire"] > .cardhead b'),'rgb(161, 195, 180)','Creative resources use sage');
 
        const wheel=page.locator('#circle [data-key]');
+       const wheelColors=await wheel.evaluateAll(nodes=>nodes.map(n=>getComputedStyle(n).getPropertyValue('--wheel-tone').trim()));
+       assert.equal(new Set(wheelColors).size,4,'Decorative fifths-wheel palette has four color groups');
+       assert.equal(await wheel.count(),12,'The wheel preserves twelve selectable keys');
+
        const separated=await page.locator('#circle').evaluate(svg=>{
         const label=svg.querySelector('.corelabel').getBBox(), key=svg.querySelector('.corekey').getBBox();
         return label.y+label.height<=key.y+1;
