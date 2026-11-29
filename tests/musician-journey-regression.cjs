@@ -42,4 +42,33 @@ const html=fs.readFileSync(path.join(root,'index.html'),'utf8');
 assert.ok(!html.includes('id="save"')&&!html.includes('id="savedList"'),'Notebook no longer takes screen space');
 assert.ok(html.includes('data-study-open="chords"')&&html.includes('data-study-open="inspire"')&&html.includes('data-study-open="tools"'));
 assert.ok(html.includes('data-simple-preview'),'Listen actions provided in Create');
+
+const start=html.indexOf('function continuationLinkFacts(');
+const end=html.indexOf('const routeMarks=',start);
+assert.ok(start>=0&&end>start,'Concrete link facts must be rendered');
+const facts=new Function('CinematicoEngine','esc',html.slice(start,end)+';return continuationLinkFacts;')(E,s=>String(s));
+let checkedFacts=0;
+for(const input of inputs){
+ const original=E.parseUserProgression(input).chords;
+ const paths=moods.flatMap(m=>E.emotionalContinuations(original,m));
+ for(const composer of Object.keys(E.COMPOSER_CREATIVE_LENSES)){
+  paths.push(...E.composerContinuations(original,'esperanza',composer));
+ }
+ for(const route of paths){
+  const parsed=E.parseUserProgression(route.chords.join(' '));
+  assert.equal(parsed.errors.length,0);
+  const output=facts(original,route);
+  const full=[original.at(-1),...parsed.chords];
+  const rows=[...output.matchAll(/<li><strong>(.*?)<\/strong><span>(.*?)<\/span><\/li>/g)];
+  assert.equal(rows.length,parsed.chords.length);
+  rows.forEach((row,i)=>{
+   assert.equal(row[1],full[i].label+' → '+full[i+1].label);
+   const common=[...new Set(full[i].notes)].filter(pc=>full[i+1].notes.includes(pc));
+   assert.equal(row[2],common.length?common.map(pc=>E.spell(pc)).join(' · '):'Sin notas comunes');
+  });
+  assert.ok(output.includes('sin suponer octavas ni voces'));
+  checkedFacts++;
+ }
+}
+console.log('PASS editorial link facts: '+checkedFacts+' actual emotional and composer routes.');
 console.log('PASS musician journey: '+sampleCount+' decisions / '+previewCount+' neutral previews; suspensions, contrast, source integrity and no notebook.');
