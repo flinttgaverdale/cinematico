@@ -147,6 +147,21 @@ async function checkSafeAreas(browser){
    assert.equal(await color('.simple-chips .new'),'rgb(235, 236, 233)','Chord notation stays ivory');
    await check(page,'.simple-path',gutter,width,'Route cards');
    await overflow(page,'Suggestions '+width);
+   if((width===390||width===412)&&fontScale===1){
+     await page.locator('#simpleReference').selectOption('goransson');
+     await page.locator('#simpleEnding').selectOption('closed');
+     for(const id of ['simpleReference','simpleEnding']){
+       const fits=await page.locator('#'+id).evaluate(select=>{
+         const style=getComputedStyle(select);
+         const context=document.createElement('canvas').getContext('2d');
+         context.font=`${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
+         const available=select.clientWidth-parseFloat(style.paddingLeft)-parseFloat(style.paddingRight)-14;
+         return context.measureText(select.selectedOptions[0].text).width<=available;
+       });
+       assert.ok(fits,id+' preserves the longer selected value in the compact layout');
+     }
+     await page.locator('#simpleEnding').selectOption('auto');
+   }
    await page.locator('#simpleReference').selectOption('horner');
    assert.ok(await page.locator('#simpleEnding').isVisible(),'Conditional phrase direction visible');
    await page.locator('#simpleExplore').click();
@@ -185,7 +200,7 @@ async function checkSafeAreas(browser){
          return {firstTop:Math.round(rects[0].top+scrollY),totalHeight:Math.round(rects.at(-1).bottom-rects[0].top),rows:rects.map(r=>Math.round(r.height))};
        });
        console.log('COMPACT DENSITY',width,JSON.stringify(density));
-       assert.ok(density.firstTop<=720,'First proposal stays close to composition controls');
+       assert.ok(density.firstTop<=600,'First proposal stays within 600 CSS px on a standard mobile display');
        assert.ok(density.totalHeight<=480,'Three compact cards fit in 480 CSS px including surfaces');
      }
    }
@@ -334,6 +349,21 @@ async function checkSafeAreas(browser){
          assert.ok(hitBox.width>=48&&hitBox.height>=48,'Wheel note touch target reaches 48px');
          await page.mouse.click(hitBox.x+hitBox.width/2,hitBox.y+2);
          assert.equal(await note.getAttribute('aria-pressed'),'true','The area beyond the visible disc selects the note');
+       }
+       if(width===412&&fontScale===1){
+         const svg=page.locator('#circle');
+         await svg.scrollIntoViewIfNeeded();
+         const positions=await svg.evaluate(element=>Array.from(element.querySelectorAll('[data-key]'),(node,i)=>{
+           const angle=-Math.PI/2+i*Math.PI/6;
+           const coordinates=new DOMPoint(210+117*Math.cos(angle),210+117*Math.sin(angle))
+             .matrixTransform(element.getScreenCTM());
+           return {key:node.dataset.key,x:coordinates.x,y:coordinates.y};
+         }));
+         for(const {key,x,y} of positions){
+           await page.mouse.click(x,y);
+           assert.equal(await svg.locator('.corekey').textContent(),key,'Sector fill is interactive away from the note disc');
+           assert.equal(await svg.locator('[aria-pressed="true"]').count(),1);
+         }
        }
      }
      if(mode==='tools'){
