@@ -1292,3 +1292,88 @@ body {
   .workspace-tabs.advanced-tabs button[aria-pressed="true"] { border: 2px solid Highlight; background: Highlight; }
   .study-tool > summary::before { background: none; }
 }
+
+/* One visual language, with the musical information as the focal point. */
+.advanced-navigation { margin-block: .4rem .75rem; }
+#areaHeading { font-weight: 700; letter-spacing: -.035em; }
+.card[data-study-panel="chords"], .reference-controls {
+  border: 0; background: transparent; padding-inline: 0;
+}
+.card[data-study-panel="chords"] > .cardhead { margin-block-end: .35rem; }
+.card[data-study-panel="chords"] > .vl-controls { margin-block: .35rem .5rem; }
+#userChords { border-color: #4a505e; background: #1d1c23; padding: .45rem .65rem; }
+#userProgress button { background: #23242c; border-color: #3d414c; border-radius: .5rem; }
+#userProgress button[aria-pressed="true"] { border-color: var(--analysis-accent); background: #30404b; }
+#userAlternatives { margin-block: 1rem; }
+#userAlternatives > h3 { color: var(--proposal-accent); font: 700 1.125rem/1.35 var(--title-font); }
+#userAlternatives .tech-card {
+  padding: .65rem .8rem; border-color: #3d5751;
+  background: linear-gradient(140deg,#25423b 0%,#22282a 46%,var(--panel-ink) 100%);
+}
+#userAlternatives .alternative-notes { font-size: 1rem; letter-spacing: .025em; }
+#userAlternatives .alternative-common {
+  color: #b9efda; background: #183b32; border-radius: .35rem;
+  padding: .35rem .5rem; font-weight: 500;
+}
+#userAlternatives .alternative-details { margin-block-start: .25rem; }
+.study-inspect { border: 0; border-block-start: 1px solid var(--panel-edge); border-radius: 0; background: transparent; padding-inline: 0; }
+.study-inspect .study-inspect { padding-inline-start: .6rem; }
+.reference-flow .circlewrap {
+  border-color: #39323f;
+  background: radial-gradient(circle at center,#2c2638 0%,#1c1921 55%,#17161b 100%);
+}
+.circle .fifths-track { stroke: #64576e; stroke-width: 9; stroke-dasharray: 58 13.21; stroke-dashoffset: -6.6; opacity: .68; }
+.circle .node { --wheel-tone: #dda879; --wheel-fill: #3d2c29; }
+.circle .node:nth-of-type(n+4) { --wheel-tone: #dd9db5; --wheel-fill: #3d2938; }
+.circle .node:nth-of-type(n+7) { --wheel-tone: #bca5e1; --wheel-fill: #30283f; }
+.circle .node:nth-of-type(n+10) { --wheel-tone: #8fccc9; --wheel-fill: #233c40; }
+.circle .node-disc { fill: var(--wheel-fill); stroke: var(--wheel-tone); stroke-opacity: .65; }
+.circle .fifths-tick { stroke: var(--wheel-tone); }
+.circle .node[aria-pressed="true"] .node-disc { fill: var(--wheel-tone); stroke: #f6eee7; stroke-opacity: 1; stroke-width: 2; }
+.circle .node[aria-pressed="true"] text { fill: #18161b; font-weight: 700; }
+.circle .node[aria-pressed="true"] .fifths-tick { stroke: var(--wheel-tone); stroke-width: 3; }
+.circle .core { fill: #1b1920; stroke: #544a5e; }
+.circle .corekey { font-weight: 650; }
+.reference-controls .field { padding-block: .15rem; }
+.reference-controls .field select { background: #242128; border-radius: .45rem; }
+.reference-flow > article, .reference-language-panel {
+  padding: .7rem 0; border: 0; border-block-start: 1px solid var(--panel-edge);
+  background: transparent; border-radius: 0;
+}
+.reference-flow > .heroresult { padding: .75rem; border: 1px solid #4e3b58; border-radius: var(--panel-radius); background: linear-gradient(130deg,#3d2c46,#1e1b23 85%); }
+.reference-flow .card:has(#emotionProgress) { padding: .75rem; border: 1px solid #654735; border-radius: var(--panel-radius); background: linear-gradient(125deg,#442d22,#1f1c20 78%); }
+.reference-flow .chord .common { color: #a9edc9; }
+.reference-flow .chord .tones { letter-spacing: .025em; }
+.composer-path-card { padding: .75rem; background: linear-gradient(140deg,#3e2c4b 0%,#241e2b 65%,var(--panel-ink) 100%); }
+.composer-path-progression { gap: .35rem .5rem; }
+.composer-path-chord { font-weight: 600; }
+.study-tool > summary { min-block-size: 58px; }
+.study-tool > summary::before {
+  background: currentColor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M2 6C8 1 15 13 22 6M2 12C8 7 15 19 22 12M2 18C8 13 15 25 22 18' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E") center/contain no-repeat;
+}
+.study-tool:has(#neoResult) > summary::before {
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='9' cy='12' r='7' fill='none' stroke='black' stroke-width='1.6'/%3E%3Ccircle cx='15' cy='12' r='7' fill='none' stroke='black' stroke-width='1.6'/%3E%3C/svg%3E");
+}
+.study-tool:has(#mods) > summary::before {
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 17L10 10L14 14L21 5M15 5H21V11' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+.study-tool .vl-controls select { border-color: #5b535f; background: #211f25; }
+.study-tool[open] > article { background: transparent; }
+.study-tool .voiceleading { background: #1a1c23; border-color: #414955; }
+.study-tool .mod { background: linear-gradient(140deg,#293b34,#222329); border-color: #40564d; }
+@media (min-width: 870px) {
+  .reference-flow .circle { max-width: 400px; }
+  .reference-flow > .heroresult, .reference-flow .card:has(#emotionProgress) { padding: .9rem; }
+}
+@media (forced-colors: active) {
+  .circle .node-disc { fill: Canvas; stroke: CanvasText; }
+  .circle .fifths-track,.circle .fifths-tick { stroke: CanvasText; }
+  .circle .node[aria-pressed="true"] .node-disc { fill: Highlight; stroke: Highlight; }
+  .circle .node[aria-pressed="true"] text { fill: HighlightText; }
+  .circle .core { fill: Canvas; stroke: CanvasText; }
+  .circle .corekey { fill: CanvasText; }
+  #userAlternatives .alternative-common { color: CanvasText; background: Canvas; }
+  .study-tool > summary::before { background: CanvasText; }
+  .reference-flow > .heroresult,.reference-flow .card:has(#emotionProgress),#userAlternatives .tech-card,.composer-path-card,.study-tool .mod { background-image: none; }
+}
