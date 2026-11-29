@@ -1159,3 +1159,9 @@ body[data-study="tools"] #areaHeading { color: var(--proposal-accent); }
   .workspace-tabs.advanced-tabs button[aria-pressed="true"] .module-title { color: HighlightText; }
   .study-tool > summary::before { background: none; }
 }
+
+.workspace-switch { container-type: inline-size; }
+@container (max-width: 21rem) {
+  .workspace-tabs.advanced-tabs { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+.area-intro { color: var(--muted); margin-block-start: .35rem; }
