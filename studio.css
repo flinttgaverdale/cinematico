@@ -1165,3 +1165,62 @@ body[data-study="tools"] #areaHeading { color: var(--proposal-accent); }
   .workspace-tabs.advanced-tabs { grid-template-columns: repeat(2,minmax(0,1fr)); }
 }
 .area-intro { color: var(--muted); margin-block-start: .35rem; }
+
+/* Compact, expressive composition surface. No new audio or harmonic controls. */
+.create-grid {
+  padding: .625rem;
+  gap: .625rem;
+  background: linear-gradient(135deg,#30241f 0%,var(--panel-ink) 28%,#25212c 100%);
+}
+.simple-fields { padding: 0; border: 0; }
+.simple-fields::after { content: none; display: none; }
+.simple-fields > div {
+  display: grid; grid-template-columns: minmax(0,1fr);
+  gap: .25rem; align-items: center; min-inline-size: 0;
+}
+.simple-fields h2 {
+  margin: 0; font: 650 .9rem/1.25 var(--title-font);
+  color: #ffbd87;
+}
+#simpleChords {
+  min-block-size: var(--tap); padding: .35rem .625rem;
+  background: #19171b; border-color: #805139;
+  font-size: clamp(1.4375rem,1.29rem + .58vw,1.75rem);
+}
+#simpleChordsHelp { margin: 0; font-size: .75rem; }
+.simple-settings { margin-block-start: 0; gap: .5rem; }
+.simple-intention { min-inline-size: 0; }
+.simple-intent-pills button {
+  background-image: linear-gradient(150deg,#58402470,transparent);
+  border-color: #68503a;
+}
+.simple-intent-pills button[data-quick-intent="suspense"] { background-image: linear-gradient(150deg,#75394375,transparent); border-color: #784b54; }
+.simple-intent-pills button[data-quick-intent="asombro"] { background-image: linear-gradient(150deg,#58407875,transparent); border-color: #695783; }
+.simple-intent-pills button[data-quick-intent="contraste"] { background-image: linear-gradient(150deg,#24586375,transparent); border-color: #3b6873; }
+.simple-intent-pills button[aria-pressed="true"] { background-image: none; border-color: var(--intent-accent); }
+.simple-reference-fields > :has(#simpleReference) { background-image: linear-gradient(120deg,#614b8038,transparent); }
+.simple-path[data-route-art="continuity"] { --route-tone: #ffc076; --route-surface: #65351f; --route-edge: #925537; }
+.simple-path[data-route-art="transformation"] { --route-tone: #a9edc9; --route-surface: #214b42; --route-edge: #3b7969; }
+.simple-path[data-route-art="contrast"] { --route-tone: #d8baff; --route-surface: #4a3369; --route-edge: #7654a0; }
+.route-art { background: radial-gradient(ellipse at 65% 60%,var(--route-surface),#19171c 90%); }
+#userAlternatives .tech-card { background: linear-gradient(135deg,#24493e,var(--panel-ink) 82%); border-color: #447666; }
+.reference-flow .circlewrap { background: radial-gradient(circle at 50% 50%,#3c2a5b 0%,#22202f 57%,#20232c 100%); border-color: #675182; }
+.composer-path-card, .heroresult { background: linear-gradient(135deg,#49345c,var(--panel-ink) 83%); }
+.study-tool { --tool-bg: #274452; }
+.study-tool:has(#neoResult) { --tool-bg: #483361; }
+.study-tool:has(#mods) { --tool-bg: #24493e; }
+@media (min-width: 870px) {
+  .create-grid { grid-template-columns: minmax(0,1fr); gap: .625rem; }
+  .simple-fields { display: block; padding: 0; border: 0; }
+  .simple-fields > div { grid-template-columns: minmax(8rem,.18fr) minmax(0,1fr); }
+  .simple-fields h2 { font-size: .95rem; }
+  #simpleChordsHelp { grid-column: 2; }
+  .simple-settings { grid-template-columns: minmax(0,1.1fr) minmax(0,1fr); align-items: start; }
+}
+@media (forced-colors: active) {
+  .create-grid,.simple-intent-pills button,.simple-reference-fields > :has(#simpleReference),
+  .route-art,#userAlternatives .tech-card,.reference-flow .circlewrap,.composer-path-card,.heroresult,.study-tool {
+    background-image: none;
+  }
+  .simple-fields h2 { color: CanvasText; }
+}
