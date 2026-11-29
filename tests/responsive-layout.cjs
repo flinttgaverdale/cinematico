@@ -86,11 +86,15 @@ async function checkSafeAreas(browser){
    });
    assert.match(form.font,/^Inter\b/,'The progression keeps the chord typeface');
    assert.equal(form.weight,'500');
-   assert.ok(form.size>=21*fontScale-1&&form.size<=24*fontScale+1,'Compact chord typography respects text enlargement');
+   assert.ok(form.size>=23*fontScale-1&&form.size<=28*fontScale+1,'Prominent chord typography respects text enlargement');
    assert.ok(form.height>=48,'Progression display retains 48px target');
    const brand=await page.locator('.brand h1').evaluate(el=>({size:parseFloat(getComputedStyle(el).fontSize),weight:Number(getComputedStyle(el).fontWeight)}));
-   assert.ok(brand.size>=18*fontScale-1&&brand.size<=21*fontScale+1&&brand.weight<=600,'Light compact wordmark');
-   assert.ok((await page.locator('.top').boundingBox()).height<=52*fontScale+2,'Compact header');
+   assert.ok(brand.size>=20*fontScale-1&&brand.size<=26*fontScale+1&&brand.weight===700,'The wordmark has a bold display hierarchy');
+   assert.ok((await page.locator('.brand').boundingBox()).height<=52*fontScale+2,'The brand row stays compact');
+   for(const tab of await page.locator('.workspace-tabs button').all()){
+    const target=await tab.boundingBox();
+    assert.ok(Math.min(target.width,target.height)>=48,'Workspace navigation keeps a 48px target');
+   }
    assert.equal(await page.locator('#simpleExplore').evaluate(el=>getComputedStyle(el).backgroundColor),'rgb(255, 153, 79)','Orange primary action');
    const color=(selector,property='color')=>page.locator(selector).first().evaluate((el,key)=>getComputedStyle(el)[key],property);
    assert.equal(await color('#simpleIntentTitle'),'rgb(217, 175, 123)','Intention uses amber');
@@ -147,11 +151,22 @@ async function checkSafeAreas(browser){
    assert.ok(!(await page.locator('.route-index').first().isVisible()),'Decorative route number is absent visually');
    const routeStyles=await page.locator('.simple-path').evaluateAll(cards=>cards.map(card=>{
      const style=getComputedStyle(card);
-     return {tone:style.getPropertyValue('--route-tone').trim(),border:style.borderRadius,art:getComputedStyle(card,'::before').content};
+     const art=card.querySelector('.route-art');
+     const artwork=art.getBoundingClientRect(), chords=card.querySelector('.simple-chips').getBoundingClientRect();
+     return {
+       tone: style.getPropertyValue('--route-tone').trim(),
+       width: artwork.width,
+       height: artwork.height,
+       type: card.dataset.routeType,
+       source: art.querySelector('use').getAttribute('href'),
+       hidden: art.getAttribute('aria-hidden'),
+       overlapsChord: artwork.left<chords.right-1&&artwork.right>chords.left+1&&artwork.top<chords.bottom-1&&artwork.bottom>chords.top+1
+     };
    }));
    assert.deepEqual(routeStyles.map(s=>s.tone),['#f6b16d','#b6d9aa','#d1b9f2'],'Three route cards have distinct accents');
-   assert.ok(routeStyles.every(s=>parseFloat(s.border)>0),'Proposal cards use rounded surfaces');
-   if(width>=840)assert.ok(routeStyles.every(s=>s.art!=='none'),'Desktop cards have decorative artwork');
+   assert.ok(routeStyles.every(s=>s.source==='#art-'+s.type),'Each named route uses its matching drawing');
+   assert.ok(routeStyles.every(s=>s.width>=48&&s.height>=32&&s.hidden==='true'&&!s.overlapsChord),
+    'Artwork remains visible without intersecting the readable chord area or adding screen-reader noise');
 
    if(width===390||width===412){
      if(fontScale===1&&height>=800){
