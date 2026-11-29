@@ -91,6 +91,8 @@ async function checkSafeAreas(browser){
    assert.equal(form.weight,'500');
    assert.ok(form.size>=23*fontScale-1&&form.size<=28*fontScale+1,'Prominent chord typography respects text enlargement');
    assert.ok(form.height>=48,'Progression display retains 48px target');
+   assert.ok(form.height<=Math.max(56,56*fontScale),'One-line progression stays compact');
+   if(width>=870)assert.equal(await page.locator('.simple-fields').evaluate(el=>getComputedStyle(el,'::after').display),'none','No decorative vertical filler beneath progression');
    const brand=await page.locator('.brand h1').evaluate(el=>({size:parseFloat(getComputedStyle(el).fontSize),weight:Number(getComputedStyle(el).fontWeight)}));
    assert.ok(brand.size>=20*fontScale-1&&brand.size<=26*fontScale+1&&brand.weight===700,'The wordmark has a bold display hierarchy');
    assert.ok((await page.locator('.brand').boundingBox()).height<=52*fontScale+2,'The brand row stays compact');
@@ -166,7 +168,7 @@ async function checkSafeAreas(browser){
        overlapsChord: artwork.left<chords.right-1&&artwork.right>chords.left+1&&artwork.top<chords.bottom-1&&artwork.bottom>chords.top+1
      };
    }));
-   assert.deepEqual(routeStyles.map(s=>s.tone),['#f6b16d','#b6d9aa','#d1b9f2'],'Three route cards have distinct accents');
+   assert.deepEqual(routeStyles.map(s=>s.tone),['#ffc076','#a9edc9','#d8baff'],'Three route cards have distinct accents');
    assert.ok(routeStyles.every(s=>s.source==='#art-'+s.type),'Each named route uses its matching drawing');
    assert.ok(routeStyles.every(s=>s.width>=48&&s.height>=32&&s.hidden==='true'&&!s.overlapsChord),
     'Artwork remains visible without intersecting the readable chord area or adding screen-reader noise');
