@@ -669,3 +669,29 @@ label.composer-listen-note { display: flex; align-items: center; gap: var(--spac
   #userProgress button[aria-pressed="true"] { border-block-end-color: Highlight; }
   .simple-play-button::before, .composer-audio-button::before { background: ButtonText; }
 }
+
+/* Editorial hierarchy — keep chord facts visible and leave analysis on demand. */
+#userAlternatives .alternative-notes {
+  color: var(--txt);
+  font: 500 .9375rem/1.45 var(--ui-font);
+}
+#userAlternatives .alternative-common {
+  color: var(--proposal-accent, #a1c3b4);
+  font-size: .8125rem;
+}
+#userAlternatives .alternative-details,
+#mods .mod-details {
+  margin-block-start: var(--space-2);
+}
+#userAlternatives .alternative-details > summary,
+#mods .mod-details > summary {
+  min-block-size: var(--tap);
+  align-content: center;
+}
+#voiceLeading .vl-movements {
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+@media (forced-colors: active) {
+  #userAlternatives .alternative-common { color: CanvasText; }
+}
