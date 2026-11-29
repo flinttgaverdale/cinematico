@@ -174,6 +174,7 @@ const BASE = process.env.CINEMATICO_TEST_URL || 'http://127.0.0.1:4173/';
       assert.equal(await page.locator('.simple-path').count(), 3);
       const noOverflow=await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+2);
       assert.ok(noOverflow,'Create should not overflow its viewport width');
+      await page.locator('.simple-path').first().locator(':scope > details > summary').click();
       await page.locator('.simple-path [data-open-advanced]').first().click();
       assert.equal(await page.locator('body').getAttribute('data-workspace'), 'advanced');
       assert.equal(await page.locator('body').getAttribute('data-study'),'chords','Explicit Choose and analyze goes to chords');
