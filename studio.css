@@ -704,3 +704,22 @@ label.composer-listen-note { display: flex; align-items: center; gap: var(--spac
 @media (forced-colors: active) {
   .simple-link-facts li span { color: CanvasText; }
 }
+
+/* Keep navigation labels intact, including at enlarged system text sizes. */
+.advanced-tabs {
+  display: flex;
+  flex-wrap: wrap;
+}
+.advanced-tabs button {
+  flex: 1 1 0;
+  min-inline-size: max-content;
+  max-inline-size: 100%;
+}
+.advanced-tabs .module-title {
+  overflow-wrap: normal;
+  word-break: normal;
+}
+@media (max-width: 430px) {
+  .advanced-tabs button { flex-basis: auto; }
+}
+.voice-edit .vl-controls { margin-block-start: var(--space-2); }
