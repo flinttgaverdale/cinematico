@@ -73,5 +73,5 @@ assert.match(h,/class="composer-path-arrow/);
 assert.match(h,/composer-path-analysis/);
 assert.match(h,/link\.operator/);
 assert.match(h,/composer-path-contrast/);
-assert.match(h,/Qué cambia entre los acordes/);
+assert.match(h,/<details class="composer-path-analysis"><summary aria-label="Más sobre este camino">Más<\/summary>/);
 console.log('PASS composer continuity: '+totalRoutes+' routes, '+totalLinks+' observable links, '+recognized+' P/L/R links, no asserted voice leading.');

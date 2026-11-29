@@ -36,10 +36,16 @@ const base=process.env.CINEMATICO_TEST_URL||'http://127.0.0.1:4173/';
    await cards.first().locator(':scope > details > summary').click();
    await cards.first().getByRole('button',{name:'Continuación',exact:true}).click();
    assert.match(await page.locator('#simpleListenStatus').textContent(),/Escuchando Continuación/);
+   const options=page.locator('.simple-path').first().locator(':scope > details > summary');
+   await options.click();
+   await page.waitForFunction(()=>document.querySelector('#simpleListenStatus').textContent==='Escucha detenida.');
+   assert.equal(await page.locator('[data-simple-preview][aria-pressed="true"]').count(),0,'Closing Más stops the hidden playback');
+
    await cards.first().getByRole('button',{name:'Escuchar',exact:true}).click();
    assert.match(await page.locator('#simpleListenStatus').textContent(),/Escuchando la propuesta/);
    await cards.first().getByRole('button',{name:'Detener',exact:true}).click();
    assert.match(await page.locator('#simpleListenStatus').textContent(),/Escucha detenida/);
+   await options.click();
    await cards.first().getByRole('button',{name:'Piano interpretado',exact:true}).click();
    assert.match(await page.locator('#simpleListenStatus').textContent(),/mismo piano, realización expresiva/);
    assert.match(await cards.first().textContent(),/Ejercicio original/);

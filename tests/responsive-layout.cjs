@@ -159,7 +159,8 @@ async function checkSafeAreas(browser){
    for(const card of await page.locator('.simple-path').all()){
      for(const selector of [':scope > details > summary','.simple-audio-row button']){
        const control=card.locator(selector);
-       assert.ok((await control.boundingBox()).height>=48,'Analysis and explanation controls preserve touch height');
+       const target=await control.boundingBox();
+       assert.ok(Math.min(target.height,target.width)>=48,'The More disclosure preserves a 48 by 48px touch target');
      }
    }
    await page.mouse.move(0,0);
@@ -250,6 +251,13 @@ async function checkSafeAreas(browser){
        await page.locator('#contrastLens').selectOption('contrast');
        assert.ok(await page.locator('#userAlternatives .tech-card').count()>0,'Contrast alternatives remain available');
        assert.equal(await page.locator('#userAlternatives .alternative-details[open]').count(),0);
+       assert.equal(await page.locator('#userAlternatives .tech-card > small').count(),0,'Contrast rank is absent from the alternative list');
+       assert.ok(!(await page.locator('#studyTonalDetails > summary').isVisible()),'Tonal analysis starts inside Más');
+       await page.locator('#studyMore > summary').click();
+       assert.ok(await page.locator('#studyAnalysisDetails > summary').isVisible(),'Analysis stays reachable');
+       assert.equal(await page.evaluate(()=>document.querySelector('#userAlternatives').compareDocumentPosition(document.querySelector('#studyMore'))&Node.DOCUMENT_POSITION_FOLLOWING),4,
+        'Playable alternatives precede analysis');
+       await page.locator('#studyMore > summary').click();
        await overflow(page,'Compact alternatives '+width);
 
      }
@@ -287,7 +295,7 @@ async function checkSafeAreas(browser){
      }
      if(mode==='tools'){
        for(const panel of await page.locator('.study-tool > summary').all()) await panel.click();
-       assert.deepEqual(await page.locator('.study-tool > summary').allTextContents(),['Cómo enlazar los acordes','Otros acordes','Explorar tonalidades']);
+       assert.deepEqual(await page.locator('.study-tool > summary').allTextContents(),['Cómo enlazar los acordes','Cambiar un acorde','Explorar tonalidades']);
        assert.equal(await page.locator('#vlStyleNote').isVisible(),false,'Style explanation is optional');
        assert.equal(await page.locator('#vlChord').isVisible(),false,'Voice note locks are optional');
        assert.ok(await page.locator('#voiceLeading').evaluate(el=>Boolean(el.compareDocumentPosition(document.querySelector('#vlEditDetails'))&Node.DOCUMENT_POSITION_FOLLOWING)),'Graph precedes editing controls');

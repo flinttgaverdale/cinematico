@@ -310,7 +310,7 @@ label[for="simpleReference"] { color: var(--reference-accent); font-weight: 600;
 .simple-play-button[aria-pressed="true"], .composer-audio-button[aria-pressed="true"] { background: var(--proposal-surface); border-color: transparent; color: var(--proposal-accent); }
 :is(.simple-play-button,.composer-audio-button)[aria-pressed="true"]::before { clip-path: none; }
 .simple-path > details { grid-column: 1 / -1; border-block-start: 0; min-width: 0; }
-.simple-path > details > summary { padding-inline: var(--space-1); }
+.simple-path > details > summary { min-inline-size: var(--tap); padding-inline: var(--space-1); }
 .simple-path > details:not([open]) > summary { white-space: nowrap; }
 .simple-path details details { padding-inline-start: var(--space-2); border-inline-start: 1px solid var(--line); }
 .simple-path summary, .composer-path-analysis summary, .help-details summary { color: var(--muted); font-size: .875rem; }
@@ -531,9 +531,7 @@ article[data-study-panel="inspire"], .study-tool:has(#mods) { --section-surface:
 #labVoiceOutput .tech-card strong { color: var(--txt); }
 .tonal-options { display: grid; gap: var(--space-2); }
 .tonal-reading, .observation, .composer-path-contrast { color: var(--muted); }
-.modtop, .mod-pivots { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
-.modtop { color: var(--sage); font-size: var(--metadata); margin-block-end: var(--space-2); }
-.mod-index { font: 400 var(--metadata)/1 var(--technical-font); color: var(--muted); }
+.mod-pivots { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
 .mod-route, .mod p, .mod-evidence, .mod-status { margin-block-start: var(--space-2); }
 .mod-route {
   display: grid;
@@ -573,8 +571,6 @@ article[data-study-panel="inspire"], .study-tool:has(#mods) { --section-surface:
 .composer-ideas-focus, .composer-listen-status { color: var(--sage); }
 .composer-path-grid, .composer-path-facts, .composer-audio-actions { margin-block-start: var(--space-3); }
 .composer-path-card { min-width: 0; border-block-start: 1px solid var(--line); padding-block-start: var(--space-3); }
-.composer-path-number { margin-block-end: var(--space-2); color: var(--sage); font: 400 var(--metadata)/1.35 var(--technical-font); }
-.composer-path-operator { color: var(--gold); font-family: var(--technical-font); }
 .composer-path-progression { background: transparent; padding: var(--space-1) 0; }
 .composer-path-chord { font-size: var(--chord-size); letter-spacing: -.025em; }
 .composer-path-facts, .composer-audio-actions { display: flex; flex-wrap: wrap; gap: var(--space-2); }
@@ -671,13 +667,34 @@ label.composer-listen-note { display: flex; align-items: center; gap: var(--spac
 }
 
 /* Editorial hierarchy — keep chord facts visible and leave analysis on demand. */
+#userAlternatives {
+  container-type: inline-size;
+  margin-block: var(--space-4);
+}
+#userAlternatives > h3 {
+  color: var(--proposal-accent);
+  margin-block-end: var(--space-2);
+}
+.alternative-filter { margin-block-end: var(--space-2); }
+@container (min-width: 20rem) {
+  .alternative-filter {
+    display: grid;
+    grid-template-columns: minmax(6rem, .6fr) minmax(0, 1fr);
+    align-items: center;
+    gap: var(--space-2);
+  }
+}
+#userAlternatives .tech-card h3 {
+  font-size: var(--chord-size);
+  margin-block-start: 0;
+}
 #userAlternatives .alternative-notes {
   color: var(--txt);
   font: 500 .9375rem/1.45 var(--ui-font);
 }
 #userAlternatives .alternative-common {
   color: var(--proposal-accent, #a1c3b4);
-  font-size: .8125rem;
+  font-size: var(--support-size);
 }
 #userAlternatives .alternative-details,
 #mods .mod-details {
@@ -695,6 +712,14 @@ label.composer-listen-note { display: flex; align-items: center; gap: var(--spac
 @media (forced-colors: active) {
   #userAlternatives .alternative-common { color: CanvasText; }
 }
+
+.composer-path-chord { font-size: var(--chord-size); font-weight: 600; }
+.composer-path-card .composer-audio-button {
+  background: var(--proposal-surface);
+  color: var(--proposal-accent);
+}
+.composer-preview-duration { color: var(--muted); }
+.neo-kept { color: var(--proposal-accent); font-size: var(--support-size); }
 
 /* Link facts within a continuation: readable on compact displays. */
 .simple-link-facts ul { margin-block: var(--space-2); padding: 0; list-style: none; }
@@ -751,5 +776,5 @@ label.composer-listen-note { display: flex; align-items: center; gap: var(--spac
   .simple-path:not([data-composer-experiment]) > details[open] { grid-column: 1 / -1; grid-row: 2; }
 }
 @media (forced-colors: active) {
- .simple-path .simple-audio-row .simple-play-button { color: ButtonText; background: ButtonFace; border: 1px solid ButtonText; }
+ :is(.simple-path .simple-audio-row .simple-play-button,.composer-path-card .composer-audio-button) { color: ButtonText; background: ButtonFace; border: 1px solid ButtonText; }
 }
