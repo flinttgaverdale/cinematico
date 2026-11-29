@@ -37,7 +37,7 @@ const base=process.env.CINEMATICO_TEST_URL||'http://127.0.0.1:4173/';
    await cards.first().getByRole('button',{name:'Continuación',exact:true}).click();
    assert.match(await page.locator('#simpleListenStatus').textContent(),/Escuchando Continuación/);
    await cards.first().getByRole('button',{name:'Escuchar',exact:true}).click();
-   assert.match(await page.locator('#simpleListenStatus').textContent(),/Escuchando Escuchar/);
+   assert.match(await page.locator('#simpleListenStatus').textContent(),/Escuchando la propuesta/);
    await cards.first().getByRole('button',{name:'Detener',exact:true}).click();
    assert.match(await page.locator('#simpleListenStatus').textContent(),/Escucha detenida/);
    await cards.first().getByRole('button',{name:'Piano interpretado',exact:true}).click();
