@@ -172,6 +172,7 @@ const BASE = process.env.CINEMATICO_TEST_URL || 'http://127.0.0.1:4173/';
       await page.locator('[data-study-open="chords"]').click();
       assert.ok(await page.locator('#userChords').isVisible(),'Progression editor opens only on request');
       assert.ok(!(await page.locator('#circle').isVisible()),'Reference wheel stays out of the progression workflow');
+      await page.locator('#studyMore > summary').click();
       await page.locator('#studyTonalDetails > summary').click();
       assert.ok((await page.locator('#userTonalReading').innerText()).includes('Do') || (await page.locator('#userTonalReading').innerText()).includes('C mayor'), 'Cadential tonal hypothesis must render when expanded');
       await page.locator('#workspaceExplore').click();
