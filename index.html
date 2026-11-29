@@ -495,7 +495,7 @@ function renderComposerExplorations(){
    '<div class="composer-audio-actions"><button type="button" class="composer-audio-button" data-composer-preview="'+i+'" aria-pressed="false" aria-label="Escuchar maqueta armónica '+(i+1)+'">Escuchar</button><span>Piano sintetizado · '+esc(composerEqualChordDuration?(route.chords.length*2)+' s':'8 s')+'</span></div>'+
    analysis(route)+'</article>').join("")+'</div>'+
   '<p class="composer-path-contrast"><strong>Para elegir:</strong> '+esc(contrast)+'</p>'+
-  '<p class="composer-listen-note">Mismo piano sintetizado en ambas rutas.</p>'+
+  '<p class="composer-listen-note">Mismo piano sintetizado. Sin MIDI ni orquestación.</p>'+
   '<details class="composer-proof"><summary>Fuentes y alcance</summary>'+
   '<p>'+esc(study.work)+' · '+esc(study.evidence.includes("A")?"Análisis con ejemplos notados o reducción musical publicada":study.evidence.includes("B")?"Análisis contextual y testimonios documentados":"Testimonio sobre el proceso creativo")+
   ' (nivel '+study.evidence+'). '+esc(study.limit)+'</p>'+
