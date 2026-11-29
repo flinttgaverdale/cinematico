@@ -73,7 +73,8 @@ const BASE = process.env.CINEMATICO_TEST_URL || 'http://127.0.0.1:4173/';
       await page.locator('#composerHere').selectOption('horner');
       assert.ok((await page.locator('.composer-path-card').first().innerText()).includes('Em'),'Horner transforms a C triad to Em');
       assert.equal(await page.locator('#composer').inputValue(),'horner');
-      assert.equal(await page.locator('.composer-path-operator').count(),6,'Both Horner paths show three precise transformations');
+      assert.equal(await page.locator('.composer-path-operator').count(),6,'Both Horner paths keep three precise transformations');
+      assert.equal(await page.locator('.composer-path-operator:visible').count(),0,'Transformation symbols are optional');
       assert.deepEqual(await page.locator('.composer-path-card').first().locator('.composer-path-operator').allTextContents(),['P','L','R']);
       await page.locator('.composer-path-card').first().locator('.composer-path-analysis summary').click();
       const detail=await page.locator('.composer-path-card').first().locator('.composer-path-analysis').innerText();
@@ -81,7 +82,7 @@ const BASE = process.env.CINEMATICO_TEST_URL || 'http://127.0.0.1:4173/';
       assert.ok(detail.includes('C → B'),'L moves only a semitone');
       assert.ok(detail.includes('E → D'),'R moves only a whole tone');
       assert.ok(detail.includes('no se han supuesto octavas'),'Do not invent real voicings');
-      assert.ok((await page.locator('.composer-path-contrast').innerText()).length>30);
+      assert.ok((await page.locator('.composer-path-contrast').textContent()).length>30);
       // Deterministic Web Audio adapter: verifies user-initiated play/stop, not acoustic realism.
       await page.evaluate(()=>{
         window.__previewStats={opened:0,closed:0,notes:0};
@@ -113,15 +114,20 @@ const BASE = process.env.CINEMATICO_TEST_URL || 'http://127.0.0.1:4173/';
       assert.equal(await page.locator('[data-composer-preview="0"]').getAttribute('aria-pressed'),'false');
       await page.locator('#quickKey').selectOption('C');
 
+      const listeningOptions=page.locator('.composer-proof > summary');
+      assert.ok(!(await page.locator('.composer-path-facts').first().isVisible()),'Counts are tucked away by default');
+      assert.ok(!(await page.locator('#composerEqualChordDuration').isVisible()),'Playback options start collapsed');
+      await listeningOptions.click();
       assert.ok((await page.locator('.composer-path-contrast').innerText()).includes('P–L–R frente a R–L–P'),'Horner A/B must reveal transformation order');
       await page.locator('#composer').selectOption('giacchino');
       const giacchinoContrast=await page.locator('.composer-path-contrast').innerText();
       assert.ok(giacchinoContrast.includes('misma secuencia de fundamentales'),'Giacchino paths share chord roots');
       assert.ok(giacchinoContrast.includes('extensiones de color'),'Giacchino difference is extension color');
       await page.locator('#composerEqualChordDuration').check();
-      assert.ok((await page.locator('.composer-audio-actions').first().innerText()).includes('10 s'),'Five chords take ten seconds at a fixed two-second harmonic pulse');
+      assert.equal(await page.evaluate(()=>document.activeElement.id),'composerEqualChordDuration','Playback options stay open and focused');
+      assert.ok((await page.locator('.composer-preview-duration li').first().innerText()).includes('10 s'),'Five chords take ten seconds at a fixed two-second harmonic pulse');
       await page.locator('#composerEqualChordDuration').uncheck();
-      assert.ok((await page.locator('.composer-audio-actions').first().innerText()).includes('8 s'),'Default A/B returns to matched phrase duration');
+      assert.ok((await page.locator('.composer-preview-duration li').first().innerText()).includes('8 s'),'Default A/B returns to matched phrase duration');
       await page.locator('#composer').selectOption('horner');
 
       assert.equal(await page.locator('#userChords').inputValue(),'',"Reference exercises must not overwrite the user progression");
@@ -166,6 +172,7 @@ const BASE = process.env.CINEMATICO_TEST_URL || 'http://127.0.0.1:4173/';
       await page.locator('[data-study-open="chords"]').click();
       assert.ok(await page.locator('#userChords').isVisible(),'Progression editor opens only on request');
       assert.ok(!(await page.locator('#circle').isVisible()),'Reference wheel stays out of the progression workflow');
+      await page.locator('#studyMore > summary').click();
       await page.locator('#studyTonalDetails > summary').click();
       assert.ok((await page.locator('#userTonalReading').innerText()).includes('Do') || (await page.locator('#userTonalReading').innerText()).includes('C mayor'), 'Cadential tonal hypothesis must render when expanded');
       await page.locator('#workspaceExplore').click();
@@ -174,6 +181,7 @@ const BASE = process.env.CINEMATICO_TEST_URL || 'http://127.0.0.1:4173/';
       assert.equal(await page.locator('.simple-path').count(), 3);
       const noOverflow=await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+2);
       assert.ok(noOverflow,'Create should not overflow its viewport width');
+      await page.locator('.simple-path').first().locator(':scope > details > summary').click();
       await page.locator('.simple-path [data-open-advanced]').first().click();
       assert.equal(await page.locator('body').getAttribute('data-workspace'), 'advanced');
       assert.equal(await page.locator('body').getAttribute('data-study'),'chords','Explicit Choose and analyze goes to chords');
@@ -241,6 +249,8 @@ const BASE = process.env.CINEMATICO_TEST_URL || 'http://127.0.0.1:4173/';
       await page.locator('#neoOperation').selectOption('S');
       assert.deepEqual(await page.locator('#neoResult .neo-common').allTextContents(),['E','E'],
         'SLIDE highlights the tone actually shared by both triads');
+      assert.ok(!(await page.locator('#neoResult details p').first().isVisible()),'SLIDE terminology is optional');
+      await page.locator('#neoResult summary').click();
       assert.ok((await page.locator('#neoResult').innerText()).includes('SLIDE'),
         'SLIDE must render two voice movements without a browser exception');
       assert.deepEqual(errors, [], 'Browser errors: ' + errors.join('; '));

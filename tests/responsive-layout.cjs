@@ -157,9 +157,10 @@ async function checkSafeAreas(browser){
      }
    }
    for(const card of await page.locator('.simple-path').all()){
-     for(const selector of [':scope > details > summary','[data-open-advanced]']){
+     for(const selector of [':scope > details > summary','.simple-audio-row button']){
        const control=card.locator(selector);
-       assert.ok((await control.boundingBox()).height>=48,'Analysis and explanation controls preserve touch height');
+       const target=await control.boundingBox();
+       assert.ok(Math.min(target.height,target.width)>=48,'The More disclosure preserves a 48 by 48px touch target');
      }
    }
    await page.mouse.move(0,0);
@@ -168,6 +169,9 @@ async function checkSafeAreas(browser){
    for(const card of await page.locator('.simple-path').all()){
     const action=card.locator('.simple-audio-row');
     assert.ok(await action.isVisible());
+    assert.equal(await action.locator('button').count(),1,'One prominent listening action');
+    assert.equal(await card.locator('[data-open-advanced]').isVisible(),false,'Advanced analysis is optional');
+    assert.equal(await card.locator('.simple-extra-actions').isVisible(),false,'Extra actions stay collapsed');
     if(width<=430)for(const button of await action.locator('button').all())assert.ok((await button.boundingBox()).height>=48,'Audio touch target');
    }
    await page.locator('.simple-path').first().locator(':scope > details > summary').click();
@@ -197,6 +201,15 @@ async function checkSafeAreas(browser){
    await check(page,'.advanced-navigation',gutter,width,'Advanced choice');
    assert.equal(await color('[data-study-open="chords"] .module-title'),'rgb(163, 185, 206)','Analysis uses blue');
    assert.equal(await color('[data-study-open="inspire"] .module-title'),'rgb(179, 163, 210)','Inspiration uses lavender');
+   const navBroken=await page.locator('.advanced-tabs .module-title').evaluateAll(labels=>labels.flatMap(label=>{
+     const node=label.firstChild,range=document.createRange();
+     return [...node.textContent.matchAll(/\p{L}+/gu)].filter(word=>{
+       range.setStart(node,word.index);range.setEnd(node,word.index+word[0].length);
+       return range.getClientRects().length!==1;
+     }).map(word=>word[0]);
+   }));
+   assert.deepEqual(navBroken,[],'Advanced navigation keeps words intact');
+
 
    assert.equal(await page.locator('#studioGuide').count(),0,'Advanced study should start with the area chooser');
    await overflow(page,'Advanced home '+width);
@@ -224,6 +237,29 @@ async function checkSafeAreas(browser){
      }
      if(mode==='chords'){
        assert.equal(await color('label[for="userChords"]'),'rgb(163, 185, 206)','Own material uses analysis blue');
+       await page.locator('#userChords').fill('Am F C G');
+       await page.locator('#userAnalyze').click();
+       const alternatives=page.locator('#userAlternatives .tech-card');
+       assert.ok(await alternatives.count()>0,'Chord alternatives still render');
+       assert.ok(await alternatives.first().locator('.alternative-notes').isVisible(),'Notes remain visible');
+       assert.ok(await alternatives.first().locator('.alternative-common').first().isVisible(),'Common tones remain visible');
+       assert.equal(await page.locator('#userAlternatives .alternative-details[open]').count(),0,'Analysis is optional by default');
+       const explanation=alternatives.first().locator('.alternative-details');
+       await explanation.locator('summary').click();
+       assert.ok(await explanation.locator('p').first().isVisible(),'Explanation remains available');
+       await explanation.locator('summary').click();
+       await page.locator('#contrastLens').selectOption('contrast');
+       assert.ok(await page.locator('#userAlternatives .tech-card').count()>0,'Contrast alternatives remain available');
+       assert.equal(await page.locator('#userAlternatives .alternative-details[open]').count(),0);
+       assert.equal(await page.locator('#userAlternatives .tech-card > small').count(),0,'Contrast rank is absent from the alternative list');
+       assert.ok(!(await page.locator('#studyTonalDetails > summary').isVisible()),'Tonal analysis starts inside Más');
+       await page.locator('#studyMore > summary').click();
+       assert.ok(await page.locator('#studyAnalysisDetails > summary').isVisible(),'Analysis stays reachable');
+       assert.equal(await page.evaluate(()=>document.querySelector('#userAlternatives').compareDocumentPosition(document.querySelector('#studyMore'))&Node.DOCUMENT_POSITION_FOLLOWING),4,
+        'Playable alternatives precede analysis');
+       await page.locator('#studyMore > summary').click();
+       await overflow(page,'Compact alternatives '+width);
+
      }
      if(mode==='inspire'){
        assert.equal(await color('label[for="emotion"]'),'rgb(217, 175, 123)','Advanced intention uses amber');
@@ -259,6 +295,23 @@ async function checkSafeAreas(browser){
      }
      if(mode==='tools'){
        for(const panel of await page.locator('.study-tool > summary').all()) await panel.click();
+       assert.deepEqual(await page.locator('.study-tool > summary').allTextContents(),['Cómo enlazar los acordes','Cambiar un acorde','Explorar tonalidades']);
+       assert.equal(await page.locator('#vlStyleNote').isVisible(),false,'Style explanation is optional');
+       assert.equal(await page.locator('#vlChord').isVisible(),false,'Voice note locks are optional');
+       assert.ok(await page.locator('#voiceLeading').evaluate(el=>Boolean(el.compareDocumentPosition(document.querySelector('#vlEditDetails'))&Node.DOCUMENT_POSITION_FOLLOWING)),'Graph precedes editing controls');
+       await page.locator('#vlEditDetails > summary').click();
+       assert.ok(await page.locator('#vlChord').isVisible(),'Voice editing remains accessible');
+       await page.locator('#vlEditDetails > summary').click();
+
+       assert.equal(await page.locator('#voiceLeading .vl-movements').isVisible(),false,'Detailed intervals are optional');
+       assert.ok(await page.locator('#mods .mod').count()>0,'Tonal routes remain available');
+       assert.equal(await page.locator('#mods .mod-details[open]').count(),0,'Tonal explanations are collapsed initially');
+       const firstRoute=page.locator('#mods .mod-details').first();
+       await firstRoute.locator('summary').click();
+       assert.ok(await firstRoute.locator('.mod-feel').isVisible(),'Tonal explanation opens on request');
+       await firstRoute.locator('summary').click();
+       await overflow(page,'Optional tool explanations '+width);
+
        const chart=page.getByRole('region',{name:'Gráfico de conducción de voces'});
        assert.ok(await chart.isVisible());
        if(width<=430){

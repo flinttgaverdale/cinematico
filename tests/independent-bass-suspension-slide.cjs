@@ -49,5 +49,5 @@ for(const op of ["P","L","R"]){
  assert.equal(result.common.length,2);
  assert.equal(result.movements.length,1);
 }
-assert.ok(fs.readFileSync(path.join(__dirname,"../index.html"),"utf8").includes('<option value="S">S · SLIDE</option>'));
+assert.match(fs.readFileSync(path.join(__dirname,"../index.html"),"utf8"),/<select id="neoOperation"[^>]*>[\s\S]*?option value="S">[^<]+<\/option>/);
 console.log("PASS independent bass, sus4 gestures, minor add9 and SLIDE across 12 roots, without rewriting input.");
