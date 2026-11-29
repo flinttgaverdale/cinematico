@@ -897,7 +897,7 @@ body {
 .node-disc { fill: #27252c; stroke: #4a4455; }
 .node[aria-pressed="true"] .node-disc { fill: var(--analysis-surface); stroke: var(--analysis-accent); }
 .mod[data-kind="color"] { border-color: #6c4632; background: #30231d; }
-@container (min-width: 47rem) {
+@media (min-width: 840px) {
   .simple-results { grid-template-columns: repeat(3,minmax(0,1fr)); gap: .875rem; }
   .simple-path:not([data-composer-experiment]) {
     padding: .875rem;
@@ -926,4 +926,12 @@ body {
   }
   .simple-path:not([data-composer-experiment]) h3 { color: CanvasText; }
   .simple-path:not([data-composer-experiment])::before { display: none; }
+}
+
+.brand-studio { font-weight: 400; }
+@media (max-width: 839px) {
+  .simple-path:not([data-composer-experiment]) { border-inline-start: 3px solid var(--route-tone); }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; }
 }
