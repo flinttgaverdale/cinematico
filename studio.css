@@ -1377,3 +1377,72 @@ body {
   .study-tool > summary::before { background: CanvasText; }
   .reference-flow > .heroresult,.reference-flow .card:has(#emotionProgress),#userAlternatives .tech-card,.composer-path-card,.study-tool .mod { background-image: none; }
 }
+
+/* v90: integrated artwork, compact composition and a real chromatic ring. */
+.top { gap: .4rem; margin-block-end: .65rem; }
+.simple-fields > div { gap: .1rem; }
+#simpleChords { border: 0; border-block-end: 1px solid #72503f; border-radius: .35rem; background: #1c191e; }
+#simpleChordsHelp { margin-block-start: .05rem; }
+.simple-settings { gap: .25rem; }
+.simple-section-title { margin-block-end: .2rem; }
+.simple-intent-pills button { flex-direction: row; gap: .2rem; }
+.simple-intent-pills button svg { flex: none; }
+.simple-actions { margin-block-start: .35rem; }
+.simple-results { margin-block-start: .65rem; gap: .5rem; }
+.simple-results-intro { padding-block: 0; }
+.simple-path:not([data-composer-experiment]) {
+  position: relative; isolation: isolate; overflow: clip;
+  padding: .65rem; gap: .15rem .5rem;
+  border: 1px solid var(--route-edge);
+  background: var(--route-surface);
+  grid-template-columns: minmax(0,1fr) auto;
+}
+.simple-path:not([data-composer-experiment]) > .route-art {
+  position: absolute; inset: 0; width: 100%; height: 100%; min-block-size: 0;
+  z-index: -2; border-radius: 0; background: none; pointer-events: none;
+}
+.simple-path:not([data-composer-experiment]) > .route-art svg { width: 100%; height: 100%; opacity: .92; }
+.simple-path:not([data-composer-experiment])::after {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(90deg,#18151de8 0%,#18151dbf 44%,#18151d30 100%),
+    linear-gradient(0deg,#18151de8 0%,transparent 75%);
+}
+.simple-path:not([data-composer-experiment]) .simple-path-heading { grid-area: 1 / 1 / 2 / -1; }
+.simple-path:not([data-composer-experiment]) .simple-chips { grid-area: 2 / 1 / 3 / -1; }
+.simple-path:not([data-composer-experiment]) .simple-audio-row { grid-area: 3 / 1 / 4 / 2; }
+.simple-path:not([data-composer-experiment]) > details:not([open]) { grid-area: 3 / 2 / 4 / 3; }
+.simple-path:not([data-composer-experiment]) > details[open] { grid-area: 4 / 1 / 5 / -1; padding: .5rem; border-radius: .4rem; background: #1c1921f5; }
+.simple-path:not([data-composer-experiment]) .simple-path-heading h3 { color: #f6eee7; font-weight: 650; }
+.simple-path:not([data-composer-experiment]) .simple-audio-row .simple-play-button { min-block-size: var(--tap); }
+.reference-flow .circlewrap { border: 0; background: radial-gradient(circle,#352d43 0%,#1b181f 55%,transparent 74%); padding: 0; }
+.circle .fifths-track { stroke: #5a515d; stroke-width: 1; stroke-dasharray: none; opacity: .9; }
+.circle .wheel-sector { fill: var(--sector-tone); stroke: #1c1921; stroke-width: 1.5; opacity: .82; }
+.circle .wheel-sheen { pointer-events: none; }
+.circle .node-disc { fill: none; stroke: none; pointer-events: none; }
+.circle .node text { fill: #17151b; font-size: 25px; font-weight: 700; }
+.circle .node[aria-pressed="true"] .wheel-sector { opacity: 1; stroke: #fff4df; stroke-width: 3; }
+.circle .node[aria-pressed="true"] .node-disc { fill: #17151b; stroke: #fff4df; stroke-width: 1; }
+.circle .node[aria-pressed="true"] text { fill: #fff4df; }
+.circle .node:focus-visible .wheel-sector { stroke: #fff4df; stroke-width: 4; }
+.circle .core { fill: #1b181f; stroke: #4e4359; }
+.circle .corekey { font-size: 58px; font-weight: 700; }
+@media (max-width: 430px) {
+  .simple-intent-pills button { flex-direction: column; gap: .1rem; }
+}
+@media (min-width: 870px) {
+  .top { margin-block-end: 1rem; }
+  .simple-path:not([data-composer-experiment]) { min-block-size: 210px; align-content: end; padding: .85rem; }
+  .simple-path:not([data-composer-experiment])::after { background: linear-gradient(0deg,#18151df5 0%,#18151dbb 35%,transparent 88%); }
+  .simple-path:not([data-composer-experiment]) > .route-art svg { opacity: 1; }
+  .simple-fields > div { grid-template-columns: minmax(7rem,.15fr) minmax(0,1fr); }
+}
+@media (forced-colors: active) {
+  .simple-path:not([data-composer-experiment])::after,.simple-path:not([data-composer-experiment]) > .route-art { display: none; }
+  .simple-path:not([data-composer-experiment]) .simple-path-heading h3 { color: CanvasText; }
+  .circle .wheel-sector { fill: Canvas; stroke: CanvasText; opacity: 1; }
+  .circle .wheel-sheen { display: none; }
+  .circle .node text { fill: CanvasText; }
+  .circle .node[aria-pressed="true"] .wheel-sector { fill: Highlight; stroke: Highlight; }
+  .circle .node[aria-pressed="true"] .node-disc { fill: Highlight; stroke: HighlightText; }
+  .circle .node[aria-pressed="true"] text { fill: HighlightText; }
+}
