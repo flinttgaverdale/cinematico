@@ -1,0 +1,57 @@
+name: Publish Cinematico Android beta 0.2.6
+
+on:
+  push:
+    branches: [maintenance/publicar-descargas-beta-0.2.6]
+    paths: [.github/workflows/publicar-descargas-beta-0.2.6.yml]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: cinematico-beta-0.2.6-release
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.repository == 'flinttgaverdale/cinematico'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify source and signed APK, upload and publish
+        working-directory: release-0.2.6
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RELEASE_TAG: beta-0.2.6
+          APK: Cinematico-Android-Beta-0.2.6.apk
+        run: |
+          set -euo pipefail
+          source=$(jq -er .sourceCommit build-info.json)
+          test "$source" = 2841b0d642bca6064bd7819fa829d11968f6f2e8
+          test "$(git ls-remote origin "refs/tags/${RELEASE_TAG}^{}" | cut -f1)" = "$source"
+          test "$(jq -er .apkSha256 build-info.json)" = 1c37fcbdce578f00358223d994ab14c4de064b06c94e0313306f00e72d82e787
+          test "$(sha256sum "$APK" | cut -d ' ' -f1)" = "$(jq -er .apkSha256 build-info.json)"
+          sha256sum --check --strict SHA256SUMS.txt
+
+          files=("$APK" SHA256SUMS.txt build-info.json)
+          if ! gh release view "$RELEASE_TAG" >/dev/null 2>&1; then
+            gh release create "$RELEASE_TAG" --verify-tag --draft --prerelease --latest=false \
+              --title 'Cinemático Studio 0.2.0-beta.6 · Android' --notes-file NOTAS.md "${files[@]}"
+          fi
+          working=$(mktemp -d)
+          gh release download "$RELEASE_TAG" --dir "$working" --pattern '*'
+          for file in "${files[@]}"; do
+            cmp "$file" "$working/$file"
+          done
+          (cd "$working" && sha256sum --check --strict SHA256SUMS.txt)
+
+          gh release view "$RELEASE_TAG" --json isPrerelease --jq '.isPrerelease' | grep -qx true
+          if gh release view "$RELEASE_TAG" --json isDraft --jq '.isDraft' | grep -qx true; then
+            gh release edit "$RELEASE_TAG" --draft=false --prerelease --latest=false
+          fi
+          gh release view "$RELEASE_TAG" --json isDraft --jq '.isDraft' | grep -qx false
+          gh release view "$RELEASE_TAG" --json url,isDraft,isPrerelease,assets
