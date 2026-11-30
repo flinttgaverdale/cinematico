@@ -374,7 +374,7 @@ body:not([data-study="tools"]) [data-study-panel="tools"] { display: none; }
 }
 .reference-flow > .head b, .reference-controls :is(label[for="quickKey"], label[for="mode"]),
 .card:has(#chords) > .cardhead b, .card[data-study-panel="chords"] > .cardhead b, label[for="userChords"],
-:is(#studyVoicesDetails,#studyTonalDetails,#studyAnalysisDetails) > summary,
+:where(#studyVoicesDetails,#studyTonalDetails,#studyAnalysisDetails) > summary,
 #labVoicesPanel > h3, #userAnalysis > h3, .study-tool :is(summary, .cardhead b) {
   color: var(--analysis-accent);
 }
