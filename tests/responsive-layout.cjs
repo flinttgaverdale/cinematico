@@ -300,6 +300,18 @@ async function checkSafeAreas(browser){
      }
      if(mode==='chords'){
        assert.equal(await color('label[for="userChords"]'),'rgb(163, 185, 206)','Own material uses analysis blue');
+       assert.equal(await color('#areaHeading'),'rgb(227, 204, 255)','Chord overview heading uses lavender');
+       assert.ok((await color('.advanced-navigation','backgroundImage')).includes('radial-gradient'),'Overview has an expressive surface before analysis');
+       assert.ok((await color('.card[data-study-panel="chords"] > .vl-controls','backgroundImage')).includes('radial-gradient'),'Progression editor has a warm color surface');
+       assert.equal(await page.locator('#studyVoicesDetails[open],#studyMore[open]').count(),0,'Overview remains collapsed');
+       assert.equal(await color('#studyVoicesDetails > summary'),'rgb(164, 238, 238)','Voice disclosure has turquoise identity while closed');
+       assert.equal(await color('#studyMore > summary'),'rgb(223, 199, 255)','Analysis disclosure has lavender identity while closed');
+       for(const summary of await page.locator('#studyVoicesDetails > summary,#studyMore > summary').all()){
+         assert.ok((await summary.boundingBox()).height>=48,'Overview disclosures preserve touch target');
+         assert.equal(await summary.evaluate(el=>getComputedStyle(el,'::after').content),'"+"','Collapsed disclosure has an explicit expansion symbol');
+       }
+       await overflow(page,'Closed colorful chord overview '+width);
+       await capture(page,`${width}x${height}-text${fontScale}-chords-overview`);
        await page.locator('#userChords').fill('Am F C G');
        await page.locator('#userAnalyze').click();
        const alternatives=page.locator('#userAlternatives .tech-card');
