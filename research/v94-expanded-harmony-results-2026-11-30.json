@@ -1,0 +1,121 @@
+{
+  "catalogs": 45,
+  "minorRoutes": 48,
+  "symmetricRoutes": 23,
+  "quartal": 352,
+  "mediants": 96,
+  "mixture": 36,
+  "examples": [
+    {
+      "id": "harmonicMinor",
+      "source": [
+        "Am",
+        "E7"
+      ],
+      "routes": [
+        [
+          "Bdim7",
+          "E",
+          "Am"
+        ],
+        [
+          "Ddim7",
+          "E",
+          "Am"
+        ],
+        [
+          "G♯dim",
+          "E",
+          "Am"
+        ]
+      ]
+    },
+    {
+      "id": "melodicMinor",
+      "source": [
+        "Am",
+        "E7"
+      ],
+      "routes": [
+        [
+          "G♯m7b5",
+          "E",
+          "Am"
+        ],
+        [
+          "Bm",
+          "E",
+          "Am"
+        ],
+        [
+          "D",
+          "E7",
+          "Am"
+        ]
+      ]
+    },
+    {
+      "id": "octatonic",
+      "source": [
+        "C",
+        "Cm"
+      ],
+      "routes": [
+        [
+          "Am7b5",
+          "Cm",
+          "Eb"
+        ],
+        [
+          "Eb",
+          "Edim",
+          "C7"
+        ],
+        [
+          "Am7b5",
+          "Cm7",
+          "Eb"
+        ]
+      ]
+    },
+    {
+      "id": "wholeTone",
+      "source": [
+        "Caug",
+        "Daug"
+      ],
+      "routes": [
+        [
+          "Caug",
+          "Daug",
+          "Caug"
+        ]
+      ]
+    },
+    {
+      "id": "hexatonic",
+      "source": [
+        "Caug",
+        "Db"
+      ],
+      "routes": [
+        [
+          "Fm",
+          "Caug",
+          "DbmMaj7"
+        ],
+        [
+          "Fm",
+          "Caug",
+          "AmMaj7"
+        ],
+        [
+          "Fm",
+          "Caug",
+          "Dbm"
+        ]
+      ]
+    }
+  ],
+  "scope": "Symbolic controls only; no auditory validation, timing benchmark or proof of artist style."
+}
