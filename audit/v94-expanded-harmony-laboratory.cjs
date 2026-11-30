@@ -90,9 +90,9 @@ function collectionRoutes(E,source,{id,tonic,collectionIndex=0,ending='auto',int
   candidates.push({path,score});
  }
  candidates.sort((a,b)=>b.score-a.score);
- const routes=[],seen=new Set(),seenSets=new Set();
+ const routes=[],seen=new Set(),seenSets=new Set(),firstSets=new Set();
  for(const x of candidates){
-  const k=x.path.map(c=>symmetric?key(c.notes):c.root).join('|'),sets=x.path.map(c=>key(c.notes)).join('|');if(seen.has(k)||seenSets.has(sets))continue;seen.add(k);seenSets.add(sets);
+  const k=x.path.map(c=>symmetric?key(c.notes):c.root).join('|'),sets=x.path.map(c=>key(c.notes)).join('|');if(seen.has(k)||seenSets.has(sets)||firstSets.has(key(x.path[0].notes)))continue;seen.add(k);seenSets.add(sets);firstSets.add(key(x.path[0].notes));
   routes.push({chords:x.path.map(c=>c.label),original:source.map(c=>c.label),...describe(E,source,x.path,scale,minor?tonic:null),score:x.score});
   if(routes.length===3)break;
  }
