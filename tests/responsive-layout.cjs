@@ -304,6 +304,15 @@ async function checkSafeAreas(browser){
        await page.locator('#userAnalyze').click();
        const alternatives=page.locator('#userAlternatives .tech-card');
        assert.ok(await alternatives.count()>0,'Chord alternatives still render');
+       const altVisuals=await alternatives.evaluateAll(cards=>cards.map(card=>{
+         const style=getComputedStyle(card), art=getComputedStyle(card,'::before'), scrim=getComputedStyle(card,'::after');
+         return {tone:style.getPropertyValue('--alt-tone').trim(),mask:art.maskImage,pointer:art.pointerEvents,layer:art.zIndex,scrim:scrim.backgroundImage};
+       }));
+       assert.deepEqual(altVisuals.map(a=>a.tone),altVisuals.map((_,i)=>['#ffb77e','#8ae0e1','#d8baff','#ffaaa1'][i%4]),'Alternatives retain distinct decorative colors without changing their ranking');
+       assert.ok(altVisuals.every(a=>a.mask.startsWith('url(')&&a.pointer==='none'&&Number(a.layer)<0&&a.scrim.includes('linear-gradient')),'Alternative artwork is a protected full-card background');
+       for(const summary of await alternatives.locator('.alternative-details > summary').all()){
+         assert.ok((await summary.boundingBox()).height>=48,'Alternative disclosure retains the touch target');
+       }
        assert.ok(await alternatives.first().locator('.alternative-notes').isVisible(),'Notes remain visible');
        assert.ok(await alternatives.first().locator('.alternative-common').first().isVisible(),'Common tones remain visible');
        assert.equal(await alternatives.first().locator('.alternative-common').first().evaluate(el=>getComputedStyle(el).backgroundColor),'rgb(24, 59, 50)','Common tones have a distinct mint surface');
