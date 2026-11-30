@@ -1258,3 +1258,104 @@ body[data-study="tools"] #areaHeading { color: var(--proposal-accent); }
   .study-tool > summary::before { background: CanvasText; }
   .study-tool .voiceleading,.study-tool .mod,.study-tool .neo-route { background-image: none; }
 }
+
+/* Mis acordes · color surfaces v93. Color varies decoratively by card order,
+   not as a claim about harmonic function. Common-note semantics stay mint. */
+.card[data-study-panel="chords"] #userChords {
+  background: linear-gradient(120deg,#33242d,#24212c 80%);
+  border-block-end-color: #a87d91;
+}
+#userProgress button {
+  background: linear-gradient(145deg,#38303f,#24212b);
+  border-color: #61536a;
+}
+#userProgress button[aria-pressed="true"] {
+  color: #ffd5ae; background: linear-gradient(130deg,#583622,#35282b);
+  border-color: #ffb77e; box-shadow: inset 0 -2px 0 #ffb77e;
+}
+#userAlternatives > h3 { color: var(--txt); }
+#userAlternatives .tech-grid {
+  grid-template-columns: minmax(0,1fr);
+  gap: .6rem;
+}
+#userAlternatives .tech-card {
+  --alt-tone: #ffb77e;
+  --alt-edge: #925735;
+  --alt-bg: #41271f;
+  --alt-light: #9d542f;
+  position: relative; isolation: isolate; overflow: clip;
+  display: grid; grid-template-columns: minmax(0,1fr);
+  gap: .2rem .65rem;
+  padding: .7rem .85rem;
+  border: 1px solid var(--alt-edge);
+  border-inline-start: .22rem solid var(--alt-tone);
+  background: linear-gradient(115deg,var(--alt-bg),#201b26 88%);
+}
+#userAlternatives .tech-card:nth-child(4n+2) {
+  --alt-tone: #8ae0e1; --alt-edge: #447c7e; --alt-bg: #18383c; --alt-light: #267b80;
+}
+#userAlternatives .tech-card:nth-child(4n+3) {
+  --alt-tone: #d8baff; --alt-edge: #745391; --alt-bg: #382643; --alt-light: #8d4fa6;
+}
+#userAlternatives .tech-card:nth-child(4n+4) {
+  --alt-tone: #ffaaa1; --alt-edge: #9c546a; --alt-bg: #412433; --alt-light: #ad496d;
+}
+#userAlternatives .tech-card::before {
+  content: ""; position: absolute; z-index: -2; inset: 0;
+  background: linear-gradient(112deg,var(--alt-light),var(--alt-tone));
+  opacity: .8; pointer-events: none;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 360 132' preserveAspectRatio='none'%3E%3Cpath fill='black' d='M0 140C90 150 145 32 220 68S315 20 360 4V132H0Z'/%3E%3Cpath fill='black' opacity='.45' d='M0 105C100 116 136 9 214 42S315 8 360 -18V26C315 40 295 90 220 67S95 141 0 140Z'/%3E%3C/svg%3E") right center / 100% 100% no-repeat;
+}
+#userAlternatives .tech-card::after {
+  content: ""; position: absolute; z-index: -1; inset: 0;
+  background: linear-gradient(90deg,#19151ded 0%,#19151dc4 43%,#19151d40 100%),
+              linear-gradient(0deg,#19151dbd 0%,transparent 100%);
+  pointer-events: none;
+}
+#userAlternatives .tech-card h3 {
+  margin: 0; color: #f6eee8;
+  font-size: clamp(1.65rem,1.45rem + .75vw,2.15rem);
+  align-self: center;
+}
+#userAlternatives .alternative-notes {
+  color: #f0e7ec; margin: .1rem 0 .15rem;
+  font-weight: 550; overflow-wrap: anywhere;
+}
+#userAlternatives .alternative-common {
+  width: fit-content; max-width: 100%; margin: .1rem 0;
+  color: #b9efda; background: #183b32;
+  border: 1px solid #427362; border-radius: .4rem;
+  padding: .25rem .45rem;
+  overflow-wrap: anywhere;
+}
+#userAlternatives .alternative-details {
+  margin-block: .15rem 0; border: 0; min-width: 0;
+}
+#userAlternatives .alternative-details > summary {
+  color: var(--alt-tone); min-block-size: var(--tap);
+  padding-inline: .35rem; font-weight: 550;
+}
+#userAlternatives .alternative-details[open] {
+  background: #201b26; border-radius: .45rem; padding-inline: .45rem;
+}
+@container (min-width: 36rem) {
+  #userAlternatives .tech-card {
+    grid-template-columns: minmax(6rem,.45fr) minmax(0,1.55fr) auto;
+    align-items: center; padding: .75rem 1rem;
+  }
+  #userAlternatives .tech-card h3 { grid-column: 1; grid-row: 1 / span 3; }
+  #userAlternatives .alternative-notes,
+  #userAlternatives .alternative-common { grid-column: 2; }
+  #userAlternatives .alternative-details:not([open]) { grid-column: 3; grid-row: 1 / span 3; }
+  #userAlternatives .alternative-details[open] { grid-column: 1 / -1; }
+}
+@media (forced-colors: active) {
+  #userAlternatives .tech-card { background: Canvas; border-color: CanvasText; }
+  #userAlternatives .tech-card::before,#userAlternatives .tech-card::after { display: none; }
+  #userAlternatives .tech-card h3,#userAlternatives .alternative-notes,
+  #userAlternatives .alternative-common,#userAlternatives .alternative-details > summary { color: CanvasText; }
+  #userAlternatives .alternative-common,#userAlternatives .alternative-details[open] { background: Canvas; border-color: CanvasText; }
+  #userProgress button { background: ButtonFace; color: ButtonText; border-color: ButtonText; }
+  #userProgress button[aria-pressed="true"] { background: Highlight; color: HighlightText; border-color: Highlight; box-shadow: none; }
+  .card[data-study-panel="chords"] #userChords { background: Field; border-color: FieldText; }
+}
