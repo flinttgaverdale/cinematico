@@ -1,0 +1,370 @@
+{
+  "count": 40,
+  "all3": 40,
+  "fewer": 0,
+  "operations": {
+    "append": 85,
+    "replayVariant": 28,
+    "hold": 7
+  },
+  "reserve": 24,
+  "errors": [],
+  "examples": [
+    {
+      "source": "Am F C G",
+      "routes": [
+        {
+          "id": "continuity",
+          "op": "append",
+          "chords": [
+            "C"
+          ],
+          "action": "Prueba volver a C antes de buscar más acordes.",
+          "reserve": false
+        },
+        {
+          "id": "transformation",
+          "op": "replayVariant",
+          "chords": [
+            "Am",
+            "F",
+            "C",
+            "Gadd9"
+          ],
+          "action": "Repite tu idea y cambia solo G por Gadd9.",
+          "reserve": false
+        },
+        {
+          "id": "contrast",
+          "op": "append",
+          "chords": [
+            "E",
+            "Am"
+          ],
+          "action": "Prueba el giro a E y recupera después Am.",
+          "reserve": false
+        }
+      ]
+    },
+    {
+      "source": "Dm G Dm G",
+      "routes": [
+        {
+          "id": "continuity",
+          "op": "append",
+          "chords": [
+            "Dm"
+          ],
+          "action": "Prueba volver a Dm antes de buscar más acordes.",
+          "reserve": false
+        },
+        {
+          "id": "transformation",
+          "op": "replayVariant",
+          "chords": [
+            "Dm",
+            "G",
+            "Dm",
+            "Gadd9"
+          ],
+          "action": "Repite tu idea y cambia solo G por Gadd9.",
+          "reserve": false
+        },
+        {
+          "id": "contrast",
+          "op": "append",
+          "chords": [
+            "Bb",
+            "Dm"
+          ],
+          "action": "Prueba el giro a Bb y recupera después Dm.",
+          "reserve": false
+        }
+      ]
+    },
+    {
+      "source": "Gm C/G Gm C/G",
+      "routes": [
+        {
+          "id": "continuity",
+          "op": "append",
+          "chords": [
+            "Gm"
+          ],
+          "action": "Mantén el bajo de G y recupera Gm encima.",
+          "reserve": false
+        },
+        {
+          "id": "transformation",
+          "op": "replayVariant",
+          "chords": [
+            "Gm",
+            "C/G",
+            "Gm",
+            "Cadd9/G"
+          ],
+          "action": "Repite tu idea y cambia solo C/G por Cadd9/G.",
+          "reserve": false
+        },
+        {
+          "id": "contrast",
+          "op": "append",
+          "chords": [
+            "Eb/G",
+            "Gm"
+          ],
+          "action": "Prueba el giro a Eb/G y recupera después Gm.",
+          "reserve": false
+        }
+      ]
+    },
+    {
+      "source": "C F Dm G7",
+      "routes": [
+        {
+          "id": "continuity",
+          "op": "append",
+          "chords": [
+            "C"
+          ],
+          "action": "Prueba llegar a C antes de añadir más acordes.",
+          "reserve": false
+        },
+        {
+          "id": "transformation",
+          "op": "append",
+          "chords": [
+            "Em7",
+            "G7",
+            "Csus4"
+          ],
+          "action": "Prueba otro color sobre una fundamental que ya utilizas.",
+          "reserve": true
+        },
+        {
+          "id": "contrast",
+          "op": "append",
+          "chords": [
+            "Ebmaj7",
+            "Cm7",
+            "Abadd9"
+          ],
+          "action": "Escucha cómo cambia la dirección al introducir notas nuevas.",
+          "reserve": true
+        }
+      ]
+    },
+    {
+      "source": "Am E/G# Fmaj7 Dm/F E7",
+      "routes": [
+        {
+          "id": "continuity",
+          "op": "append",
+          "chords": [
+            "Am"
+          ],
+          "action": "Prueba llegar a Am antes de añadir más acordes.",
+          "reserve": false
+        },
+        {
+          "id": "transformation",
+          "op": "append",
+          "chords": [
+            "Fmaj7",
+            "Dm7",
+            "C"
+          ],
+          "action": "Prueba otro color sobre una fundamental que ya utilizas.",
+          "reserve": true
+        },
+        {
+          "id": "contrast",
+          "op": "append",
+          "chords": [
+            "Gmaj7",
+            "Bm",
+            "Dm/F"
+          ],
+          "action": "Escucha el cambio de color entre Bm y Dm/F.",
+          "reserve": true
+        }
+      ]
+    },
+    {
+      "source": "C E Ab C",
+      "routes": [
+        {
+          "id": "continuity",
+          "op": "append",
+          "chords": [
+            "E"
+          ],
+          "action": "Prueba volver a E antes de buscar más acordes.",
+          "reserve": false
+        },
+        {
+          "id": "transformation",
+          "op": "replayVariant",
+          "chords": [
+            "C",
+            "E",
+            "Ab",
+            "Cadd9"
+          ],
+          "action": "Repite tu idea y cambia solo C por Cadd9.",
+          "reserve": false
+        },
+        {
+          "id": "contrast",
+          "op": "append",
+          "chords": [
+            "Eb",
+            "E"
+          ],
+          "action": "Prueba el giro a Eb y recupera después E.",
+          "reserve": false
+        }
+      ]
+    },
+    {
+      "source": "Bbmaj7 D7 Gm9 Ebm",
+      "routes": [
+        {
+          "id": "continuity",
+          "op": "append",
+          "chords": [
+            "Bbmaj7"
+          ],
+          "action": "Prueba volver a Bbmaj7 antes de buscar más acordes.",
+          "reserve": false
+        },
+        {
+          "id": "transformation",
+          "op": "replayVariant",
+          "chords": [
+            "Bbmaj7",
+            "D7",
+            "Gm9",
+            "Ebmadd9"
+          ],
+          "action": "Repite tu idea y cambia solo Ebm por Ebmadd9.",
+          "reserve": false
+        },
+        {
+          "id": "contrast",
+          "op": "append",
+          "chords": [
+            "Bm",
+            "Bbmaj7"
+          ],
+          "action": "Prueba el giro a Bm y recupera después Bbmaj7.",
+          "reserve": false
+        }
+      ]
+    },
+    {
+      "source": "F/A Bb Bbm F/C C7",
+      "routes": [
+        {
+          "id": "continuity",
+          "op": "append",
+          "chords": [
+            "F"
+          ],
+          "action": "Prueba llegar a F antes de añadir más acordes.",
+          "reserve": false
+        },
+        {
+          "id": "transformation",
+          "op": "append",
+          "chords": [
+            "Am7",
+            "C7",
+            "Fsus4"
+          ],
+          "action": "Prueba otro color sobre una fundamental que ya utilizas.",
+          "reserve": true
+        },
+        {
+          "id": "contrast",
+          "op": "append",
+          "chords": [
+            "Abadd9",
+            "Ebsus4",
+            "Bb"
+          ],
+          "action": "Escucha cómo cambia la dirección al introducir notas nuevas.",
+          "reserve": true
+        }
+      ]
+    },
+    {
+      "source": "Dmaj7#11 E/D Dmaj7#11 E/D",
+      "routes": [
+        {
+          "id": "continuity",
+          "op": "append",
+          "chords": [
+            "Dmaj7#11"
+          ],
+          "action": "Mantén el bajo de D y recupera Dmaj7#11 encima.",
+          "reserve": false
+        },
+        {
+          "id": "transformation",
+          "op": "replayVariant",
+          "chords": [
+            "Dmaj7#11",
+            "E/D",
+            "Dmaj7#11",
+            "Eadd9/D"
+          ],
+          "action": "Repite tu idea y cambia solo E/D por Eadd9/D.",
+          "reserve": false
+        },
+        {
+          "id": "contrast",
+          "op": "append",
+          "chords": [
+            "G/D",
+            "Dmaj7#11"
+          ],
+          "action": "Prueba el giro a G/D y recupera después Dmaj7#11.",
+          "reserve": false
+        }
+      ]
+    },
+    {
+      "source": "C",
+      "routes": [
+        {
+          "id": "continuity",
+          "op": "hold",
+          "chords": [],
+          "action": "Prueba cambiar la duración o el registro de C sin añadir otra armonía.",
+          "reserve": false
+        },
+        {
+          "id": "transformation",
+          "op": "replayVariant",
+          "chords": [
+            "Cadd9"
+          ],
+          "action": "Repite tu idea y cambia solo C por Cadd9.",
+          "reserve": false
+        },
+        {
+          "id": "contrast",
+          "op": "append",
+          "chords": [
+            "E",
+            "C"
+          ],
+          "action": "Prueba el giro a E y recupera después C.",
+          "reserve": false
+        }
+      ]
+    }
+  ],
+  "scope": "Exploratory adapter smoke test; not perceptual validation or independent corpus."
+}
