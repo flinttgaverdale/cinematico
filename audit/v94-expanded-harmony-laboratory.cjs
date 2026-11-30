@@ -81,18 +81,18 @@ function collectionRoutes(E,source,{id,tonic,collectionIndex=0,ending='auto',int
   let score=shared*2-motion*.25-unmatched*.5+observed.length*.35;
   score-=Math.max(0,path.filter(x=>x.notes.length>3).length-1)*.7;
   score-=Math.max(0,path.filter(x=>['dim','dim7','aug'].includes(x.type)).length-1)*.7;
-  if(minor){score-=path.filter(x=>x.type==='aug').length*2.1;score-=path.filter((x,i)=>x.root===joined[i].root).length*1.1;score-=path.filter(x=>['dim','dim7'].includes(x.type)).length*.8;}
+  if(minor){score-=path.filter(x=>x.type==='aug').length*2.1;score-=path.filter((x,i)=>x.root===joined[i].root).length*1.1;score-=path.filter(x=>['dim','dim7'].includes(x.type)).length*1.5;}
   score-=path.filter((x,i)=>x.root===joined[i].root).length*.75;
-  if(minor&&returnMinor){score+=1;if(c.type==='m')score+=1;if(b.root===mod(tonic+7)&&b.notes.includes(mod(tonic+11))&&['','7'].includes(b.type)){score+=3;if(a.root===mod(tonic+5)||a.root===mod(tonic+2))score+=1.8;}}
+  if(minor&&returnMinor){score+=1;if(c.type==='m')score+=1;if(b.root===mod(tonic+7)&&b.notes.includes(mod(tonic+11))&&['','7'].includes(b.type)){score+=3;if(a.root===mod(tonic+5)||a.root===mod(tonic+2))score+=2.4;if(a.root===mod(tonic+5)&&a.type==='m')score+=1;}}
   if(gesture==='continuity')score+=shared*.7-motion*.12;
   if(gesture==='contrast')score+=observed.filter(n=>!last.notes.includes(n)).length*.5;
   if(gesture==='delay')score+=Number(!returnMinor)*1.1;
   candidates.push({path,score});
  }
  candidates.sort((a,b)=>b.score-a.score);
- const routes=[],seen=new Set();
+ const routes=[],seen=new Set(),seenSets=new Set();
  for(const x of candidates){
-  const k=x.path.map(c=>symmetric?key(c.notes):c.root).join('|');if(seen.has(k))continue;seen.add(k);
+  const k=x.path.map(c=>symmetric?key(c.notes):c.root).join('|'),sets=x.path.map(c=>key(c.notes)).join('|');if(seen.has(k)||seenSets.has(sets))continue;seen.add(k);seenSets.add(sets);
   routes.push({chords:x.path.map(c=>c.label),original:source.map(c=>c.label),...describe(E,source,x.path,scale,minor?tonic:null),score:x.score});
   if(routes.length===3)break;
  }
