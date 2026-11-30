@@ -1482,3 +1482,9 @@ body[data-study="chords"] .advanced-navigation .area-intro { color: #e0d4e7; }
   body[data-study="chords"] .workspace-tabs button[aria-pressed="true"]:focus-visible { outline-color: CanvasText; }
   body[data-study="chords"] .workspace-tabs button[aria-pressed="true"] .module-icon { color: HighlightText; }
 }
+
+/* Optional contextual aid: one full-width foldout; no additional permanent controls. */
+.modal-create-help { grid-column: 1 / -1; min-width: 0; }
+.modal-create-help [data-modal-result] { grid-template-columns: minmax(0,1fr); min-width: 0; }
+.modal-create-help [data-modal-choice] { margin: .25rem .25rem .25rem 0; max-width: 100%; }
+.modal-create-help [data-modal-choice][aria-pressed="true"] { border-color: var(--intent-accent); }
