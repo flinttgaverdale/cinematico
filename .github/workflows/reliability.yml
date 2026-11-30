@@ -19,7 +19,7 @@ jobs:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
         run: |
           git fetch --depth=1 origin "$BASE_SHA"
-          if ! git diff --quiet "$BASE_SHA" HEAD -- index.html actualizar.html engine.js studio.css assets/fonts/ manifest.json icon-192.png icon-512.png; then
+          if ! git diff --quiet "$BASE_SHA" HEAD -- index.html actualizar.html engine.js modal-create.js studio.css assets/fonts/ manifest.json icon-192.png icon-512.png; then
             base_cache=$(git show "$BASE_SHA:service-worker.js" | sed -nE 's/^const CACHE = "(.*)";$/\1/p')
             next_cache=$(sed -nE 's/^const CACHE = "(.*)";$/\1/p' service-worker.js)
             if [[ "$base_cache" == "$next_cache" ]]; then
@@ -53,6 +53,7 @@ jobs:
           node tests/continuation-diversity.cjs
           node tests/continuation-meaningful-diversity.cjs
           node tests/emotion-evidence-regression.cjs
+          node tests/modal-create-regression.cjs
           node tests/emotion-neighborhoods.cjs
           node tests/expressive-listening-protocol.cjs
           node tests/musician-journey-regression.cjs
@@ -74,6 +75,7 @@ jobs:
       - name: Test browser on desktop and mobile
         run: |
           node tests/browser-smoke.cjs
+          node tests/modal-create-browser.cjs
           node tests/contextual-composer-browser.cjs
           node tests/piano-audio-render.cjs
           node tests/pwa-offline-smoke.cjs
