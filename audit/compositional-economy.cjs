@@ -98,4 +98,31 @@ function suggest(E,M,chords,{task='continue',intent='calma'}={}){
  }
  return null;
 }
-module.exports={suggest,directedTarget,cost};
+// Optional task adapter: keep the previous candidate search as a reserve.
+// "hold" and replay operations must not be interpreted as append by a UI.
+function threeWays(E,M,chords,intent='calma'){
+ const m=M.memory(E,chords);if(!m)return [];
+ const planned=[['continuity','continue'],['transformation','vary'],['contrast','contrast']];
+ const used=new Set(),out=[];
+ let reserve=null;
+ const signature=r=>{
+  if(r.operation==='hold')return 'hold';
+  // A replay differs operationally from an appended path; compare the actual
+  // written pitches and basses within the same operation.
+  return r.operation+'|'+parse(E,r.chords.join(' ')).map(pitchKey).join('|');
+ };
+ for(const [id,task] of planned){
+  let r=suggest(E,M,chords,{task,intent});
+  if(!r||used.has(signature(r))){
+   reserve??=M.propose(E,chords,intent);
+   const p=reserve.find(x=>x.id===id);
+   if(p){
+    r=makeResult(chords,task,'append',parse(E,p.chords.join(' ')),p.action,{reserve:true});
+    if(used.has(signature(r)))r=null;
+   }
+  }
+  if(r&&!used.has(signature(r))){used.add(signature(r));out.push({...r,id});}
+ }
+ return out;
+}
+module.exports={suggest,directedTarget,cost,threeWays};
