@@ -63,6 +63,7 @@ function score(E,original,path,tonic,mode,intent){
  const ev=evidence(E,original,path,tonic,mode);
  let s=ev.meanRetention*4-ev.motion*.22-ev.unmatched*.35-ev.bassMotion*.09;
  s+=ev.characteristicPitches.length*1.4+Number(ev.anchorReturn)*1.3;
+ if(ev.anchorReturn&&path.at(-1).notes.length===3)s+=1.2;
  if(mode!=='ionian'&&ev.dominantArrival)s-=3;
  const past=new Set(original.map(identity));s+=path.filter(c=>past.has(identity(c))).length*.2;
  s+=unique(path.map(c=>c.root)).length*.65;
