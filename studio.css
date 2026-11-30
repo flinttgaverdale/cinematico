@@ -744,8 +744,92 @@ label.composer-listen-note { display: flex; align-items: center; gap: var(--spac
 }
 .simple-path .simple-extra-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
 .simple-path .simple-extra-actions button { min-block-size: var(--tap); }
+.simple-path .harmonic-rhythm {
+  --rhythm-accent: var(--route-tone,var(--proposal-accent));
+  margin-block: .45rem;
+  padding-inline: .55rem;
+  border: 1px solid var(--panel-edge);
+  border-radius: .55rem;
+  background: #211e27;
+}
+.harmonic-rhythm > summary {
+  min-block-size: var(--tap);
+  color: var(--rhythm-accent);
+  font-weight: 600;
+}
+.harmonic-rhythm-body { display: grid; gap: .45rem; min-width: 0; padding-block: 0 .55rem; }
+.harmonic-rhythm fieldset { min-width: 0; margin: 0; border: 0; padding: 0; }
+.harmonic-rhythm legend { margin-block-end: .25rem; color: var(--txt); font-size: var(--label-size); }
+.rhythm-options {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(min(100%,5.25em),1fr));
+  gap: .25rem;
+  font-size: .875rem;
+}
+.rhythm-options label {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-block-size: var(--tap);
+  padding: .2rem .1rem;
+  border: 1px solid #786b7f;
+  border-radius: .4rem;
+  text-align: center;
+  color: var(--txt);
+  background: #2a2530;
+  cursor: pointer;
+}
+.rhythm-options input {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  clip-path: inset(50%);
+}
+.rhythm-options label:has(input:checked) {
+  border-color: var(--rhythm-accent);
+  background: color-mix(in srgb,var(--rhythm-accent) 18%,#282230);
+  color: var(--txt);
+}
+.rhythm-options label:has(input:focus-visible) { outline: 2px solid var(--rhythm-accent); outline-offset: 2px; }
+.harmonic-rhythm-body :is(.rhythm-tip,.rhythm-unit) { margin: 0; font-size: var(--support-size); }
+.harmonic-rhythm-body .rhythm-unit { font-size: var(--metadata); }
+.rhythm-scroll { min-width: 0; overflow-x: auto; padding-block: .1rem; }
+.rhythm-track {
+  display: grid;
+  min-inline-size: calc(var(--rhythm-count) * 4.25rem);
+  margin: 0;
+  padding: 0;
+  gap: .2rem;
+  list-style: none;
+}
+.rhythm-track li {
+  display: grid;
+  align-content: center;
+  min-inline-size: 0;
+  min-block-size: 3.1rem;
+  padding: .25rem;
+  border-block-end: 2px solid var(--rhythm-accent);
+  border-radius: .32rem;
+  color: var(--txt);
+  background: linear-gradient(140deg,color-mix(in srgb,var(--rhythm-accent) 15%,#27212e),#28232f);
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.rhythm-track strong { font-size: .9375rem; font-weight: 650; }
+.rhythm-track span { color: #e2d9e3; font-size: var(--metadata); }
+.harmonic-rhythm .simple-play-button { justify-self: start; background: #2a2530; border: 1px solid var(--rhythm-accent); }
+.harmonic-rhythm .simple-play-button[aria-pressed="true"] { color: var(--rhythm-accent); }
 @media (forced-colors: active) {
  :is(.simple-path .simple-audio-row .simple-play-button,.composer-path-card .composer-audio-button) { color: ButtonText; background: ButtonFace; border: 1px solid ButtonText; }
+ .simple-path .harmonic-rhythm,.rhythm-track li { background: Canvas; border: 1px solid CanvasText; }
+ .rhythm-track span,.harmonic-rhythm > summary { color: CanvasText; }
+ .rhythm-options label:has(input:checked) {
+   forced-color-adjust: none;
+   background: Highlight;
+   border-color: Highlight;
+   color: HighlightText;
+ }
+ .rhythm-options label:has(input:focus-visible) { outline-color: CanvasText; }
 }
 
 /* Studio finish. Component surfaces and composition layouts share the same tokens. */
