@@ -299,12 +299,22 @@ async function checkSafeAreas(browser){
        }
      }
      if(mode==='chords'){
-       assert.equal(await color('label[for="userChords"]'),'rgb(163, 185, 206)','Own material uses analysis blue');
+       assert.equal(await color('label[for="userChords"]'),'rgb(255, 209, 172)','Own material shares the warm editor used in Create');
        await page.locator('#userChords').fill('Am F C G');
        await page.locator('#userAnalyze').click();
        const alternatives=page.locator('#userAlternatives .tech-card');
-       assert.ok(await alternatives.count()>0,'Chord alternatives still render');
+       assert.deepEqual(await alternatives.locator('h3').allTextContents(),['A','F','C','C7'],'The known alternatives and their order stay intact');
+       assert.equal(await page.locator('.chord-focus h3 strong').textContent(),'Am','The current chord leads the comparison');
        assert.ok(await alternatives.first().locator('.alternative-notes').isVisible(),'Notes remain visible');
+       assert.match(await alternatives.first().locator('.alternative-description').textContent(),/Transformación P/);
+       assert.equal(await alternatives.last().locator('.alternative-name').textContent(),'C · séptima de dominante');
+       assert.deepEqual(await alternatives.evaluateAll(cards=>cards.map(card=>card.dataset.accent)),['mint','violet','orange','coral']);
+       assert.ok(await alternatives.locator('.alternative-art').evaluateAll(drawings=>drawings.length===4&&drawings.every(svg=>{
+         const card=svg.closest('article').getBoundingClientRect();
+         const draw=svg.getBoundingClientRect();
+         return svg.getAttribute('aria-hidden')==='true'&&getComputedStyle(svg).pointerEvents==='none'&&
+           Math.abs(card.width-draw.width)<1&&Math.abs(card.height-draw.height)<1&&svg.querySelector('use').getBBox().width>0;
+       })),'Artwork covers the cards behind the chord and stays out of the interaction');
        assert.ok(await alternatives.first().locator('.alternative-common').first().isVisible(),'Common tones remain visible');
        assert.equal(await alternatives.first().locator('.alternative-common').first().evaluate(el=>getComputedStyle(el).backgroundColor),'rgb(24, 59, 50)','Common tones have a distinct mint surface');
 
@@ -314,7 +324,8 @@ async function checkSafeAreas(browser){
        assert.ok(await explanation.locator('p').first().isVisible(),'Explanation remains available');
        await explanation.locator('summary').click();
        await page.locator('#contrastLens').selectOption('contrast');
-       assert.ok(await page.locator('#userAlternatives .tech-card').count()>0,'Contrast alternatives remain available');
+       assert.equal(await page.evaluate(()=>document.activeElement.id),'contrastLens','The filter retains focus after reordering');
+       assert.deepEqual((await alternatives.locator('h3').allTextContents()).sort(),['A','C','C7','F'],'Contrast keeps the same alternatives');
        assert.equal(await page.locator('#userAlternatives .alternative-details[open]').count(),0);
        assert.equal(await page.locator('#userAlternatives .tech-card > small').count(),0,'Contrast rank is absent from the alternative list');
        assert.ok(!(await page.locator('#studyTonalDetails > summary').isVisible()),'Tonal analysis starts inside Más');

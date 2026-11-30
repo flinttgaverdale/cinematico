@@ -373,16 +373,16 @@ body:not([data-study="tools"]) [data-study-panel="tools"] { display: none; }
   color: var(--intent-accent);
 }
 .reference-flow > .head b, .reference-controls :is(label[for="quickKey"], label[for="mode"]),
-.card:has(#chords) > .cardhead b, .card[data-study-panel="chords"] > .cardhead b, label[for="userChords"],
+.card:has(#chords) > .cardhead b,
 :is(#studyVoicesDetails,#studyTonalDetails,#studyAnalysisDetails) > summary,
 #labVoicesPanel > h3, #userAnalysis > h3, .study-tool :is(summary, .cardhead b) {
   color: var(--analysis-accent);
 }
-#userAlternatives > h3, article[data-study-panel="inspire"] > .cardhead b,
+article[data-study-panel="inspire"] > .cardhead b,
 .study-tool:has(#mods) > summary, .card:has(#mods) > .cardhead b {
   color: var(--proposal-accent);
 }
-:where(.card[data-study-panel="chords"],.study-tool,.reference-language-panel,
+:where(.study-tool,.reference-language-panel,
 article[data-study-panel="inspire"],.card:has(#emotionProgress)) > .cardhead {
   padding: var(--space-2);
   background: var(--section-surface, var(--analysis-surface));
@@ -646,52 +646,9 @@ label.composer-listen-note { display: flex; align-items: center; gap: var(--spac
   .simple-play-button::before, .composer-audio-button::before { background: ButtonText; }
 }
 
-/* Editorial hierarchy — keep chord facts visible and leave analysis on demand. */
-#userAlternatives {
-  container-type: inline-size;
-  margin-block: var(--space-4);
-}
-#userAlternatives > h3 {
-  color: var(--proposal-accent);
-  margin-block-end: var(--space-2);
-}
-.alternative-filter { margin-block-end: var(--space-2); }
-@container (min-width: 20rem) {
-  .alternative-filter {
-    display: grid;
-    grid-template-columns: minmax(6rem, .6fr) minmax(0, 1fr);
-    align-items: center;
-    gap: var(--space-2);
-  }
-}
-#userAlternatives .tech-card h3 {
-  font-size: var(--chord-size);
-  margin-block-start: 0;
-}
-#userAlternatives .alternative-notes {
-  color: var(--txt);
-  font: 500 .9375rem/1.45 var(--ui-font);
-}
-#userAlternatives .alternative-common {
-  color: var(--proposal-accent, #a1c3b4);
-  font-size: var(--support-size);
-}
-#userAlternatives .alternative-details,
-#mods .mod-details {
-  margin-block-start: var(--space-2);
-}
-#userAlternatives .alternative-details > summary,
-#mods .mod-details > summary {
-  min-block-size: var(--tap);
-  align-content: center;
-}
-#voiceLeading .vl-movements {
-  color: var(--muted);
-  overflow-wrap: anywhere;
-}
-@media (forced-colors: active) {
-  #userAlternatives .alternative-common { color: CanvasText; }
-}
+#mods .mod-details { margin-block-start: var(--space-2); }
+#mods .mod-details > summary { min-block-size: var(--tap); align-content: center; }
+#voiceLeading .vl-movements { color: var(--muted); overflow-wrap: anywhere; }
 
 .composer-path-chord { font-size: var(--chord-size); font-weight: 600; }
 .composer-path-card .composer-audio-button {
@@ -1041,31 +998,213 @@ body[data-study="tools"] #areaHeading { color: var(--proposal-accent); }
   border-radius: 0;
 }
 .cardhead b, .head b { font: 650 clamp(1rem,.92rem + .5vw,1.22rem)/1.3 var(--title-font); }
-.card[data-study-panel="chords"] > .cardhead { margin-block-end: .35rem; }
-.card[data-study-panel="chords"] > .vl-controls { gap: .45rem; margin-block: .35rem .5rem; }
-#userChords { background: #22222c; border-block-end-color: #7d8496; padding-inline: .55rem; }
-#userClear { border-radius: .55rem; }
-#userProgress { gap: .3rem; }
-#userProgress button { background: #23242c; border-color: #515664; border-radius: .45rem; padding: .35rem .6rem; }
-#userProgress button[aria-pressed="true"] { background: #30404b; border-color: var(--analysis-accent); }
-#userAlternatives .tech-grid { gap: .55rem; grid-template-columns: repeat(auto-fit,minmax(min(100%,14rem),1fr)); }
-#userAlternatives .tech-card {
-  padding: .7rem .8rem;
-  border: 1px solid #53665e;
-  border-inline-start: .2rem solid #96c2aa;
+/* Mis acordes shares Crear's warm editing surface and illustrated results. */
+.chord-editor {
+  padding: clamp(.55rem,1.45vw,.9rem);
+  border-inline-start: 2px solid #e7845d;
+  border-radius: 0 var(--panel-radius) var(--panel-radius) 0;
+  background: linear-gradient(110deg,#371f28,#27212d 67%,#211c25);
+}
+.chord-editor label[for="userChords"] {
+  margin: 0;
+  color: #ffd1ac;
+  font: 650 1rem/1.3 var(--title-font);
+}
+.chord-editor .vl-controls {
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: .4rem;
+  margin-block: .2rem 0;
+}
+#userChords {
+  background: transparent;
+  border-block-end-color: #917585;
+  padding-inline: .12rem;
+}
+#userClear { background: #29232c; border-color: #786774; border-radius: .55rem; }
+#userFeedback {
+  border: 0;
+  padding: 0;
+  margin-block: .65rem .35rem;
+  font-size: var(--support-size);
+}
+#userProgress { gap: .35rem; margin-block: .35rem; }
+#userProgress button {
+  background: #26212b;
+  border: 1px solid #6c5b68;
+  border-radius: .45rem;
+  padding: .32rem .68rem;
+}
+#userProgress button[aria-pressed="true"] {
+  color: #241710;
+  background: #f0b98e;
+  border-color: #f0b98e;
+  font-weight: 650;
+}
+@media (min-width: 830px) {
+  .chord-editor .vl-controls {
+    grid-template-columns: minmax(0,1fr) minmax(10rem,auto) minmax(10rem,auto);
+    align-items: end;
+  }
+  #userChords { grid-column: auto; }
+}
+
+#userAlternatives {
+  container-type: inline-size;
+  margin-block: .75rem var(--space-4);
+}
+.chord-focus {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-items: end;
+  gap: .65rem;
+  padding: clamp(.7rem,2vw,1.15rem);
+  margin-block-end: var(--studio-gap);
   border-radius: var(--panel-radius);
-  background: radial-gradient(ellipse at 96% 0%,#35514b,transparent 58%),linear-gradient(135deg,#24302e,#211f29);
+  background: linear-gradient(120deg,#382529,#211c25 74%);
 }
-#userAlternatives .tech-card h3 { color: var(--txt); font: 650 clamp(1.5rem,1.35rem + .7vw,1.95rem)/1.18 var(--ui-font); }
-#userAlternatives .alternative-notes { font-size: 1rem; letter-spacing: .025em; }
+.chord-focus h3 {
+  color: #f5ccae;
+  font: 600 .875rem/1.3 var(--title-font);
+}
+.chord-focus h3 strong {
+  display: block;
+  margin-block: .15rem;
+  color: var(--txt);
+  font: 650 clamp(2.05rem,1.55rem + 2vw,3.45rem)/1.04 var(--ui-font);
+  letter-spacing: -.045em;
+}
+.chord-focus-notes {
+  color: #ebdce5;
+  font: 500 .875rem/1.4 var(--ui-font);
+  letter-spacing: .055em;
+}
+.alternative-filter { min-inline-size: 0; }
+.alternative-filter label { color: var(--mint); font-weight: 550; }
+.alternative-filter select {
+  background: #221d27;
+  border-color: #897785;
+  border-radius: .45rem;
+}
+.chord-focus-art,.alternative-art {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  inline-size: 100%;
+  block-size: 100%;
+  border-radius: inherit;
+  mask-image: linear-gradient(90deg,transparent 8%,#000 78%);
+  pointer-events: none;
+}
+.chord-focus-art { opacity: .31; }
+@container (min-width: 19.5rem) and (max-width: 37.99rem) {
+  .alternative-filter {
+    display: grid;
+    grid-template-columns: minmax(5rem,.45fr) minmax(0,1fr);
+    gap: .5rem;
+    align-items: center;
+  }
+  .alternative-filter label { margin: 0; }
+}
+@container (min-width: 38rem) {
+  .chord-focus { grid-template-columns: minmax(0,1fr) minmax(12rem,.45fr); }
+}
+
+#userAlternatives .tech-grid {
+  grid-template-columns: minmax(0,1fr);
+  align-items: stretch;
+  gap: var(--studio-gap);
+}
+@container (min-width: 38rem) {
+  #userAlternatives .tech-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+#userAlternatives .alternative-card {
+  --chord-accent: var(--mint);
+  --chord-surface: #233730;
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  gap: .45rem;
+  padding: clamp(.75rem,2.4vw,1.15rem);
+  border: 0;
+  border-radius: var(--panel-radius);
+  background: linear-gradient(115deg,var(--chord-surface),#211c26 86%);
+}
+#userAlternatives [data-accent="violet"] { --chord-accent: var(--violet); --chord-surface: #35283e; }
+#userAlternatives [data-accent="orange"] { --chord-accent: #ffc386; --chord-surface: #3c2a25; }
+#userAlternatives [data-accent="coral"] { --chord-accent: var(--coral); --chord-surface: #3a2731; }
+.alternative-art {
+  opacity: .45;
+  mask-image: linear-gradient(102deg,transparent 17%,#000 92%);
+}
+.alternative-card[data-accent="coral"] .alternative-art { filter: hue-rotate(-24deg); }
+.alternative-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: linear-gradient(0deg,#1b1720f7,#1b1720a9 56%,#1b172012);
+  pointer-events: none;
+}
+#userAlternatives .alternative-card h3 {
+  margin: 0;
+  color: var(--txt);
+  font: 650 clamp(1.9rem,1.55rem + 1.4vw,2.8rem)/1.1 var(--ui-font);
+  letter-spacing: -.035em;
+}
+#userAlternatives .alternative-name {
+  width: fit-content;
+  margin: .32rem 0 0;
+  padding: .2rem .45rem;
+  border-radius: .3rem;
+  background: #1d1822;
+  color: var(--chord-accent);
+  font-size: .8125rem;
+  font-weight: 600;
+}
+#userAlternatives .alternative-notes {
+  margin: 0;
+  color: var(--txt);
+  font: 550 .9375rem/1.4 var(--ui-font);
+  letter-spacing: .06em;
+}
+#userAlternatives .alternative-description {
+  margin: 0;
+  color: #e0d7e0;
+  font-size: var(--support-size);
+}
+.alternative-links {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(min(100%,12.5rem),1fr));
+  gap: .35rem;
+}
 #userAlternatives .alternative-common {
-  color: #b9efda;
-  background: #183b32;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: .06rem .35rem;
+  margin: 0;
+  padding: .34rem .5rem;
   border-radius: .35rem;
-  padding: .3rem .45rem;
-  font-weight: 500;
+  background: #183b32;
+  color: #c6efdf;
+  font-size: var(--support-size);
 }
-#userAlternatives .alternative-details { margin-block-start: .25rem; }
+#userAlternatives .alternative-next { background: #29263c; color: #e0d3f4; }
+#userAlternatives .alternative-common strong { color: inherit; }
+#userAlternatives .alternative-details {
+  margin-block: auto 0;
+  padding-block: 0;
+  border-block-start: 1px solid #78667a;
+}
+#userAlternatives .alternative-details > summary {
+  min-block-size: var(--tap);
+  align-content: center;
+  color: var(--txt);
+}
+#userAlternatives .alternative-details > p { color: #d5c8d7; }
 .study-inspect { border: 0; border-block-start: 1px solid var(--panel-edge); background: transparent; padding-inline: 0; }
 .study-inspect .study-inspect { padding-inline-start: .55rem; }
 
@@ -1242,11 +1381,23 @@ body[data-study="tools"] #areaHeading { color: var(--proposal-accent); }
 
 @media (forced-colors: active) {
   body,.simple-fields,.simple-path:not([data-composer-experiment]),.reference-flow .circlewrap,
-  #userAlternatives .tech-card,.reference-flow > .heroresult,.reference-flow .card:has(#emotionProgress),.composer-path-card,.study-tool { background-image: none; }
-  .route-art,.simple-path:not([data-composer-experiment])::after,.circle .wheel-sheen { display: none; }
-  .workspace-tabs.advanced-tabs button[aria-pressed="true"] { border: 2px solid Highlight; background: Highlight; }
+  .chord-editor,.chord-focus,#userAlternatives .alternative-card,.reference-flow > .heroresult,.reference-flow .card:has(#emotionProgress),.composer-path-card,.study-tool { background-image: none; }
+  .route-art,.simple-path:not([data-composer-experiment])::after,.circle .wheel-sheen,
+  .chord-focus-art,.alternative-art,.alternative-card::before { display: none; }
+  .chord-editor label[for="userChords"],.chord-focus h3,#userAlternatives .alternative-name { color: CanvasText; }
+  #userAlternatives .alternative-card { border: 1px solid CanvasText; }
+  #userAlternatives .alternative-common { border: 1px solid CanvasText; }
+  #userProgress button[aria-pressed="true"],
+  .workspace-tabs.advanced-tabs button[aria-pressed="true"] {
+    forced-color-adjust: none;
+    border: 2px solid Highlight;
+    color: HighlightText;
+    background: Highlight;
+  }
+  #userProgress button[aria-pressed="true"]:focus-visible,
+  .workspace-tabs.advanced-tabs button[aria-pressed="true"]:focus-visible { outline-color: CanvasText; }
   .workspace-tabs.advanced-tabs .module-title { color: ButtonText; }
-  .workspace-tabs.advanced-tabs button[aria-pressed="true"] .module-title { color: HighlightText; }
+  .workspace-tabs.advanced-tabs button[aria-pressed="true"] :is(.module-title,.module-icon) { color: HighlightText; }
   .simple-fields h2,.simple-path:not([data-composer-experiment]) h3,#userAlternatives .alternative-common { color: CanvasText; }
   .simple-path:not([data-composer-experiment]) .simple-audio-row .simple-play-button,
   .composer-path-card .composer-audio-button { color: ButtonText; background: ButtonFace; border-color: ButtonText; }
