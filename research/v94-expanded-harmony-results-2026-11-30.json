@@ -20,8 +20,8 @@
           "Am"
         ],
         [
-          "Ddim7",
-          "E7",
+          "Dm7b5",
+          "E",
           "Am"
         ],
         [
@@ -97,9 +97,9 @@
           "C7"
         ],
         [
-          "Am7b5",
           "Cm7",
-          "Eb"
+          "Eb",
+          "Edim"
         ]
       ]
     },
@@ -130,14 +130,14 @@
           "DbmMaj7"
         ],
         [
+          "Dbmaj7",
           "Fm",
-          "Caug",
-          "AmMaj7"
+          "Caug"
         ],
         [
-          "Fm",
+          "Dbm",
           "Caug",
-          "Dbm"
+          "FmMaj7"
         ]
       ]
     }
