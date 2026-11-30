@@ -11,7 +11,7 @@
     "pedalHeld": 0
   },
   "candidate": {
-    "continuityNovel": 0,
+    "continuityNovel": 19,
     "firstRootMatches": 0,
     "rootStationary": 0,
     "modalRetained": 16,
@@ -20,8 +20,8 @@
   "modalContexts": 16,
   "pedalContexts": 4,
   "contrastNovelExceedsContinuity": 40,
-  "transformationRecall": 35,
-  "contrastThird": 37,
+  "transformationRecall": 32,
+  "contrastThird": 35,
   "examples": [
     {
       "source": "Em C G D",
@@ -57,7 +57,7 @@
         {
           "kind": "transformation",
           "chords": [
-            "A#",
+            "Bb",
             "Dm",
             "G"
           ],
@@ -68,11 +68,11 @@
         {
           "kind": "contrast",
           "chords": [
-            "F#",
-            "C#sus4",
+            "Gb",
+            "Dbsus4",
             "D"
           ],
-          "action": "Escucha el cambio de color entre D y F#.",
+          "action": "Escucha el cambio de color entre D y Gb.",
           "novel": 3,
           "heldBass": false
         }
@@ -101,20 +101,20 @@
         {
           "kind": "continuity",
           "chords": [
-            "F#sus4",
+            "G#m7",
             "B",
             "F#m"
           ],
           "action": "Prueba recuperar B y enlazarlo con los demás acordes.",
-          "novel": 0,
+          "novel": 1,
           "heldBass": false
         },
         {
           "kind": "transformation",
           "chords": [
-            "D#m",
+            "F#sus4",
             "B",
-            "F#sus4"
+            "D#m"
           ],
           "action": "Prueba otro color sobre una fundamental que ya utilizas.",
           "novel": 1,
@@ -123,11 +123,11 @@
         {
           "kind": "contrast",
           "chords": [
-            "G",
-            "Em",
+            "D#",
+            "A#sus4",
             "B"
           ],
-          "action": "Escucha el cambio de color entre B y G.",
+          "action": "Escucha el cambio de color entre B y D#.",
           "novel": 3,
           "heldBass": false
         }
@@ -156,20 +156,20 @@
         {
           "kind": "continuity",
           "chords": [
-            "Csus4",
+            "Dm7",
             "F",
-            "D#"
+            "Csus4"
           ],
           "action": "Prueba recuperar F y enlazarlo con los demás acordes.",
-          "novel": 0,
+          "novel": 1,
           "heldBass": false
         },
         {
           "kind": "transformation",
           "chords": [
-            "Dm7",
-            "A#add9",
-            "Fsus4"
+            "Csus4",
+            "Fadd9",
+            "Am7"
           ],
           "action": "Prueba otro color sobre una fundamental que ya utilizas.",
           "novel": 1,
@@ -179,7 +179,7 @@
           "kind": "contrast",
           "chords": [
             "A",
-            "F#m",
+            "Gbm",
             "F"
           ],
           "action": "Escucha el cambio de color entre F y A.",
@@ -211,31 +211,31 @@
         {
           "kind": "continuity",
           "chords": [
-            "Fsus4",
+            "Gm7",
             "Bb",
             "Dm"
           ],
           "action": "Prueba recuperar Bb y enlazarlo con los demás acordes.",
-          "novel": 0,
+          "novel": 1,
           "heldBass": false
         },
         {
           "kind": "transformation",
           "chords": [
-            "Dm",
-            "Asus4",
-            "Bb"
+            "Gb",
+            "Bbm",
+            "Gbmaj7"
           ],
           "action": "Prueba otro color sobre una fundamental que ya utilizas.",
-          "novel": 0,
+          "novel": 2,
           "heldBass": false
         },
         {
           "kind": "contrast",
           "chords": [
             "Gb",
-            "Bbm",
-            "Db"
+            "Ebm",
+            "Bbsus4"
           ],
           "action": "Escucha el cambio de color entre Bb y Gb.",
           "novel": 3,
@@ -266,20 +266,20 @@
         {
           "kind": "continuity",
           "chords": [
-            "Gsus4",
+            "Am7/G",
             "C/G",
             "Gm"
           ],
           "action": "Mantén el mismo bajo y prueba los acordes de arriba.",
-          "novel": 0,
+          "novel": 1,
           "heldBass": true
         },
         {
           "kind": "transformation",
           "chords": [
-            "Em/G",
+            "Gsus4",
             "C/G",
-            "Gsus4"
+            "Em/G"
           ],
           "action": "Prueba otro color sobre una fundamental que ya utilizas.",
           "novel": 1,
@@ -288,11 +288,11 @@
         {
           "kind": "contrast",
           "chords": [
-            "G#/G",
-            "Fm/G",
+            "E/G",
+            "Bsus4/G",
             "C/G"
           ],
-          "action": "Escucha el cambio de color entre C/G y G#/G.",
+          "action": "Escucha el cambio de color entre C/G y E/G.",
           "novel": 3,
           "heldBass": true
         }
@@ -322,10 +322,10 @@
           "kind": "continuity",
           "chords": [
             "Fsus4",
-            "A#",
+            "Bb",
             "Gm"
           ],
-          "action": "Prueba recuperar A# y enlazarlo con los demás acordes.",
+          "action": "Prueba recuperar Bb y enlazarlo con los demás acordes.",
           "novel": 0,
           "heldBass": false
         },
@@ -343,9 +343,9 @@
         {
           "kind": "contrast",
           "chords": [
-            "G#maj7",
+            "Abmaj7",
             "Fm7",
-            "C#add9"
+            "Dbadd9"
           ],
           "action": "Escucha cómo cambia la dirección al introducir notas nuevas.",
           "novel": 3,
@@ -376,20 +376,20 @@
         {
           "kind": "continuity",
           "chords": [
-            "D",
-            "Gb",
-            "Bb"
+            "Gm7",
+            "Bb",
+            "D"
           ],
-          "action": "Prueba recuperar D y enlazarlo con los demás acordes.",
-          "novel": 0,
+          "action": "Prueba recuperar Bb y enlazarlo con los demás acordes.",
+          "novel": 1,
           "heldBass": false
         },
         {
           "kind": "transformation",
           "chords": [
-            "Gm7",
+            "Dm",
             "Bb",
-            "Dm"
+            "Gm7"
           ],
           "action": "Prueba otro color sobre una fundamental que ya utilizas.",
           "novel": 1,
@@ -398,11 +398,11 @@
         {
           "kind": "contrast",
           "chords": [
-            "G",
-            "Bm",
-            "Gbsus4"
+            "Ebadd9",
+            "Gm7",
+            "Bb"
           ],
-          "action": "Escucha el cambio de color entre Bb y G.",
+          "action": "Escucha cómo cambia la dirección al introducir notas nuevas.",
           "novel": 2,
           "heldBass": false
         }
@@ -432,8 +432,8 @@
           "kind": "continuity",
           "chords": [
             "Cm",
-            "G#maj7",
-            "D#"
+            "Abmaj7",
+            "Eb/G"
           ],
           "action": "Prueba recuperar Cm y enlazarlo con los demás acordes.",
           "novel": 0,
@@ -442,9 +442,9 @@
         {
           "kind": "transformation",
           "chords": [
-            "G#7",
+            "Ab7",
             "Fm7",
-            "C#add9"
+            "Dbadd9"
           ],
           "action": "Prueba otro color sobre una fundamental que ya utilizas.",
           "novel": 2,
@@ -454,10 +454,10 @@
           "kind": "contrast",
           "chords": [
             "Emaj7",
-            "G#m",
+            "Abm",
             "Cm"
           ],
-          "action": "Escucha el cambio de color entre G#m y Cm.",
+          "action": "Escucha el cambio de color entre Abm y Cm.",
           "novel": 2,
           "heldBass": false
         }
@@ -488,7 +488,7 @@
           "chords": [
             "Am7",
             "C",
-            "Dm7"
+            "Gsus4"
           ],
           "action": "Prueba recuperar C y enlazarlo con los demás acordes.",
           "novel": 0,
@@ -497,7 +497,7 @@
         {
           "kind": "transformation",
           "chords": [
-            "D#",
+            "Eb",
             "Gm",
             "C"
           ],
@@ -508,11 +508,11 @@
         {
           "kind": "contrast",
           "chords": [
-            "G#",
+            "Ab",
             "Cm",
-            "D#"
+            "Eb"
           ],
-          "action": "Escucha el cambio de color entre C y G#.",
+          "action": "Escucha el cambio de color entre C y Ab.",
           "novel": 3,
           "heldBass": false
         }
@@ -541,20 +541,20 @@
         {
           "kind": "continuity",
           "chords": [
-            "Am",
-            "Fmaj7",
-            "Dm/F"
+            "C#m7",
+            "E/G#",
+            "Am"
           ],
-          "action": "Prueba recuperar Am y enlazarlo con los demás acordes.",
-          "novel": 0,
+          "action": "Prueba recuperar E/G# y enlazarlo con los demás acordes.",
+          "novel": 1,
           "heldBass": false
         },
         {
           "kind": "transformation",
           "chords": [
-            "C#m7",
-            "Aadd9",
-            "E"
+            "Fmaj7",
+            "Dm7",
+            "C"
           ],
           "action": "Prueba otro color sobre una fundamental que ya utilizas.",
           "novel": 1,
@@ -565,9 +565,9 @@
           "chords": [
             "Gmaj7",
             "Bm",
-            "Dm"
+            "Dm/F"
           ],
-          "action": "Escucha el cambio de color entre Bm y Dm.",
+          "action": "Escucha el cambio de color entre Bm y Dm/F.",
           "novel": 2,
           "heldBass": false
         }
