@@ -103,9 +103,21 @@ async function checkSafeAreas(browser){
    assert.equal(await page.locator('#simpleExplore').evaluate(el=>getComputedStyle(el).backgroundColor),'rgb(255, 153, 79)','Orange primary action');
    const color=(selector,property='color')=>page.locator(selector).first().evaluate((el,key)=>getComputedStyle(el)[key],property);
    assert.equal(await color('#simpleIntentTitle'),'rgb(217, 175, 123)','Intention uses amber');
-   assert.equal(await color('.simple-intent-pills button[aria-pressed="true"]'),'rgb(217, 175, 123)','Selected intention uses amber');
+   assert.equal(await color('.simple-intent-pills button[aria-pressed="true"]'),'rgb(255, 208, 154)','Selected hope uses warm amber');
    assert.equal(await color('label[for="simpleReference"]'),'rgb(179, 163, 210)','Reference uses lavender');
-   assert.equal(await color('.simple-intent-pills button[aria-pressed="true"]','backgroundColor'),'rgb(53, 45, 36)','Selected intention has an amber surface');
+   assert.equal(await color('.simple-intent-pills button[aria-pressed="true"]','backgroundColor'),'rgb(83, 52, 33)','Selected hope has a distinct amber surface');
+   const intentions = page.locator('.simple-intent-pills button');
+   const intentColors = await intentions.evaluateAll(nodes=>nodes.map(n=>getComputedStyle(n).color));
+   assert.deepEqual(intentColors,['rgb(255, 208, 154)','rgb(255, 181, 187)','rgb(223, 199, 255)','rgb(164, 238, 238)'],'Every intention has an independent visible color even when inactive');
+   for(const key of ['suspense','asombro','contraste','esperanza']){
+     const target=page.locator('[data-quick-intent="'+key+'"]');
+     await target.click();
+     assert.equal(await target.getAttribute('aria-pressed'),'true');
+     assert.equal(await intentions.locator('[aria-pressed="true"]').count(),0,'Intention buttons contain no nested selection controls');
+     assert.equal(await page.locator('.simple-intent-pills button[aria-pressed="true"]').count(),1,'Only one intention selected');
+     assert.equal(await target.evaluate(el=>getComputedStyle(el).borderTopColor),await target.evaluate(el=>getComputedStyle(el).color),'Selection has an outline matching its label');
+     assert.ok(await target.evaluate(el=>getComputedStyle(el).boxShadow.includes('inset')),'Selected intention has a visible inset marker');
+   }
    assert.equal(await color('.simple-reference-fields > :has(#simpleReference)','backgroundColor'),'rgb(45, 40, 55)','Reference has a lavender surface');
 
    for(const button of await page.locator('.simple-intent-pills button').all()) assert.ok((await button.boundingBox()).height>=48,'Intent target reaches 48px');
