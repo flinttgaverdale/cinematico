@@ -86,7 +86,7 @@ function score(E,m,features,path,kind,intent){
  s+=f.rememberedSteps*.35+Number(f.recallsCell)*.7+Number(f.heldBass)*2;
  if(kind==='continuity')s+=f.recalls*.85+f.rootReuses*.45-n*1.35+Number(preserved)*2.8+Number(f.arrival==='return')*.6;
  if(kind==='transformation')s+=Math.min(f.recolors,1)*2.1+Math.min(f.parallel.length,1)*.7+Number(n>=1&&n<=2)*2.2+Number(f.recalls>0)*1.2-Math.max(0,n-2)*1.7;
- if(kind==='contrast')s+=Math.min(n,3)*1.45+Number(f.third.length>0)*3+Number(f.recalls>0||f.rootReuses>0)*2.5-Math.max(0,n-4)*1.4;
+ if(kind==='contrast')s+=Math.min(n,3)*1.45+Number(f.third.length>0)*2.2-Math.max(0,f.third.length-1)*1.8+Number(f.recalls>0||f.rootReuses>0)*2.5-Math.max(0,n-4)*1.4;
  if(gesture==='continuity')s+=f.retention*1.8-f.motion*.08;
  if(gesture==='delay'||gesture==='uncertainty')s+=Number(['open','suspended','inverted'].includes(f.arrival))*2-Number(['dominant','dominantTriad'].includes(f.arrival))*1.5;
  if(gesture==='opening')s+=Number(path.some(c=>['add9','maj7','madd9'].includes(c.type)))*1.4;
@@ -111,7 +111,7 @@ function candidates(E,chords,m,intent){
     let s=state.score+measure(a,b)-Number(state.path.some(c=>identity(c)===identity(b)))*1.8-Number(a.root===b.root)*1.8-Number(['dim','m7b5'].includes(b.type))*.9;
     if(kind==='continuity')s+=Number(recalled)*1.1-novelty*1.3;
     if(kind==='transformation')s+=Number(recolored&&!state.path.some(c=>m.roots.some(x=>x.value===c.root)&&!m.harmonies.some(x=>x.value===harmony(c))))*2+Number(novelty===1)*1.2-Math.max(0,novelty-2)*1.2;
-    if(kind==='contrast')s+=(i===0?Math.min(novelty,2)*1.5:Math.min(novelty,1)*.4)+Number(['','m'].includes(a.type)&&a.type===b.type&&[3,4,8,9].includes(mod(b.root-a.root)))*1.8+Number(recalled)*.4;
+    if(kind==='contrast')s+=(i===0?Math.min(novelty,2)*1.5:Math.min(novelty,1)*.4)+Number(['','m'].includes(a.type)&&a.type===b.type&&[3,4,8,9].includes(mod(b.root-a.root)))*(i===0?2:0.1)+Number(recalled)*(i===2?1.8:.4);
     if(m.tailBass!==null&&b.bass===m.tailBass)s+=kind==='continuity'?3:1.2;
     next.push({path:[...state.path,b],score:s});
    }
@@ -132,12 +132,13 @@ function propose(E,chords,intent='calma'){
    ;
   if(kind==='continuity'&&m.tailBass!==null&&eligible.some(x=>x.f.heldBass))eligible=eligible.filter(x=>x.f.heldBass);
   if(kind==='continuity'&&m.modal.length&&eligible.some(x=>x.f.modal.some(h=>h.retained&&h.character)))eligible=eligible.filter(x=>x.f.modal.some(h=>h.retained&&h.character));
+  if(kind!=='continuity'&&eligible.some(x=>x.path[0].root!==chosen[0]?.path[0].root))eligible=eligible.filter(x=>x.path[0].root!==chosen[0]?.path[0].root);
   if(kind==='transformation'&&eligible.some(x=>x.f.recalls>0&&x.f.recolors>0&&x.f.novel.length<=2))eligible=eligible.filter(x=>x.f.recalls>0&&x.f.recolors>0&&x.f.novel.length<=2);
   if(kind==='contrast'&&eligible.some(x=>x.f.third.length&&x.f.rootReuses>0&&x.f.novel.length>=2))eligible=eligible.filter(x=>x.f.third.length&&x.f.rootReuses>0&&x.f.novel.length>=2);
   const ranked=eligible.map(x=>({...x,rank:score(E,m,x.f,x.path,kind,intent)-chosen.reduce((n,y)=>n+x.path.filter((c,i)=>y.path[i]?.root===c.root).length*1.3,0)})).sort((a,b)=>b.rank-a.rank);
   const x=ranked[0];if(!x)continue;
   chosen.push({...x,kind});
  }
- return chosen.map(x=>({id:x.kind,chords:x.path.map(c=>c.label),original:m.original,features:x.f,scope:'Propuesta opcional de tres acordes; escucha y decide.'}));
+ return chosen.map(x=>({id:x.kind,chords:x.path.map(c=>c.label),original:m.original,features:x.f,action:x.kind==='continuity'?(x.f.heldBass?'Mantén el mismo bajo y prueba los acordes de arriba.':x.f.recalls?'Prueba recuperar '+x.path.find(c=>m.harmonies.some(h=>h.value===harmony(c))).label+' y enlazarlo con los demás acordes.':'Prueba este enlace conservando las notas comunes.'):x.kind==='transformation'?(x.f.recolors?'Prueba otro color sobre una fundamental que ya utilizas.':'Prueba variar los enlaces sin cambiar toda la idea.'):x.f.third.length?'Escucha el cambio de color entre '+x.f.third[0].from+' y '+x.f.third[0].to+'.':'Escucha cómo cambia la dirección al introducir notas nuevas.',scope:'Propuesta opcional de tres acordes; escucha y decide.'}));
 }
 module.exports={memory,assess,propose,modalReadings};
