@@ -374,7 +374,7 @@ body:not([data-study="tools"]) [data-study-panel="tools"] { display: none; }
 }
 .reference-flow > .head b, .reference-controls :is(label[for="quickKey"], label[for="mode"]),
 .card:has(#chords) > .cardhead b, .card[data-study-panel="chords"] > .cardhead b, label[for="userChords"],
-:is(#studyVoicesDetails,#studyTonalDetails,#studyAnalysisDetails) > summary,
+:where(#studyVoicesDetails,#studyTonalDetails,#studyAnalysisDetails) > summary,
 #labVoicesPanel > h3, #userAnalysis > h3, .study-tool :is(summary, .cardhead b) {
   color: var(--analysis-accent);
 }
@@ -1266,11 +1266,15 @@ body[data-study="tools"] #areaHeading { color: var(--proposal-accent); }
   border-block-end-color: #a87d91;
 }
 #userProgress button {
-  background: linear-gradient(145deg,#38303f,#24212b);
+  --slot-tint: #42354b;
+  background: linear-gradient(135deg,var(--slot-tint),#25212b 82%);
   border-color: #61536a;
 }
+#userProgress button:nth-child(4n+2) { --slot-tint: #294146; }
+#userProgress button:nth-child(4n+3) { --slot-tint: #49352e; }
+#userProgress button:nth-child(4n+4) { --slot-tint: #493640; }
 #userProgress button[aria-pressed="true"] {
-  color: #ffd5ae; background: linear-gradient(130deg,#583622,#35282b);
+  color: #ffd5ae; background: linear-gradient(130deg,#614032,#35282b 84%);
   border-color: #ffb77e; box-shadow: inset 0 -2px 0 #ffb77e;
 }
 #userAlternatives > h3 { color: var(--txt); }
@@ -1281,35 +1285,37 @@ body[data-study="tools"] #areaHeading { color: var(--proposal-accent); }
 #userAlternatives .tech-card {
   --alt-tone: #ffb77e;
   --alt-edge: #925735;
-  --alt-bg: #41271f;
+  --alt-bg: #34251f;
+  --alt-glow: #633f2c;
   --alt-light: #9d542f;
   position: relative; isolation: isolate; overflow: clip;
   display: grid; grid-template-columns: minmax(0,1fr);
   gap: .2rem .65rem;
   padding: .7rem .85rem;
   border: 1px solid var(--alt-edge);
-  border-inline-start: .22rem solid var(--alt-tone);
-  background: linear-gradient(115deg,var(--alt-bg),#201b26 88%);
+  border-inline-start-width: .18rem;
+  background: radial-gradient(ellipse at 94% 0%,var(--alt-glow),transparent 72%),
+              linear-gradient(125deg,var(--alt-bg),#211b26 84%);
 }
 #userAlternatives .tech-card:nth-child(4n+2) {
-  --alt-tone: #8ae0e1; --alt-edge: #447c7e; --alt-bg: #18383c; --alt-light: #267b80;
+  --alt-tone: #8ae0e1; --alt-edge: #447c7e; --alt-bg: #263538; --alt-glow: #34565c; --alt-light: #267b80;
 }
 #userAlternatives .tech-card:nth-child(4n+3) {
-  --alt-tone: #d8baff; --alt-edge: #745391; --alt-bg: #382643; --alt-light: #8d4fa6;
+  --alt-tone: #d8baff; --alt-edge: #745391; --alt-bg: #30263a; --alt-glow: #554060; --alt-light: #8d4fa6;
 }
 #userAlternatives .tech-card:nth-child(4n+4) {
-  --alt-tone: #ffaaa1; --alt-edge: #9c546a; --alt-bg: #412433; --alt-light: #ad496d;
+  --alt-tone: #ffaaa1; --alt-edge: #9c546a; --alt-bg: #352731; --alt-glow: #623e4d; --alt-light: #ad496d;
 }
 #userAlternatives .tech-card::before {
   content: ""; position: absolute; z-index: -2; inset: 0;
   background: linear-gradient(112deg,var(--alt-light),var(--alt-tone));
-  opacity: .8; pointer-events: none;
+  opacity: .34; pointer-events: none;
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 360 132' preserveAspectRatio='none'%3E%3Cpath fill='black' d='M0 140C90 150 145 32 220 68S315 20 360 4V132H0Z'/%3E%3Cpath fill='black' opacity='.45' d='M0 105C100 116 136 9 214 42S315 8 360 -18V26C315 40 295 90 220 67S95 141 0 140Z'/%3E%3C/svg%3E") right center / 100% 100% no-repeat;
 }
 #userAlternatives .tech-card::after {
   content: ""; position: absolute; z-index: -1; inset: 0;
-  background: linear-gradient(90deg,#19151ded 0%,#19151dc4 43%,#19151d40 100%),
-              linear-gradient(0deg,#19151dbd 0%,transparent 100%);
+  background: linear-gradient(90deg,#19151dcc 0%,#19151da6 46%,#19151d55 100%),
+              linear-gradient(0deg,#19151da6 0%,transparent 82%);
   pointer-events: none;
 }
 #userAlternatives .tech-card h3 {
@@ -1358,4 +1364,121 @@ body[data-study="tools"] #areaHeading { color: var(--proposal-accent); }
   #userProgress button { background: ButtonFace; color: ButtonText; border-color: ButtonText; }
   #userProgress button[aria-pressed="true"] { background: Highlight; color: HighlightText; border-color: Highlight; box-shadow: none; }
   .card[data-study-panel="chords"] #userChords { background: Field; border-color: FieldText; }
+}
+
+/* v94 — Mis acordes has its own color identity even with every disclosure closed.
+   Only the existing overview and disclosure surfaces are styled. */
+body[data-study="chords"] .advanced-navigation {
+  border-radius: var(--panel-radius);
+  background: radial-gradient(ellipse at 100% 0%,#463453,transparent 72%),
+              linear-gradient(120deg,#302637,#202029);
+  border: 1px solid #574561;
+  border-inline-start: 3px solid #d8baff;
+  padding: .55rem .75rem;
+}
+body[data-study="chords"] #areaHeading { color: #e3ccff; }
+body[data-study="chords"] .advanced-navigation .area-intro { color: #e0d4e7; }
+.card[data-study-panel="chords"] > .cardhead b { color: #ffc18f; }
+.card[data-study-panel="chords"] > .vl-controls {
+  border-radius: .6rem;
+  border: 1px solid #634951;
+  background: radial-gradient(ellipse at 100% 0%,#5f3a34,transparent 68%),
+              linear-gradient(125deg,#34242d,#24212b);
+  padding: .45rem;
+}
+.card[data-study-panel="chords"] #userChords {
+  background: linear-gradient(110deg,#38262d,#241f2a);
+  border-block-end-color: #b98791;
+}
+.card[data-study-panel="chords"] #userAnalyze {
+  background: linear-gradient(115deg,#ffb879,#ff994f);
+  border-color: #ffc28f;
+}
+.card[data-study-panel="chords"] #userClear {
+  background: linear-gradient(125deg,#423154,#2e273a);
+  color: #e3ccff; border-color: #755d91;
+}
+.card[data-study-panel="chords"] > .notation-help summary {
+  color: #d8baff;
+}
+.card[data-study-panel="chords"] > #userFeedback:not(:empty) {
+  color: #b9efda;
+  background: linear-gradient(120deg,#253d35,#20282b);
+  border-radius: .4rem;
+  border-inline-start: 2px solid #82c7b0;
+  padding: .35rem .55rem;
+}
+.card[data-study-panel="chords"] > .study-inspect {
+  --overview-tone: #a4eeee;
+  --overview-edge: #4b777e;
+  --overview-bg: #20373d;
+  --overview-light: #32545b;
+  --overview-symbol: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M2 6C8 1 15 13 22 6M2 12C8 7 15 19 22 12M2 18C8 13 15 25 22 18' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round'/%3E%3C/svg%3E");
+  border: 1px solid var(--overview-edge);
+  border-radius: .55rem;
+  background: linear-gradient(118deg,var(--overview-bg),#211e28 85%);
+  margin-block: .35rem;
+}
+.card[data-study-panel="chords"] > #studyMore {
+  --overview-tone: #dfc7ff;
+  --overview-edge: #765b8a;
+  --overview-bg: #32273e;
+  --overview-light: #51385f;
+  --overview-symbol: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 17V11M9 17V6M15 17V9M21 17V3' stroke='black' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+.card[data-study-panel="chords"] > #studyProcedureDetails {
+  --overview-tone: #ffd09a;
+  --overview-edge: #936341;
+  --overview-bg: #392920;
+  --overview-light: #583b2c;
+  --overview-symbol: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5Z' fill='none' stroke='black' stroke-width='1.7'/%3E%3C/svg%3E");
+}
+.card[data-study-panel="chords"] > .study-inspect > summary {
+  display: flex; align-items: center; gap: .5rem;
+  min-block-size: var(--tap); padding-inline: .65rem;
+  list-style: none; color: var(--overview-tone);
+  background: radial-gradient(ellipse at 95% 0%,var(--overview-light),transparent 75%);
+  font-weight: 550; border-radius: .5rem;
+}
+.card[data-study-panel="chords"] > .study-inspect > summary::-webkit-details-marker { display: none; }
+.card[data-study-panel="chords"] > .study-inspect > summary::before {
+  content: ""; flex: none; inline-size: 1.2rem; block-size: 1.2rem;
+  background: currentColor; mask: var(--overview-symbol) center / contain no-repeat;
+}
+.card[data-study-panel="chords"] > .study-inspect > summary::after {
+  content: "+"; flex: none; margin-inline-start: auto;
+  font: 500 1.25rem/1 var(--ui-font);
+}
+.card[data-study-panel="chords"] > .study-inspect[open] > summary {
+  border-block-end: 1px solid var(--overview-edge);
+  border-end-start-radius: 0; border-end-end-radius: 0;
+}
+.card[data-study-panel="chords"] > .study-inspect[open] > summary::after { content: "−"; }
+.card[data-study-panel="chords"] > .study-inspect > :not(summary) {
+  background: #211e28;
+  margin-inline: .35rem;
+}
+@media (forced-colors: active) {
+  body[data-study="chords"] .advanced-navigation,
+  .card[data-study-panel="chords"] > .vl-controls,
+  .card[data-study-panel="chords"] > #userFeedback:not(:empty),
+  .card[data-study-panel="chords"] > .study-inspect,
+  .card[data-study-panel="chords"] > .study-inspect > :not(summary) {
+    background: Canvas; color: CanvasText; border-color: CanvasText;
+  }
+  body[data-study="chords"] #areaHeading,body[data-study="chords"] .advanced-navigation .area-intro,
+  .card[data-study-panel="chords"] > .cardhead b,
+  .card[data-study-panel="chords"] > .notation-help summary,
+  .card[data-study-panel="chords"] > .study-inspect > summary {
+    color: CanvasText; background-image: none;
+  }
+  .card[data-study-panel="chords"] #userChords { background: Field; color: FieldText; border-color: FieldText; }
+  .card[data-study-panel="chords"] :is(#userAnalyze,#userClear) { background: ButtonFace; color: ButtonText; border-color: ButtonText; }
+  #userProgress button[aria-pressed="true"],
+  body[data-study="chords"] .workspace-tabs button[aria-pressed="true"] {
+    forced-color-adjust: none;
+  }
+  #userProgress button[aria-pressed="true"]:focus-visible,
+  body[data-study="chords"] .workspace-tabs button[aria-pressed="true"]:focus-visible { outline-color: CanvasText; }
+  body[data-study="chords"] .workspace-tabs button[aria-pressed="true"] .module-icon { color: HighlightText; }
 }

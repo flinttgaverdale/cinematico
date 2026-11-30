@@ -281,29 +281,49 @@ async function checkSafeAreas(browser){
      assert.equal(await page.locator('#areaHeading').innerText(),({chords:'Mis acordes',inspire:'Inspiración',tools:'Herramientas'})[mode]);
      assert.equal(await color(modeButton,'backgroundColor'),mode==='inspire'?'rgb(45, 40, 55)':mode==='tools'?'rgb(37, 49, 45)':'rgb(38, 49, 58)',
        'The selected advanced mode uses its semantic surface');
-     if(mode==='chords'&&width<=430){
-       await page.locator('#studyVoicesDetails > summary').click();
-       await page.locator('#labLockDetails > summary').click();
-       await page.locator('#labVoiceStyle').selectOption('sustained');
-       for(const selector of ['#labVoiceCount','#labVoiceStyle','#labLockVoice']){
-         const select=page.locator(selector);
-         assert.ok((await select.boundingBox()).height>=48,'Voice select reaches 48px');
-         assert.ok(await select.evaluate(el=>{
-           const style=getComputedStyle(el);
-           const context=document.createElement('canvas').getContext('2d');
-           context.font=style.font;
-           const label=context.measureText(el.selectedOptions[0].text).width;
-           const available=el.clientWidth-parseFloat(style.paddingLeft)-parseFloat(style.paddingRight)-14;
-           return label<=available;
-         }),selector+' selected label fits next to the native arrow');
-       }
-     }
      if(mode==='chords'){
        assert.equal(await color('label[for="userChords"]'),'rgb(163, 185, 206)','Own material uses analysis blue');
+       assert.equal(await color('#areaHeading'),'rgb(227, 204, 255)','Chord overview heading uses lavender');
+       assert.ok((await color('.advanced-navigation','backgroundImage')).includes('radial-gradient'),'Overview has an expressive surface before analysis');
+       assert.ok((await color('.card[data-study-panel="chords"] > .vl-controls','backgroundImage')).includes('radial-gradient'),'Progression editor has a warm color surface');
+       assert.equal(await page.locator('#studyVoicesDetails[open],#studyMore[open]').count(),0,'Overview remains collapsed');
+       assert.equal(await color('#studyVoicesDetails > summary'),'rgb(164, 238, 238)','Voice disclosure has turquoise identity while closed');
+       assert.equal(await color('#studyMore > summary'),'rgb(223, 199, 255)','Analysis disclosure has lavender identity while closed');
+       for(const summary of await page.locator('#studyVoicesDetails > summary,#studyMore > summary').all()){
+         assert.ok((await summary.boundingBox()).height>=48,'Overview disclosures preserve touch target');
+         assert.equal(await summary.evaluate(el=>getComputedStyle(el,'::after').content),'"+"','Collapsed disclosure has an explicit expansion symbol');
+       }
+       await overflow(page,'Closed colorful chord overview '+width);
+       await capture(page,`${width}x${height}-text${fontScale}-chords-overview`);
+       if(width<=430){
+         await page.locator('#studyVoicesDetails > summary').click();
+         await page.locator('#labLockDetails > summary').click();
+         await page.locator('#labVoiceStyle').selectOption('sustained');
+         for(const selector of ['#labVoiceCount','#labVoiceStyle','#labLockVoice']){
+           const select=page.locator(selector);
+           assert.ok((await select.boundingBox()).height>=48,'Voice select reaches 48px');
+           assert.ok(await select.evaluate(el=>{
+             const style=getComputedStyle(el);
+             const context=document.createElement('canvas').getContext('2d');
+             context.font=style.font;
+             const label=context.measureText(el.selectedOptions[0].text).width;
+             const available=el.clientWidth-parseFloat(style.paddingLeft)-parseFloat(style.paddingRight)-14;
+             return label<=available;
+           }),selector+' selected label fits next to the native arrow');
+         }
+       }
        await page.locator('#userChords').fill('Am F C G');
        await page.locator('#userAnalyze').click();
        const alternatives=page.locator('#userAlternatives .tech-card');
        assert.ok(await alternatives.count()>0,'Chord alternatives still render');
+       assert.match(await page.locator('footer').textContent(),/Diseño v94/);
+       const slotColors=await page.locator('#userProgress button').evaluateAll(buttons=>buttons.map(button=>getComputedStyle(button).backgroundImage));
+       assert.equal(new Set(slotColors).size,4,'The four chord slots have distinct, dark color surfaces');
+       assert.ok(await alternatives.evaluateAll(cards=>cards.every(card=>
+         getComputedStyle(card).backgroundImage.includes('radial-gradient')&&
+         getComputedStyle(card,'::before').opacity==='0.34'&&
+         getComputedStyle(card,'::before').pointerEvents==='none'
+       )),'Soft card gradients and artwork leave the chord and controls unobstructed');
        const altVisuals=await alternatives.evaluateAll(cards=>cards.map(card=>{
          const style=getComputedStyle(card), art=getComputedStyle(card,'::before'), scrim=getComputedStyle(card,'::after');
          return {tone:style.getPropertyValue('--alt-tone').trim(),mask:art.maskImage,pointer:art.pointerEvents,layer:art.zIndex,scrim:scrim.backgroundImage};
