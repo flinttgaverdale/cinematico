@@ -71,10 +71,15 @@ function routePool(E,chords,m,intent){
  const out=[],seen=new Set(),last=chords.at(-1);
  const add=label=>{const p=parse(E,label);if(p.length===1&&!seen.has(identity(p[0]))){seen.add(identity(p[0]));out.push(p[0])}};
  const types=['','m','7','maj7','m7','add9','madd9','sus4','dim','m7b5'];
- for(let d=0;d<12;d++)for(const type of types)add(E.spell(mod(last.root+d),!/[b♭]/.test(last.label))+type);
+ // Keep written spellings first, including slash basses; prefer established
+ // accidental orientation over arbitrary enharmonic names for new chords.
+ const rootNames=new Map();for(const c of chords){const match=c.label.match(/^[A-Ga-g][#♯b♭]?/);if(match&&!rootNames.has(c.root))rootNames.set(c.root,match[0]);}
+ const useSharp=chords.some(c=>/[#♯]/.test(c.label))&&!chords.some(c=>/[b♭]/.test(c.label));
+ const name=r=>rootNames.get(r)||E.spell(r,useSharp);
  chords.forEach(c=>add(c.label));
+ for(let d=0;d<12;d++)for(const type of types)add(name(mod(last.root+d))+type);
  for(const r of E.emotionalContinuations(chords,intent))r.chords.forEach(add);
- if(m.tailBass!==null)for(const c of out.slice())if(c.root!==m.tailBass&&['','m','maj7','m7','add9','madd9','sus4'].includes(c.type))add(c.label.split('/')[0]+'/'+E.spell(m.tailBass,!/[b♭]/.test(last.label)));
+ if(m.tailBass!==null)for(const c of out.slice())if(c.root!==m.tailBass&&['','m','maj7','m7','add9','madd9','sus4'].includes(c.type))add(c.label.split('/')[0]+'/'+name(m.tailBass));
  return out;
 }
 function score(E,m,features,path,kind,intent){
@@ -84,7 +89,7 @@ function score(E,m,features,path,kind,intent){
  s-=path.filter(c=>['dim','m7b5'].includes(c.type)).length*1.15;
  s+=f.distinctRoots*.4;
  s+=f.rememberedSteps*.35+Number(f.recallsCell)*.7+Number(f.heldBass)*2;
- if(kind==='continuity')s+=f.recalls*.85+f.rootReuses*.45-n*1.35+Number(preserved)*2.8+Number(f.arrival==='return')*.6;
+ if(kind==='continuity')s+=f.recalls*.7+f.rootReuses*.35-Math.max(0,n-1)*1.5+Number(preserved)*2.8+Number(f.arrival==='return')*.6+Number(n===1)*.5;
  if(kind==='transformation')s+=Math.min(f.recolors,1)*2.1+Math.min(f.parallel.length,1)*.7+Number(n>=1&&n<=2)*2.2+Number(f.recalls>0)*1.2-Math.max(0,n-2)*1.7;
  if(kind==='contrast')s+=Math.min(n,3)*1.45+Number(f.third.length>0)*2.2-Math.max(0,f.third.length-1)*1.8+Number(f.recalls>0||f.rootReuses>0)*2.5-Math.max(0,n-4)*1.4;
  if(gesture==='continuity')s+=f.retention*1.8-f.motion*.08;
@@ -109,7 +114,7 @@ function candidates(E,chords,m,intent){
     const a=state.path.at(-1)||last;if(identity(a)===identity(b))continue;
     const novelty=pitches(b).filter(n=>!m.notes.includes(n)).length,recalled=m.harmonies.some(x=>x.value===harmony(b)),recolored=m.roots.some(x=>x.value===b.root)&&!recalled;
     let s=state.score+measure(a,b)-Number(state.path.some(c=>identity(c)===identity(b)))*1.8-Number(a.root===b.root)*1.8-Number(['dim','m7b5'].includes(b.type))*.9;
-    if(kind==='continuity')s+=Number(recalled)*1.1-novelty*1.3;
+    if(kind==='continuity')s+=Number(recalled)*.9-Math.max(0,novelty-1)*1.4-Number(novelty===1)*.35;
     if(kind==='transformation')s+=Number(recolored&&!state.path.some(c=>m.roots.some(x=>x.value===c.root)&&!m.harmonies.some(x=>x.value===harmony(c))))*2+Number(novelty===1)*1.2-Math.max(0,novelty-2)*1.2;
     if(kind==='contrast')s+=(i===0?Math.min(novelty,2)*1.5:Math.min(novelty,1)*.4)+Number(['','m'].includes(a.type)&&a.type===b.type&&[3,4,8,9].includes(mod(b.root-a.root)))*(i===0?2:0.1)+Number(recalled)*(i===2?1.8:.4);
     if(m.tailBass!==null&&b.bass===m.tailBass)s+=kind==='continuity'?3:1.2;
