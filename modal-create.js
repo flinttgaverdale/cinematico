@@ -134,40 +134,6 @@ function modalContinuations(E,chords,{tonic,mode,intent='calma',ending='auto',pe
    original:chords.map(c=>c.label),intent,ending,score:x.score,mode,tonic})),
   scope:'Ejercicio modal no destructivo. La intención cambia prioridades musicales, no predice emoción.'};
 }
-function parallelModalStudy(E,chords,{tonic,mode,targetMode,ending='closed',pedal=false,intent='calma'}={}){
- if(!chords?.length||!Number.isInteger(tonic)||tonic<0||tonic>11||!Object.hasOwn(MODES,mode)||!Object.hasOwn(MODES,targetMode)||mode===targetMode)return {status:'invalid',routes:[]};
- const sourceScale=collection(tonic,mode),targetScale=collection(tonic,targetMode);
- const changed=targetScale.filter(n=>!sourceScale.includes(n)),removed=sourceScale.filter(n=>!targetScale.includes(n));
- const key=spelledRoot(E,chords,tonic);
- const sourcePool=makePool(E,chords,tonic,mode),targetPool=makePool(E,chords,tonic,targetMode);
- const last=chords.at(-1);
- const apply=p=>pedal?p.map(c=>withPedal(E,c,tonic,key)):p;
- const rank=(path,m)=>score(E,chords,path,tonic,m,intent);
- const shared=targetPool.filter(c=>compatible(c,sourceScale));
- const borrowed=targetPool.filter(c=>!compatible(c,sourceScale)&&c.notes.some(n=>changed.includes(n)));
- const tonicSource=sourcePool.filter(c=>isTonic(c,tonic,mode)&&c.notes.length===3);
- const tonicTarget=targetPool.filter(c=>isTonic(c,tonic,targetMode)&&c.notes.length===3);
- const changedLinks=path=>path.filter(c=>c.notes.some(n=>changed.includes(n))).length;
- const groups={borrow:[],transition:[]};
- for(const a of shared)for(const b of borrowed)for(const c of (ending==='open'?sourcePool.filter(c=>c.root!==tonic):tonicSource)){
-  const p=apply([a,b,c]);if(p.some(c=>!c)||!distinct(p,last)||unique(p.map(c=>c.root)).length<2||changedLinks(p)!==1)continue;
-  groups.borrow.push({path:p,...rank(p,mode)});
- }
- for(const a of targetPool)for(const b of borrowed)for(const c of (ending==='open'?targetPool.filter(c=>c.root!==tonic):tonicTarget)){
-  const p=apply([a,b,c]);if(p.some(c=>!c)||!distinct(p,last)||unique(p.map(c=>c.root)).length<2||changedLinks(p)<2||!p.every(c=>compatible(c,targetScale)))continue;
-  groups.transition.push({path:p,...rank(p,targetMode)});
- }
- const routes=Object.entries(groups).flatMap(([kind,items])=>{
-  items.sort((a,b)=>b.score-a.score);const top=items[0];if(!top)return [];
-  return [{kind,chords:top.path.map(c=>c.label),original:chords.map(c=>c.label),tonic,sourceMode:mode,targetMode,
-   evidence:top.evidence,alteredPitchClasses:unique(top.path.flatMap(pcs)).filter(n=>changed.includes(n)),
-   sourceCompatible:chords.every(c=>compatible(c,sourceScale)),targetCompatible:top.path.every(c=>compatible(c,targetScale)),
-   scope:kind==='borrow'?'Un acorde aporta alturas del modo paralelo; regreso al material de referencia, no modulación confirmada.':'Tramo compatible con el modo paralelo y al menos dos acordes con alturas nuevas; el cambio de modo es una hipótesis creativa.'}];
- });
- return {status:routes.length?'ready':'insufficient',tonic,mode,targetMode,added:changed,removed,routes};
-}
-
-
 const MODAL_INTERVALS=MODES;
 function modalHypotheses(chords){
  if(!Array.isArray(chords)||chords.length<3)return [];
@@ -193,13 +159,13 @@ function modalHypotheses(chords){
  }
  return out;
 }
-const displayNote=pc=>["Do","Re♭","Re","Mi♭","Mi","Fa","Fa♯","Sol","La♭","La","Si"][pc];
+const noteName=label=>String(label).replace(/^[A-G]/,n=>({A:"La",B:"Si",C:"Do",D:"Re",E:"Mi",F:"Fa",G:"Sol"})[n]).replace(/#/g,"♯").replace(/b/g,"♭");
 function opportunities(chords){
  if(!Array.isArray(chords)||chords.length<3)return [];
  return modalHypotheses(chords).map(h=>{
   const root=spelledRoot(E,chords,h.tonic), minor=quality(h.mode)==="m";
   const label=root+(minor?"m":"");
-  return {...h,anchorLabel:label,modeLabel:NAMES[h.mode],noteLabel:displayNote(h.characteristicPitch),
+  return {...h,anchorLabel:label,modeLabel:NAMES[h.mode],tonicLabel:noteName(root),noteLabel:noteName(E.spellDegree(h.tonic,MODES[h.mode].indexOf(mod(h.characteristicPitch-h.tonic)),{int:MODES[h.mode]},root)),
    anchorSupport:Number(h.startsAtAnchor)+Number(h.endsAtAnchor),bassSupport:chords.filter(c=>c.bass===h.tonic).length};
  }).sort((a,b)=>b.anchorSupport-a.anchorSupport||b.bassSupport-a.bassSupport||b.rootOccurrences-a.rootOccurrences);
 }
@@ -213,8 +179,8 @@ function suggest(chords,reading,intent,ending){
  const route=result.routes[0];if(!route)return null;
  return {chords:route.chords,original:route.original,anchor:h.anchorLabel,mode:h.modeLabel,characteristic:h.noteLabel,
   title:"Conservar el color de "+h.anchorLabel,
-  action:(route.anchorReturn?"Prueba volver a "+h.anchorLabel:"Prueba continuar sin volver todavía a "+h.anchorLabel)+" manteniendo la nota "+h.noteLabel+".",
-  explanation:"Una lectura posible es "+h.anchorLabel+" "+h.modeLabel+". Las notas de esta propuesta encajan en esa colección. Comprueba con tu melodía si ese acorde se siente como punto de apoyo.",
+  action:(route.anchorReturn?"Prueba volver a "+h.anchorLabel:"Prueba continuar sin volver todavía a "+h.anchorLabel)+" con la nota "+h.noteLabel+" presente en los acordes.",
+  explanation:"Una lectura posible es "+h.tonicLabel+" "+h.modeLabel+". Las notas de esta propuesta encajan en esa colección. Comprueba con tu melodía si ese acorde se siente como punto de apoyo.",
   pedal,anchorReturn:route.anchorReturn,compatible:route.compatible};
 }
 root.CinematicoModalCreate=Object.freeze({opportunities,suggest});
