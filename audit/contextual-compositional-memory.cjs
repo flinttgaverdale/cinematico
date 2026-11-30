@@ -62,7 +62,7 @@ function assess(E,chords,path,m){
   rootReuses:path.filter(c=>m.roots.some(x=>x.value===c.root)).length,
   rememberedSteps:links.filter(l=>l.step!==0&&m.rootSteps.includes(l.step)).length,
   retention:links.reduce((a,l)=>a+l.retention,0)/path.length,motion:links.reduce((a,l)=>a+l.motion,0),
-  repeats:links.filter(l=>l.repeat).length,heldBass:m.tailBass!==null&&path.every(c=>c.bass===m.tailBass),
+  repeats:links.filter(l=>l.repeat).length,rootRepetitions:links.filter(l=>l.step===0).length,distinctRoots:uniq(path.map(c=>c.root)).length,heldBass:m.tailBass!==null&&path.every(c=>c.bass===m.tailBass),
   extensions:path.filter(c=>c.notes.length>3).length,
   recallsCell:motif.gestures.some(g=>g.kind==='recall'||g.kind==='transposition'),
   arrival:phrase.arrivalKind,scope:'Comparación simbólica; no mide preferencia, tensión percibida o emoción.'};
@@ -80,11 +80,13 @@ function routePool(E,chords,m,intent){
 function score(E,m,features,path,kind,intent){
  const f=features,n=f.novel.length,gesture=E.emotionCreativeProfile(intent).creativeGesture;
  const preserved=f.modal.some(x=>x.retained&&x.character),hasModal=m.modal.length>0;
- let s=f.retention*3-f.motion*.12-f.repeats*3-Math.max(0,f.extensions-1)*.8;
+ let s=f.retention*3-f.motion*.12-f.repeats*3-f.rootRepetitions*1.6-Math.max(0,f.extensions-1)*.8;
+ s-=path.filter(c=>['dim','m7b5'].includes(c.type)).length*1.15;
+ s+=f.distinctRoots*.4;
  s+=f.rememberedSteps*.35+Number(f.recallsCell)*.7+Number(f.heldBass)*2;
  if(kind==='continuity')s+=f.recalls*.85+f.rootReuses*.45-n*1.35+Number(preserved)*2.8+Number(f.arrival==='return')*.6;
- if(kind==='transformation')s+=f.recolors*1.5+f.parallel.length*.7+Number(n>=1&&n<=2)*2.2+Number(f.recalls>0)*1.2-Math.max(0,n-2)*1.7;
- if(kind==='contrast')s+=Math.min(n,3)*1.45+Number(f.third.length>0)*2+Number(f.recalls>0||f.rootReuses>0)*1.5-Math.max(0,n-4)*1.4;
+ if(kind==='transformation')s+=Math.min(f.recolors,1)*2.1+Math.min(f.parallel.length,1)*.7+Number(n>=1&&n<=2)*2.2+Number(f.recalls>0)*1.2-Math.max(0,n-2)*1.7;
+ if(kind==='contrast')s+=Math.min(n,3)*1.45+Number(f.third.length>0)*3+Number(f.recalls>0||f.rootReuses>0)*2.5-Math.max(0,n-4)*1.4;
  if(gesture==='continuity')s+=f.retention*1.8-f.motion*.08;
  if(gesture==='delay'||gesture==='uncertainty')s+=Number(['open','suspended','inverted'].includes(f.arrival))*2-Number(['dominant','dominantTriad'].includes(f.arrival))*1.5;
  if(gesture==='opening')s+=Number(path.some(c=>['add9','maj7','madd9'].includes(c.type)))*1.4;
@@ -97,7 +99,7 @@ function score(E,m,features,path,kind,intent){
 function candidates(E,chords,m,intent){
  const pool=routePool(E,chords,m,intent),last=chords.at(-1),cache=new Map();
  const measure=(a,b)=>{const k=identity(a)+'>'+identity(b);if(!cache.has(k)){const motion=E.pitchClassMotionEstimate(a,b);cache.set(k,a.notes.filter(n=>b.notes.includes(n)).length/Math.max(a.notes.length,b.notes.length)*3-motion.distance*.15-motion.unmatched*.3)}return cache.get(k)};
- const out=new Map(),add=p=>{if(!p.length||p.some((c,i)=>identity(c)===identity(i?p[i-1]:last)))return;const key=p.map(identity).join('|');if(!out.has(key))out.set(key,p)};
+ const out=new Map(),add=p=>{if(!p.length||p.some((c,i)=>identity(c)===identity(i?p[i-1]:last))||uniq(p.map(c=>c.root)).length<2)return;const key=p.map(identity).join('|');if(!out.has(key))out.set(key,p)};
  // A bounded beam for each creative task; whole-path assessment happens only at the end.
  for(const kind of ['continuity','transformation','contrast']){
   let beam=[{path:[],score:0}];
@@ -106,11 +108,11 @@ function candidates(E,chords,m,intent){
    for(const state of beam)for(const b of pool){
     const a=state.path.at(-1)||last;if(identity(a)===identity(b))continue;
     const novelty=pitches(b).filter(n=>!m.notes.includes(n)).length,recalled=m.harmonies.some(x=>x.value===harmony(b)),recolored=m.roots.some(x=>x.value===b.root)&&!recalled;
-    let s=state.score+measure(a,b)-Number(state.path.some(c=>identity(c)===identity(b)))*.9;
+    let s=state.score+measure(a,b)-Number(state.path.some(c=>identity(c)===identity(b)))*1.8-Number(a.root===b.root)*1.8-Number(['dim','m7b5'].includes(b.type))*.9;
     if(kind==='continuity')s+=Number(recalled)*1.1-novelty*1.3;
-    if(kind==='transformation')s+=Number(recolored)*1.5+Number(novelty===1)*1.2-Math.max(0,novelty-2)*1.2;
-    if(kind==='contrast')s+=i===0?Math.min(novelty,2)*1.5:Math.min(novelty,1)*.4;
-    if(m.tailBass!==null&&b.bass===m.tailBass)s+=.9;
+    if(kind==='transformation')s+=Number(recolored&&!state.path.some(c=>m.roots.some(x=>x.value===c.root)&&!m.harmonies.some(x=>x.value===harmony(c))))*2+Number(novelty===1)*1.2-Math.max(0,novelty-2)*1.2;
+    if(kind==='contrast')s+=(i===0?Math.min(novelty,2)*1.5:Math.min(novelty,1)*.4)+Number(['','m'].includes(a.type)&&a.type===b.type&&[3,4,8,9].includes(mod(b.root-a.root)))*1.8+Number(recalled)*.4;
+    if(m.tailBass!==null&&b.bass===m.tailBass)s+=kind==='continuity'?3:1.2;
     next.push({path:[...state.path,b],score:s});
    }
    next.sort((a,b)=>b.score-a.score);beam=next.slice(0,24);
@@ -122,12 +124,17 @@ function candidates(E,chords,m,intent){
  return [...out.values()];
 }
 function propose(E,chords,intent='calma'){
- const m=memory(E,chords);if(!m)return [];
+ const m=memory(E,chords);if(!m||chords.length<3||m.roots.length<2)return [];
  const all=candidates(E,chords,m,intent).map(path=>({path,f:assess(E,chords,path,m)})),chosen=[];
  const kinds=['continuity','transformation','contrast'];
  for(const kind of kinds){
-  const ranked=all.filter(x=>!chosen.some(y=>y.path.map(c=>sig(pitches(c))).join('|')===x.path.map(c=>sig(pitches(c))).join('|')))
-   .map(x=>({...x,rank:score(E,m,x.f,x.path,kind,intent)-chosen.reduce((n,y)=>n+x.path.filter((c,i)=>y.path[i]?.root===c.root).length*.9,0)})).sort((a,b)=>b.rank-a.rank);
+  let eligible=all.filter(x=>!chosen.some(y=>y.path.map(c=>sig(pitches(c))).join('|')===x.path.map(c=>sig(pitches(c))).join('|')))
+   ;
+  if(kind==='continuity'&&m.tailBass!==null&&eligible.some(x=>x.f.heldBass))eligible=eligible.filter(x=>x.f.heldBass);
+  if(kind==='continuity'&&m.modal.length&&eligible.some(x=>x.f.modal.some(h=>h.retained&&h.character)))eligible=eligible.filter(x=>x.f.modal.some(h=>h.retained&&h.character));
+  if(kind==='transformation'&&eligible.some(x=>x.f.recalls>0&&x.f.recolors>0&&x.f.novel.length<=2))eligible=eligible.filter(x=>x.f.recalls>0&&x.f.recolors>0&&x.f.novel.length<=2);
+  if(kind==='contrast'&&eligible.some(x=>x.f.third.length&&x.f.rootReuses>0&&x.f.novel.length>=2))eligible=eligible.filter(x=>x.f.third.length&&x.f.rootReuses>0&&x.f.novel.length>=2);
+  const ranked=eligible.map(x=>({...x,rank:score(E,m,x.f,x.path,kind,intent)-chosen.reduce((n,y)=>n+x.path.filter((c,i)=>y.path[i]?.root===c.root).length*1.3,0)})).sort((a,b)=>b.rank-a.rank);
   const x=ranked[0];if(!x)continue;
   chosen.push({...x,kind});
  }
