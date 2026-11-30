@@ -1,7 +1,7 @@
 {
   "base": "4ca3d16",
   "candidate": "style bundle (not approved)",
-  "selection": "first changed same-length route per affected profile in frozen exploratory corpus; not random or representative",
+  "selection": "first changed same-length route per affected profile, preferring unused materials; exploratory, not representative",
   "records": [
     {
       "id": "p01",
@@ -32,110 +32,6 @@
     {
       "id": "p02",
       "composer": "newman",
-      "source": "F# Bm/D E7 Amaj7",
-      "mood": "nostalgia",
-      "ending": "auto",
-      "route": 1,
-      "before": [
-        "F#",
-        "Bm/D",
-        "E7",
-        "Amaj7",
-        "Amaj7/E",
-        "Amaj7/Db",
-        "Amaj7"
-      ],
-      "after": [
-        "F#",
-        "Bm/D",
-        "E7",
-        "Amaj7",
-        "Amaj7/E",
-        "A/E",
-        "A"
-      ]
-    },
-    {
-      "id": "p03",
-      "composer": "giacchino",
-      "source": "F# Bm/D E7 Amaj7",
-      "mood": "nostalgia",
-      "ending": "auto",
-      "route": 3,
-      "before": [
-        "F#",
-        "Bm/D",
-        "E7",
-        "Amaj7",
-        "A7",
-        "Dmaj7",
-        "Aadd9"
-      ],
-      "after": [
-        "F#",
-        "Bm/D",
-        "E7",
-        "Amaj7",
-        "A7",
-        "Dmaj7",
-        "Gbm"
-      ]
-    },
-    {
-      "id": "p04",
-      "composer": "herrmann",
-      "source": "F# Bm/D E7 Amaj7",
-      "mood": "nostalgia",
-      "ending": "auto",
-      "route": 2,
-      "before": [
-        "F#",
-        "Bm/D",
-        "E7",
-        "Amaj7",
-        "AmMaj7",
-        "Gbdim",
-        "Adim"
-      ],
-      "after": [
-        "F#",
-        "Bm/D",
-        "E7",
-        "Amaj7",
-        "AmMaj7",
-        "Am",
-        "A"
-      ]
-    },
-    {
-      "id": "p05",
-      "composer": "elfman",
-      "source": "F# Bm/D E7 Amaj7",
-      "mood": "nostalgia",
-      "ending": "auto",
-      "route": 2,
-      "before": [
-        "F#",
-        "Bm/D",
-        "E7",
-        "Amaj7",
-        "Gbdim",
-        "Adim",
-        "Cdim"
-      ],
-      "after": [
-        "F#",
-        "Bm/D",
-        "E7",
-        "Amaj7",
-        "Bbdim",
-        "A",
-        "Gbm"
-      ]
-    },
-    {
-      "id": "p06",
-      "composer": "horner",
       "source": "Gm Ab/G Cm/G D7",
       "mood": "tension",
       "ending": "open",
@@ -145,18 +41,124 @@
         "Ab/G",
         "Cm/G",
         "D7",
+        "Dmaj7",
         "D",
-        "Bm",
-        "G"
+        "D7"
       ],
       "after": [
         "Gm",
         "Ab/G",
         "Cm/G",
         "D7",
+        "Dmaj7",
         "D",
-        "Gbm",
-        "Ebdim"
+        "Dsus4"
+      ]
+    },
+    {
+      "id": "p03",
+      "composer": "giacchino",
+      "source": "Bbmaj7 D7 Gm9 Ebm",
+      "mood": "asombro",
+      "ending": "auto",
+      "route": 2,
+      "before": [
+        "Bbmaj7",
+        "D7",
+        "Gm9",
+        "Ebm",
+        "Ab7",
+        "Db7",
+        "Gbadd9"
+      ],
+      "after": [
+        "Bbmaj7",
+        "D7",
+        "Gm9",
+        "Ebm",
+        "Ab7",
+        "Dbsus4",
+        "Gbsus4"
+      ]
+    },
+    {
+      "id": "p04",
+      "composer": "herrmann",
+      "source": "Ebm Ab Ebm Gb",
+      "mood": "calma",
+      "ending": "auto",
+      "route": 1,
+      "before": [
+        "Ebm",
+        "Ab",
+        "Ebm",
+        "Gb",
+        "Ebm",
+        "Ebdim",
+        "Cdim"
+      ],
+      "after": [
+        "Ebm",
+        "Ab",
+        "Ebm",
+        "Gb",
+        "Gb7",
+        "Gb",
+        "Gbadd9"
+      ]
+    },
+    {
+      "id": "p05",
+      "composer": "elfman",
+      "source": "Dmaj7#11 E/D Dmaj7#11 E/D",
+      "mood": "contraste",
+      "ending": "open",
+      "route": 1,
+      "before": [
+        "Dmaj7#11",
+        "E/D",
+        "Dmaj7#11",
+        "E/D",
+        "Fdim",
+        "Ddim",
+        "A#7"
+      ],
+      "after": [
+        "Dmaj7#11",
+        "E/D",
+        "Dmaj7#11",
+        "E/D",
+        "G#m",
+        "E",
+        "Fdim"
+      ]
+    },
+    {
+      "id": "p06",
+      "composer": "horner",
+      "source": "F/A Bb Bbm F/C C7",
+      "mood": "esperanza",
+      "ending": "closed",
+      "route": 3,
+      "before": [
+        "F/A",
+        "Bb",
+        "Bbm",
+        "F/C",
+        "C7",
+        "F/C",
+        "Dm",
+        "F"
+      ],
+      "after": [
+        "F/A",
+        "Bb",
+        "Bbm",
+        "F/C",
+        "C7",
+        "Em",
+        "C",
+        "F"
       ]
     },
     {
