@@ -771,11 +771,11 @@ function appendModalCreate(out,original,mood,reference,ending,audition,listening
  const readings=assistant.opportunities(original).slice(0,2);
  if(!readings.length)return;
  const block=document.createElement("details");
- block.className="simple-nuances";
+ block.className="simple-nuances modal-create-help";
  block.innerHTML='<summary>Conservar el color de tus acordes</summary><div class="simple-nuance-content"><p>'+
  (readings.length>1?'Tus acordes admiten varias lecturas. Elige cuál sientes como punto de apoyo.':'Si este acorde se siente como tu punto de apoyo, prueba una continuación que mantenga ese color.')+
  '</p>'+(reference?'<p class="tech-caption">Idea adicional de color, independiente de la referencia elegida.</p>':'')+
- readings.map((h,i)=>'<button class="secondary" type="button" data-modal-choice="'+i+'" aria-pressed="false">Probar desde '+esc(h.anchorLabel)+' · '+esc(h.noteLabel)+'</button>').join("")+
+ readings.map((h,i)=>'<button class="secondary" type="button" data-modal-choice="'+i+'" aria-pressed="false">Probar desde '+esc(h.anchorLabel)+'</button>').join("")+
  '<div class="simple-results" data-modal-result aria-live="polite"></div></div>';
  out.appendChild(block);
  const result=block.querySelector("[data-modal-result]");
