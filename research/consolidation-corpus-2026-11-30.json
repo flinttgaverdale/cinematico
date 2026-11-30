@@ -362,7 +362,7 @@
     },
     {
       "family": "extensions",
-      "input": "Cmaj7 Dm9 G13 Cmaj7"
+      "input": "Cmaj7 Dm9 G7 Cmaj7"
     },
     {
       "family": "extensions",
@@ -370,7 +370,7 @@
     },
     {
       "family": "extensions",
-      "input": "Dm9 G13 Cmaj9"
+      "input": "Dm9 G9 Cmaj9"
     },
     {
       "family": "extensions",
@@ -422,11 +422,11 @@
     },
     {
       "family": "inversions",
-      "input": "F/A Bb/D C/E F"
+      "input": "F/A Bb/F C/E F"
     },
     {
       "family": "inversions",
-      "input": "G/B C/E D/F# G"
+      "input": "G/B C/G D/F# G"
     },
     {
       "family": "inversions",
@@ -706,7 +706,7 @@
     },
     {
       "family": "bass",
-      "input": "G/F C/E D/F#"
+      "input": "G/F C/E D/A"
     },
     {
       "family": "bass",
@@ -730,7 +730,7 @@
     },
     {
       "family": "mixed",
-      "input": "Dm G Bb A7"
+      "input": "Dm G Bb A7 Dm"
     },
     {
       "family": "mixed",
@@ -738,7 +738,7 @@
     },
     {
       "family": "mixed",
-      "input": "Em A C B7"
+      "input": "Em A C B7 Em"
     },
     {
       "family": "mixed",
@@ -750,7 +750,7 @@
     },
     {
       "family": "mixed",
-      "input": "Gm C Eb D7"
+      "input": "Gm C Eb D7 Gm"
     },
     {
       "family": "mixed",
@@ -778,7 +778,7 @@
     },
     {
       "family": "long",
-      "input": "Em C G D Am Em B7 Em"
+      "input": "Em C G D Am C B7 Em"
     },
     {
       "family": "long",
@@ -802,6 +802,32 @@
     }
   ],
   "result": {
+    "cases": 200,
+    "unique": 197,
+    "contexts": 788,
+    "ops": {
+      "append": 478,
+      "hold": 34,
+      "replayVariant": 268
+    },
+    "abstain": 8,
+    "errors": [
+      {
+        "input": "G/B C/G D/F# G",
+        "duplicate": true
+      },
+      {
+        "input": "Em A C B7 Em",
+        "duplicate": true
+      },
+      {
+        "input": "Gm C Eb D7 Gm",
+        "duplicate": true
+      }
+    ],
+    "scope": "Diagnostic corpus corrected for unsupported symbols and transposition duplicates; not independent holdout or listening."
+  },
+  "initialResult": {
     "cases": 200,
     "unique": 191,
     "contexts": 764,
