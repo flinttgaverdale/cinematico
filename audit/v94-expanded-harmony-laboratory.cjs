@@ -17,12 +17,14 @@ function symmetricCollections(id){
  const map=new Map();for(let t=0;t<12;t++){const s=collection(t,id),k=key(s);if(!map.has(k))map.set(k,uniq(s).sort((a,b)=>a-b))}
  return [...map.values()];
 }
-function catalog(E,scale){
+function catalog(E,scale,tonic=null){
  const out=[];
  for(const r of scale)for(const type of TYPES){
   const notes=E.extensionIntervals(type).map(n=>mod(r+n));
   if(!notes.every(n=>scale.includes(n)))continue;
-  const c=parse(E,E.spell(r,false)+type);
+  const degree=scale.indexOf(r);
+  const name=tonic!==null&&scale.length===7?E.spellDegree(tonic,degree,{int:scale.map(n=>mod(n-tonic))},E.spell(tonic,false)):E.spell(r,false);
+  const c=parse(E,name+type)||parse(E,E.spell(r,false)+type);
   if(c&&c.root===r&&key(c.notes)===key(notes))out.push(c);
  }
  return out;
@@ -59,14 +61,15 @@ function collectionRoutes(E,source,{id,tonic,collectionIndex=0,ending='auto',int
  // Symmetric collections do not inherit a tonal center or closure.
  if(!minor&&ending!=='auto')return {status:'unsupportedEnding',routes:[]};
  // Bound cost: use triads and sevenths; extension catalogue is still available.
- const pool=catalog(E,scale).filter(c=>c.notes.length<=4&&!['sus2','sus4','7sus4','6','m6','add9','madd9'].includes(c.type));
+ let pool=catalog(E,scale,symmetric?null:tonic).filter(c=>c.notes.length<=4&&!['sus2','sus4','7sus4','6','m6','add9','madd9'].includes(c.type));
  // Cache pitch-class matching for the bounded search.
  const cache=new Map(),link=(a,b)=>{const k=identity(a)+'>'+identity(b);if(!cache.has(k))cache.set(k,E.pitchClassMotionEstimate(a,b));return cache.get(k)};
  const last=source.at(-1),candidates=[];
+ if(symmetric){const sets=new Map();for(const c of pool){const k=key(c.notes);if(!sets.has(k)||source.some(x=>identity(x)===identity(c)))sets.set(k,c)}pool=[...sets.values()];}
  const gesture=E.emotionCreativeProfile(intent).creativeGesture;
  for(const a of pool)for(const b of pool)for(const c of pool){
   const path=[a,b,c],joined=[last,...path];
-  if(path.some((x,i)=>identity(x)===identity(joined[i]))||uniq(path.map(x=>x.root)).length<2)continue;
+  if(path.some((x,i)=>key(x.notes)===key(joined[i].notes))||uniq(path.map(x=>key(x.notes))).length<2)continue;
   // Don't offer three transpositions of the very same augmented/diminished set.
   if(new Set(path.map(x=>key(x.notes))).size<2)continue;
   const returnMinor=minor&&c.root===tonic&&c.notes.includes(mod(tonic+3))&&c.notes.includes(mod(tonic+7));
@@ -78,7 +81,8 @@ function collectionRoutes(E,source,{id,tonic,collectionIndex=0,ending='auto',int
   let score=shared*2-motion*.25-unmatched*.5+observed.length*.35;
   score-=Math.max(0,path.filter(x=>x.notes.length>3).length-1)*.7;
   score-=Math.max(0,path.filter(x=>['dim','dim7','aug'].includes(x.type)).length-1)*.7;
-  if(minor&&returnMinor){score+=1;if(c.type==='m')score+=1;if(b.root===mod(tonic+7)&&b.notes.includes(mod(tonic+11)))score+=1.5}
+  if(minor){score-=path.filter(x=>x.type==='aug').length*2.1;score-=path.filter((x,i)=>x.root===joined[i].root).length*1.1;}
+  if(minor&&returnMinor){score+=1;if(c.type==='m')score+=1;if(b.root===mod(tonic+7)&&b.notes.includes(mod(tonic+11))&&['','7'].includes(b.type))score+=3}
   if(gesture==='continuity')score+=shared*.7-motion*.12;
   if(gesture==='contrast')score+=observed.filter(n=>!last.notes.includes(n)).length*.5;
   if(gesture==='delay')score+=Number(!returnMinor)*1.1;
@@ -87,11 +91,11 @@ function collectionRoutes(E,source,{id,tonic,collectionIndex=0,ending='auto',int
  candidates.sort((a,b)=>b.score-a.score);
  const routes=[],seen=new Set();
  for(const x of candidates){
-  const k=x.path.map(c=>c.root).join(',');if(seen.has(k))continue;seen.add(k);
+  const k=x.path.map(c=>symmetric?key(c.notes):c.root).join('|');if(seen.has(k))continue;seen.add(k);
   routes.push({chords:x.path.map(c=>c.label),original:source.map(c=>c.label),...describe(E,source,x.path,scale,minor?tonic:null),score:x.score});
   if(routes.length===3)break;
  }
- return {status:routes.length?'ready':'insufficient',id,tonic:minor?tonic:null,collection:scale,sourceCompatible:source.every(c=>compatible(c,scale)),routes,
+ return {status:routes.length?'ready':'insufficient',id,tonic:minor?tonic:null,reference:symmetric?null:tonic,collection:scale,sourceCompatible:source.every(c=>compatible(c,scale)),routes,
  scope:'Ejercicio sobre colección elegida; menor melódica ascendente como colección fija, no regla melódica clásica. No se atribuye tónica a simetrías.'};
 }
 // One chromatic alteration per parallel-modal color event, with explicit degree provenance.
