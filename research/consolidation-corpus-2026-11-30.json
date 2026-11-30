@@ -426,7 +426,7 @@
     },
     {
       "family": "inversions",
-      "input": "G/B C/G D/F# G"
+      "input": "C/E Fm/Ab D7/F# Gsus4 G"
     },
     {
       "family": "inversions",
@@ -738,7 +738,7 @@
     },
     {
       "family": "mixed",
-      "input": "Em A C B7 Em"
+      "input": "Em A C B7 Fmaj7 Em"
     },
     {
       "family": "mixed",
@@ -750,7 +750,7 @@
     },
     {
       "family": "mixed",
-      "input": "Gm C Eb D7 Gm"
+      "input": "Cmaj7 Fm Ab D7 G7 C"
     },
     {
       "family": "mixed",
@@ -803,28 +803,15 @@
   ],
   "result": {
     "cases": 200,
-    "unique": 197,
-    "contexts": 788,
+    "unique": 200,
+    "contexts": 800,
     "ops": {
-      "append": 478,
+      "append": 484,
       "hold": 34,
-      "replayVariant": 268
+      "replayVariant": 274
     },
     "abstain": 8,
-    "errors": [
-      {
-        "input": "G/B C/G D/F# G",
-        "duplicate": true
-      },
-      {
-        "input": "Em A C B7 Em",
-        "duplicate": true
-      },
-      {
-        "input": "Gm C Eb D7 Gm",
-        "duplicate": true
-      }
-    ],
+    "errors": [],
     "scope": "Diagnostic corpus corrected for unsupported symbols and transposition duplicates; not independent holdout or listening."
   },
   "initialResult": {
