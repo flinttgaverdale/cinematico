@@ -1,0 +1,48 @@
+name: Open Mis acordes v93 for review
+
+on:
+  push:
+    branches: [maintenance/abrir-pr-mis-acordes-v93]
+    paths: [.github/workflows/abrir-pr-mis-acordes-v93.yml]
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  open:
+    if: github.repository == 'flinttgaverdale/cinematico'
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      DESIGN_BRANCH: design/mis-acordes-boutique
+    steps:
+      - name: Open the visual review PR
+        run: |
+          set -euo pipefail
+          expected=668e79de0b459e6f13b534275a82c4b9f33aa3ab
+          actual=$(git ls-remote "https://github.com/$GH_REPO.git" "refs/heads/$DESIGN_BRANCH" | cut -f1)
+          test "$actual" = "$expected"
+          body=$(mktemp)
+          cat > "$body" <<'MD'
+          ## Mis acordes · Diseño v93
+
+          - El editor comparte el tratamiento cálido de Crear. El acorde elegido queda destacado con su cifrado, sus notas y el selector de comparación.
+          - Las alternativas usan cuatro acentos y reutilizan los SVG de Crear. Conservan el cifrado, el nombre desarrollado, las notas comunes y las explicaciones en «Más».
+          - El motor, el orden de las alternativas y los controles existentes se conservan. El texto activo se mantiene visible en colores forzados.
+
+          ## Verificación
+
+          Pasaron los 40 scripts de regresión en Node 22 y Chromium, incluida la matriz de 15 configuraciones responsive. Se revisaron capturas reales en móvil y escritorio con las mismas progresiones antes y después. La prueba PWA activó v93 sobre v92 y abrió las alternativas y su arte sin conexión.
+
+          [Notas de diseño y verificación](https://github.com/flinttgaverdale/cinematico/blob/design/mis-acordes-boutique/docs/diseno-mis-acordes-v93.md)
+          MD
+          if ! result=$(gh pr view "$DESIGN_BRANCH" --json url --jq '.url' 2>/dev/null); then
+            if ! result=$(gh pr create --base main --head "$DESIGN_BRANCH" --title 'Mis acordes adopta la estética de Crear · Diseño v93' --body-file "$body" 2>&1); then
+              printf '%s\n' "$result" | tee -a "$GITHUB_STEP_SUMMARY"
+              exit 1
+            fi
+          fi
+          printf '%s\n' "$result" | tee -a "$GITHUB_STEP_SUMMARY"
