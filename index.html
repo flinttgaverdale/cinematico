@@ -815,6 +815,192 @@ function continuationLinkFacts(original,route){
  });
  return '<details class="simple-link-facts"><summary>Notas comunes por enlace</summary><ul>'+links.join('')+'</ul><p class="tech-caption">Clases de altura de los acordes, sin suponer octavas ni voces.</p></details>';
 }
+const contextualMemory=(()=>{
+const mod=n=>(n%12+12)%12,uniq=a=>[...new Set(a)],sig=a=>uniq(a).sort((a,b)=>a-b).join(',');
+const pitches=c=>uniq([...c.notes,c.bass].map(mod));
+const identity=c=>[c.root,c.type,c.bass].join(':');
+const harmony=c=>[c.root,c.type].join(':');
+const parse=(E,s)=>{const p=E.parseUserProgression(s);return p.errors.length?[]:p.chords};
+const bins=a=>{const out=new Map();a.forEach(x=>out.set(x,(out.get(x)||0)+1));return [...out].map(([value,count])=>({value,count}))};
+const spans=(a,key)=>{const out=[];let i=0;while(i<a.length){let j=i+1;while(j<a.length&&key(a[j])===key(a[i]))j++;if(j-i>=2)out.push({start:i,end:j-1,value:key(a[i]),labels:a.slice(i,j).map(c=>c.label)});i=j}return out};
+const modes={ionian:[0,2,4,5,7,9,11],dorian:[0,2,3,5,7,9,10],phrygian:[0,1,3,5,7,8,10],lydian:[0,2,4,6,7,9,11],mixolydian:[0,2,4,5,7,9,10],aeolian:[0,2,3,5,7,8,10]};
+const colors={dorian:9,phrygian:1,lydian:6,mixolydian:10};
+function modalReadings(chords){
+ const notes=uniq(chords.flatMap(pitches)),out=[];
+ if(chords.length<3)return out;
+ for(const tonic of uniq(chords.map(c=>c.root)))for(const [mode,degree] of Object.entries(colors)){
+  const tonicChords=chords.filter(c=>c.root===tonic);
+  if(tonicChords.length<2||!tonicChords.some(c=>c.notes.includes(mod(tonic+7))&&c.notes.includes(mod(tonic+(['dorian','phrygian'].includes(mode)?3:4)))))continue;
+  const scale=modes[mode].map(n=>mod(n+tonic)),character=mod(tonic+degree);
+  if(notes.every(n=>scale.includes(n))&&chords.some(c=>c.root!==tonic&&pitches(c).includes(character)))out.push({tonic,mode,scale,character,rootOccurrences:tonicChords.length,bassOccurrences:chords.filter(c=>c.bass===tonic).length});
+ }
+ return out;
+}
+function memory(E,chords){
+ if(!Array.isArray(chords)||!chords.length||chords.length>8||chords.some(c=>!c?.notes?.length||!Number.isInteger(c.bass)||!Number.isInteger(c.root)))return null;
+ const context=E.analyzeCompositionMaterial(chords),n=chords.length;
+ const rootSteps=chords.slice(1).map((c,i)=>mod(c.root-chords[i].root));
+ const bassSteps=chords.slice(1).map((c,i)=>mod(c.bass-chords[i].bass));
+ const common=chords.slice(1).map((c,i)=>pitches(c).filter(p=>pitches(chords[i]).includes(p)));
+ const intervals=chords.slice(1).map((c,i)=>E.pitchClassMotionEstimate(chords[i],c));
+ const cells=[];
+ for(const length of [2,3])for(let i=0;i+length<=n;i++)for(let j=i+length;j+length<=n;j++){
+  const a=chords.slice(i,i+length),b=chords.slice(j,j+length);
+  if(uniq(a.map(c=>c.root)).length<2)continue;
+  const offset=mod(b[0].root-a[0].root);
+  if(a.every((c,k)=>c.type===b[k].type&&mod(b[k].root-c.root)===offset&&mod(b[k].bass-c.bass)===offset))cells.push({start:i,repeat:j,length,offset,labels:a.map(c=>c.label),kind:offset?'transposed':'literal'});
+ }
+ const bassSpans=spans(chords,c=>c.bass).filter(s=>uniq(chords.slice(s.start,s.end+1).map(c=>c.root)).length>1);
+ const tail=bassSpans.find(s=>s.end===n-1&&s.end-s.start>=2)||null;
+ const readings=modalReadings(chords);
+ return {original:chords.map(c=>c.label),notes:uniq(chords.flatMap(pitches)),tonal:context.tonal,centers:E.continuationCenters(context,chords),
+  modal:readings,roots:bins(chords.map(c=>c.root)),types:bins(chords.map(c=>c.type)),harmonies:bins(chords.map(harmony)),writtenChords:bins(chords.map(identity)),
+  rootSteps,bassSteps,rootStepFrequency:bins(rootSteps.filter(n=>n!==0)),common,intervals,
+  repeatedCells:cells,bassSpans,tailBass:tail?.value??null,extensions:chords.filter(c=>c.notes.length>3).length/n,
+  sharedThroughout:pitches(chords[0]).filter(p=>chords.every(c=>pitches(c).includes(p))),
+  scope:'Describe el cifrado actual, no preferencias personales, melodía, ritmo ni una tónica confirmada.'};
+}
+function assess(E,chords,path,m){
+ const all=[chords.at(-1),...path],links=path.map((c,i)=>{const a=all[i],motion=E.pitchClassMotionEstimate(a,c);
+  return {retention:a.notes.filter(n=>c.notes.includes(n)).length/Math.max(a.notes.length,c.notes.length),motion:motion.distance,unmatched:motion.unmatched,
+   sameBass:a.bass===c.bass,step:mod(c.root-a.root),foreign:pitches(c).filter(n=>!m.notes.includes(n)),repeat:identity(a)===identity(c),
+   recalled:m.harmonies.some(x=>x.value===harmony(c)),recolored:m.roots.some(x=>x.value===c.root)&&!m.harmonies.some(x=>x.value===harmony(c))};
+ });
+ const pathNotes=uniq(path.flatMap(pitches)),novel=pathNotes.filter(n=>!m.notes.includes(n));
+ const motif=E.harmonicMotifEvidence(chords,path),phrase=E.harmonicPhraseEvidence(chords,path,m.centers);
+ const modal=m.modal.map(h=>({tonic:h.tonic,mode:h.mode,retained:path.every(c=>pitches(c).every(n=>h.scale.includes(n))),character:pathNotes.includes(h.character)}));
+ const parallel=path.flatMap((c,i)=>m.modal.flatMap(h=>{if(pitches(c).every(n=>h.scale.includes(n)))return [];
+  const candidates=Object.entries(modes).filter(([mode,steps])=>mode!==h.mode&&pitches(c).every(n=>steps.includes(mod(n-h.tonic)))).map(([mode])=>mode);
+  return candidates.length?[{index:i,tonic:h.tonic,modes:candidates}]:[]}));
+ const third=path.flatMap((c,i)=>{const a=all[i];return ['','m'].includes(a.type)&&a.type===c.type&&[3,4,8,9].includes(mod(c.root-a.root))&&a.notes.filter(n=>c.notes.includes(n)).length===1?[{index:i,from:a.label,to:c.label}]:[]});
+ return {links,novel,modal,parallel,third,recalls:links.filter(l=>l.recalled).length,recolors:links.filter(l=>l.recolored).length,
+  rootReuses:path.filter(c=>m.roots.some(x=>x.value===c.root)).length,
+  rememberedSteps:links.filter(l=>l.step!==0&&m.rootSteps.includes(l.step)).length,
+  retention:links.reduce((a,l)=>a+l.retention,0)/path.length,motion:links.reduce((a,l)=>a+l.motion,0),
+  repeats:links.filter(l=>l.repeat).length,rootRepetitions:links.filter(l=>l.step===0).length,distinctRoots:uniq(path.map(c=>c.root)).length,heldBass:m.tailBass!==null&&path.every(c=>c.bass===m.tailBass),
+  extensions:path.filter(c=>c.notes.length>3).length,
+  recallsCell:motif.gestures.some(g=>g.kind==='recall'||g.kind==='transposition'),
+  arrival:phrase.arrivalKind,scope:'Comparación simbólica; no mide preferencia, tensión percibida o emoción.'};
+}
+
+function advice(chords,route){
+ const E=CinematicoEngine,m=memory(E,chords);
+ if(!m||chords.length<3)return "";
+ const p=parse(E,route.chords.join(" "));
+ if(!p.length)return "";
+ const f=assess(E,chords,p,m);
+ if(f.heldBass)return "Mantén el mismo bajo mientras cambian los acordes.";
+ if(f.recallsCell)return "Prueba recuperar el movimiento de tu idea inicial.";
+ if(f.recolors)return "Prueba el nuevo color de "+p.find((c,i)=>f.links[i].recolored).label+".";
+ if(f.recalls)return "Recupera "+p.find((c,i)=>f.links[i].recalled).label+" dentro de esta continuación.";
+ if(f.modal.some(h=>h.retained&&h.character))return "Conserva el color de tu progresión.";
+ return "";
+}
+return {memory,assess,advice};
+})();
+
+const compositionalEconomy=(()=>{
+const mod=n=>(n%12+12)%12,uniq=a=>[...new Set(a)],pc=c=>uniq([...c.notes,c.bass]);
+const exact=c=>[c.root,c.type,c.bass].join(':');
+const pitchKey=c=>[c.bass,...uniq(c.notes).sort((a,b)=>a-b)].join(':');
+const parse=(E,s)=>{const p=E.parseUserProgression(s);return p.errors.length?[]:p.chords};
+const one=(E,s)=>{const p=parse(E,s);return p.length===1?p[0]:null};
+const noteRoot=c=>c.label.match(/^[A-Ga-g][#♯b♭]?/)?.[0];
+function names(E,chords){
+ const known=new Map();for(const c of chords){const n=noteRoot(c);if(n&&!known.has(c.root))known.set(c.root,n)}
+ const sharp=chords.some(c=>/[#♯]/.test(c.label))&&!chords.some(c=>/[b♭]/.test(c.label));
+ return n=>known.get(n)||E.spell(n,sharp);
+}
+function directedTarget(E,chords,m){
+ const last=chords.at(-1),name=names(E,chords);
+ if(!['7','9'].includes(last.type))return null;
+ const h=m.centers.find(h=>h.tonic===mod(last.root+5));if(!h)return null;
+ const target=one(E,name(h.tonic)+(h.mode==='menor natural'?'m':''));
+ const ex=target&&E.continuationExpectation(last,target,m.centers);
+ return ex?.kind==='resolution'&&ex.contextual&&ex.rootBass?target:null;
+}
+function makeResult(chords,task,operation,proposed,action,facts={}){
+ return {task,operation,original:chords.map(c=>c.label),chords:proposed.map(c=>c.label),action,facts,
+  scope:'Ejercicio opcional de composición a partir del cifrado. No se altera el original ni se infiere duración, emoción o melodía.'};
+}
+function cost(E,M,chords,path,m){
+ const f=M.assess(E,chords,path,m);
+ const extra=path.reduce((n,c)=>n+Math.max(0,c.notes.length-3)+Number(c.bass!==c.root&&!c.notes.includes(c.bass)),0);
+ return {addedEvents:path.length,novel:f.novel.length,extra,retention:f.retention,motion:f.motion,heldBass:f.heldBass,modal:f.modal,recalls:f.recalls,
+  value:path.length*1.1+f.novel.length*.65+extra*.45+f.motion*.12-f.retention*.6};
+}
+function suggest(E,M,chords,{task='continue',intent='calma'}={}){
+ const m=M.memory(E,chords);if(!m)return null;
+ const last=chords.at(-1),name=names(E,chords),target=directedTarget(E,chords,m);
+ const result=(op,p,action,facts={})=>makeResult(chords,task,op,p,action,facts);
+ if(task==='arrival'){
+  if(target)return result('append',[target],'Prueba terminar en '+target.label+'. El acorde anterior ya prepara esa llegada.',{directed:true,added:1});
+  return null; // No forced tonal center or fictional closure.
+ }
+ if(task==='open'){
+  if(['7','9','sus4','7sus4','dim','dim7','mMaj7'].includes(last.type))
+   return result('hold',[],'Prueba mantener '+last.label+' un poco más antes de decidir el siguiente acorde.',{held:last.label,notACadence:true});
+  return result('hold',[],'Prueba alargar '+last.label+' antes de decidir si quieres seguir.',{held:last.label,notACadence:true,openUnconfirmed:true});
+ }
+ if(task==='simplify'){
+  const reduced=chords.filter((c,i)=>!i||exact(c)!==exact(chords[i-1]));
+  if(reduced.length<chords.length)return result('replayReduced',reduced,'Prueba unir los acordes iguales en una sola armonía, conservando su duración total.',{removed:chords.length-reduced.length});
+  return null; // No deletion of distinct harmonic events or defining extensions.
+ }
+ if(task==='recover'){
+  if(chords.length<3||exact(last)===exact(chords[0]))return null;
+  const anchor=chords[0];return result('append',[anchor],'Recupera '+anchor.label+', el primer acorde de tu idea.',{recall:true,cost:cost(E,M,chords,[anchor],m)});
+ }
+ if(task==='vary'){
+  // Change only a single written chord in a new replay, never its original.
+  // Added color must preserve all existing pitches and the written bass.
+  const allowed={'':'add9','m':'madd9'};
+  const type=allowed[last.type];if(!type)return null;
+  const altered=one(E,noteRoot(last)+type+(last.bass!==last.root?'/'+(last.label.split('/')[1]||name(last.bass)):''));
+  if(!altered||altered.bass!==last.bass||!last.notes.every(n=>altered.notes.includes(n)))return null;
+  if(m.modal.length&&!m.modal.some(h=>pc(altered).every(n=>h.scale.includes(n))))return null;
+  return result('replayVariant',[...chords.slice(0,-1),altered],'Repite tu idea y cambia solo '+last.label+' por '+altered.label+'.',{changedIndex:chords.length-1,originalChord:last.label,addedPitches:pc(altered).filter(n=>!pc(last).includes(n))});
+ }
+ if(task==='pedal'){
+  if(m.tailBass===null)return null;
+  const pool=chords.filter(c=>c.bass===m.tailBass&&c.root!==last.root);
+  const a=pool.find(c=>exact(c)!==exact(last));if(!a)return null;
+  return result('append',[a],'Mantén el bajo de '+name(m.tailBass)+' y recupera '+a.label+' encima.',{bass:m.tailBass,cost:cost(E,M,chords,[a],m)});
+ }
+ if(task==='develop'){
+  const cell=m.repeatedCells.slice().sort((a,b)=>b.length-a.length||a.start-b.start)[0];if(!cell)return null;
+  // Recall a previously observed cell, with its exact written basses.
+  let p=chords.slice(cell.start,cell.start+cell.length);
+  if(exact(p[0])===exact(last))p=p.slice(1);
+  if(!p.length)return null;
+  return result('append',p,'Recupera este pequeño grupo de acordes. Prueba variar cuánto dura cada uno.',{cell:cell.labels,offset:cell.offset,cost:cost(E,M,chords,p,m)});
+ }
+ if(task==='contrast'){
+  // A single same-quality third relation with a common tone and actual novelty.
+  // Avoid a chain of transformations; the second event recalls written material.
+  if(!['','m'].includes(last.type))return null;
+  const candidates=[3,4,8,9].map(d=>one(E,name(mod(last.root+d))+last.type+(m.tailBass!==null&&mod(last.root+d)!==m.tailBass?'/'+name(m.tailBass):''))).filter(Boolean)
+   .filter(c=>c.notes.filter(n=>last.notes.includes(n)).length===1&&pc(c).some(n=>!m.notes.includes(n)));
+  const anchor=chords.find(c=>c.root!==last.root&&(m.tailBass===null||c.bass===m.tailBass))||last;
+  const paths=candidates.map(c=>[c,anchor]).filter(p=>pitchKey(p[0])!==pitchKey(p[1])).map(p=>({p,c:cost(E,M,chords,p,m)})).sort((a,b)=>a.c.value-b.c.value);
+  const best=paths[0];if(!best)return null;
+  return result('append',best.p,'Prueba el giro a '+best.p[0].label+' y recupera después '+anchor.label+'.',{cost:best.c,common:last.notes.filter(n=>best.p[0].notes.includes(n))});
+ }
+ if(task==='continue'){
+  const gesture=E.emotionCreativeProfile(intent).creativeGesture;
+  if(target&&!['delay','uncertainty','contrast'].includes(gesture))return result('append',[target],'Prueba llegar a '+target.label+' antes de añadir más acordes.',{directed:true,added:1});
+  if(target&&['delay','uncertainty'].includes(gesture))return result('hold',[],'Prueba mantener '+last.label+' antes de resolver.',{held:last.label,notACadence:true});
+  if(m.tailBass!==null){const p=suggest(E,M,chords,{task:'pedal',intent});return p?{...p,task:'continue'}:null;}
+  if(chords.length<2||m.roots.length<2)return result('hold',[],'Prueba cambiar la duración o el registro de '+last.label+' sin añadir otra armonía.',{held:last.label});
+  const candidates=chords.slice(0,-1).filter(c=>pitchKey(c)!==pitchKey(last)).map(c=>({p:[c],c:cost(E,M,chords,[c],m)})).sort((a,b)=>a.c.value-b.c.value);
+  const best=candidates[0];return best?result('append',best.p,'Prueba volver a '+best.p[0].label+' antes de buscar más acordes.',{cost:best.c}):null;
+ }
+ return null;
+}
+
+return {suggest};
+})();
+
 const routeMarks={continuity:"M2 10H18",transformation:"M2 10H6L10 5L14 10H18",contrast:"M2 14H7L13 6H18"};
 function simpleExplore(){
  stopSimplePreview();
@@ -860,7 +1046,7 @@ function simpleExplore(){
    '</div><div class="simple-chips" role="group" aria-label="Acordes sugeridos">'+q.chords.map((c,i)=>'<span class="chord-step">'+(i?connector:'')+'<span class="new" title="Acorde propuesto">'+esc(c)+'</span></span>').join('')+
    '</div><div class="simple-audio-row">'+audition('Escuchar',[...original,...q.chords])+'</div>'+
    '<details><summary aria-label="Más opciones de esta propuesta">Más</summary><div class="simple-extra-actions">'+audition('Continuación',q.chords)+'<button class="secondary" type="button" data-open-advanced="'+i+'" '+(canAnalyze(q)?"":"disabled title=\"El estudio admite 8 acordes como máximo\"")+
-   '>Abrir en avanzado</button></div>'+harmonicRhythmMarkup(i,q.chords.length,audition('Escuchar ritmo',q.chords))+(q.composerId?'<p class="simple-source">'+esc(q.title)+'</p>':'')+'<p class="simple-direction">'+esc(CinematicoEngine.contextualMemory.advice(p.chords,q)||q.arcSummary||q.gestureSummary||chosenDirection[q.direction]||"Explorar una alternativa")+'</p>'+(q.gestureSummary&&q.gestureSummary!==q.arcSummary&&q.arcSummary?'<p>Gesto armónico: '+esc(q.gestureSummary)+'</p>':'')+
+   '>Abrir en avanzado</button></div>'+harmonicRhythmMarkup(i,q.chords.length,audition('Escuchar ritmo',q.chords))+(q.composerId?'<p class="simple-source">'+esc(q.title)+'</p>':'')+'<p class="simple-direction">'+esc(contextualMemory.advice(p.chords,q)||q.arcSummary||q.gestureSummary||chosenDirection[q.direction]||"Explorar una alternativa")+'</p>'+(q.gestureSummary&&q.gestureSummary!==q.arcSummary&&q.arcSummary?'<p>Gesto armónico: '+esc(q.gestureSummary)+'</p>':'')+
    (!q.composerId&&i>0&&q.variantDescription?'<p>'+esc(q.variantDescription)+'</p>':'')+(q.suggestedCenter?'<p>Centro de referencia: '+esc(q.suggestedCenter)+' (hipótesis).</p>':'')+continuationLinkFacts(p.chords,q)+(q.composerId&&q.explanation?'<details><summary>Contexto musical</summary><p>'+esc(q.explanation)+'</p></details>':'')+(q.evidence?'<p class="simple-source">Ejercicio original · <a href="'+esc(q.evidence.source)+'" target="_blank" rel="noopener noreferrer">'+esc(q.evidence.work)+'</a></p>':'')+(q.candidateCenters?.length?'<p>Centros de referencia posibles: '+esc(q.candidateCenters.join(' / '))+'.</p>':'')+(q.phrase?'<details><summary>Desarrollo de la frase</summary><p><strong>Presentación:</strong> '+esc(q.phrase.presentation)+'</p><p><strong>Desarrollo:</strong> '+esc(q.phrase.development)+'</p><p><strong>Culminación:</strong> '+esc(q.phrase.culmination)+'</p><p><strong>Resolución:</strong> '+esc(q.phrase.resolution)+'</p><p>'+esc(q.phrase.scope)+'</p></details>':'') +harmonicGestureDetails(q)+structuralDetails(q,i)+(q.composerId?'<p>Mismos acordes y piano; varían la disposición, el ritmo y la articulación.</p>'+audition('Piano interpretado',[...original,...q.chords],q.composerId):'')+'</details></article>';
   }).join("");
  out.querySelectorAll("[data-simple-preview]").forEach(button=>button.onclick=()=>playSimplePreview(Number(button.dataset.simplePreview),p.chords,listening));
