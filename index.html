@@ -1010,10 +1010,15 @@ function economicalRouteAdvice(chords,route,mood){
 }
 function economyPreview(chords,mood){
  const E=CinematicoEngine,M=contextualMemory;
- const r=compositionalEconomy.suggest(E,M,chords,{task:"continue",intent:mood});
- if(!r)return null;
- if(r.operation==="append"&&r.chords.length===1)return {label:"Escuchar continuación breve",preview:[...r.original,...r.chords],action:r.action};
- if(r.operation==="hold"&&r.original.length>1)return {label:"Escuchar final prolongado",preview:r.original,pulses:r.original.map((_,i)=>i===r.original.length-1?4:2),action:"Prueba dar más tiempo al último acorde."};
+ const gesture=E.emotionCreativeProfile(mood).creativeGesture;
+ const tasks=['contrast','opening','expansion'].includes(gesture)?["vary","continue"]:["continue","vary"];
+ for(const task of tasks){
+ const r=compositionalEconomy.suggest(E,M,chords,{task,intent:mood});
+ if(!r)continue;
+ if(r.operation==="append"&&r.chords.length===1)return {operation:r.operation,label:"Escuchar continuación breve",preview:[...r.original,...r.chords],action:r.action};
+ if(r.operation==="hold"&&r.original.length>1)return {operation:r.operation,label:"Escuchar final prolongado",preview:r.original,pulses:r.original.map((_,i)=>i===r.original.length-1?4:2),action:"Prueba dar más tiempo al último acorde."};
+ if(r.operation==="replayVariant")return {operation:r.operation,label:"Escuchar variante",preview:r.chords,action:r.action};
+ }
  return null;
 }
 const routeMarks={continuity:"M2 10H18",transformation:"M2 10H6L10 5L14 10H18",contrast:"M2 14H7L13 6H18"};
@@ -1049,7 +1054,7 @@ function simpleExplore(){
  const canAnalyze=q=>p.chords.length+q.chords.length<=8;
  if(paths.some(q=>!canAnalyze(q)))$("simpleFeedback").textContent="Puedes escucharlos todos. Para analizar, usa hasta 8 acordes.";
  if(!paths.length)return;
- const economyMarkup=()=>{if(!economy)return "";const button=audition(economy.label,economy.preview);if(economy.pulses)listening.at(-1).pulses=economy.pulses;return '<p class="simple-direction">'+esc(economy.action)+'</p>'+button;};
+ const economyMarkup=()=>{if(!economy)return "";const button=audition(economy.label,economy.preview);if(economy.pulses)listening.at(-1).pulses=economy.pulses;return '<div data-economy-operation="'+esc(economy.operation)+'"><p class="simple-direction">'+esc(economy.action)+'</p>'+button+'</div>';};
  const connector=' <svg class="simple-arrow" viewBox="0 0 25 12" aria-hidden="true"><path d="M1 6H22M18 2L22 6L18 10"/></svg> ';
  out.innerHTML='<div class="simple-results-intro"><h3>'+ (reference&&COMPOSERS[reference]?"Ideas · "+esc(COMPOSERS[reference].name):"Ideas para continuar")+
   '</h3><div class="simple-start-chips" role="group" aria-label="Tu progresión original"><span class="simple-start-label">Tu idea</span>'+
