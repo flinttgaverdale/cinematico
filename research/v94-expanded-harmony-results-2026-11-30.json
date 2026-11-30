@@ -2,6 +2,7 @@
   "catalogs": 45,
   "minorRoutes": 48,
   "symmetricRoutes": 23,
+  "acousticRoutes": 12,
   "quartal": 352,
   "mediants": 96,
   "mixture": 36,
@@ -20,7 +21,7 @@
         ],
         [
           "Ddim7",
-          "E",
+          "E7",
           "Am"
         ],
         [
@@ -38,12 +39,12 @@
       ],
       "routes": [
         [
-          "G♯m7b5",
+          "Bm",
           "E",
           "Am"
         ],
         [
-          "Bm",
+          "G♯m7b5",
           "E",
           "Am"
         ],
@@ -51,6 +52,30 @@
           "D",
           "E7",
           "Am"
+        ]
+      ]
+    },
+    {
+      "id": "acoustic",
+      "source": [
+        "C7",
+        "D7"
+      ],
+      "routes": [
+        [
+          "F♯m7b5",
+          "Am",
+          "C"
+        ],
+        [
+          "F♯dim",
+          "Am",
+          "F♯m7b5"
+        ],
+        [
+          "D",
+          "F♯aug",
+          "GmMaj7"
         ]
       ]
     },
