@@ -1,0 +1,811 @@
+{
+  "contexts": 40,
+  "routes": 120,
+  "negative": 3,
+  "transpositions": 48,
+  "old": {
+    "continuityNovel": 85,
+    "firstRootMatches": 9,
+    "rootStationary": 0,
+    "modalRetained": 6,
+    "pedalHeld": 0
+  },
+  "candidate": {
+    "continuityNovel": 0,
+    "firstRootMatches": 0,
+    "rootStationary": 0,
+    "modalRetained": 16,
+    "pedalHeld": 4
+  },
+  "modalContexts": 16,
+  "pedalContexts": 4,
+  "contrastNovelExceedsContinuity": 40,
+  "transformationRecall": 35,
+  "contrastThird": 37,
+  "examples": [
+    {
+      "source": "Em C G D",
+      "old": [
+        [
+          "Em7",
+          "Cmaj7",
+          "Gadd9"
+        ],
+        [
+          "Cmaj7",
+          "Am7",
+          "Cmaj7"
+        ],
+        [
+          "Em7",
+          "Cmaj7",
+          "Em7"
+        ]
+      ],
+      "candidate": [
+        {
+          "kind": "continuity",
+          "chords": [
+            "Bm",
+            "G",
+            "Em"
+          ],
+          "action": "Prueba recuperar G y enlazarlo con los demás acordes.",
+          "novel": 0,
+          "heldBass": false
+        },
+        {
+          "kind": "transformation",
+          "chords": [
+            "A#",
+            "Dm",
+            "G"
+          ],
+          "action": "Prueba otro color sobre una fundamental que ya utilizas.",
+          "novel": 2,
+          "heldBass": false
+        },
+        {
+          "kind": "contrast",
+          "chords": [
+            "F#",
+            "C#sus4",
+            "D"
+          ],
+          "action": "Escucha el cambio de color entre D y F#.",
+          "novel": 3,
+          "heldBass": false
+        }
+      ]
+    },
+    {
+      "source": "F#m B F#m B",
+      "old": [
+        [
+          "G#m7",
+          "Amaj7",
+          "Emaj7"
+        ],
+        [
+          "Amaj7",
+          "F#m7",
+          "Amaj7"
+        ],
+        [
+          "C#m7",
+          "Amaj7",
+          "C#m7"
+        ]
+      ],
+      "candidate": [
+        {
+          "kind": "continuity",
+          "chords": [
+            "F#sus4",
+            "B",
+            "F#m"
+          ],
+          "action": "Prueba recuperar B y enlazarlo con los demás acordes.",
+          "novel": 0,
+          "heldBass": false
+        },
+        {
+          "kind": "transformation",
+          "chords": [
+            "D#m",
+            "B",
+            "F#sus4"
+          ],
+          "action": "Prueba otro color sobre una fundamental que ya utilizas.",
+          "novel": 1,
+          "heldBass": false
+        },
+        {
+          "kind": "contrast",
+          "chords": [
+            "G",
+            "Em",
+            "B"
+          ],
+          "action": "Escucha el cambio de color entre B y G.",
+          "novel": 3,
+          "heldBass": false
+        }
+      ]
+    },
+    {
+      "source": "Eb F Eb F",
+      "old": [
+        [
+          "Gm7",
+          "Ebmaj7",
+          "Bbadd9"
+        ],
+        [
+          "Ebmaj7",
+          "Cm7",
+          "Ebmaj7"
+        ],
+        [
+          "Gm7",
+          "Ebmaj7",
+          "Gm7"
+        ]
+      ],
+      "candidate": [
+        {
+          "kind": "continuity",
+          "chords": [
+            "Csus4",
+            "F",
+            "D#"
+          ],
+          "action": "Prueba recuperar F y enlazarlo con los demás acordes.",
+          "novel": 0,
+          "heldBass": false
+        },
+        {
+          "kind": "transformation",
+          "chords": [
+            "Dm7",
+            "A#add9",
+            "Fsus4"
+          ],
+          "action": "Prueba otro color sobre una fundamental que ya utilizas.",
+          "novel": 1,
+          "heldBass": false
+        },
+        {
+          "kind": "contrast",
+          "chords": [
+            "A",
+            "F#m",
+            "F"
+          ],
+          "action": "Escucha el cambio de color entre F y A.",
+          "novel": 3,
+          "heldBass": false
+        }
+      ]
+    },
+    {
+      "source": "Am Bb Am Bb",
+      "old": [
+        [
+          "Gm7",
+          "Ebmaj7",
+          "Bbadd9"
+        ],
+        [
+          "Ebmaj7",
+          "Cm7",
+          "Ebmaj7"
+        ],
+        [
+          "Gm7",
+          "Ebmaj7",
+          "Gm7"
+        ]
+      ],
+      "candidate": [
+        {
+          "kind": "continuity",
+          "chords": [
+            "Fsus4",
+            "Bb",
+            "Dm"
+          ],
+          "action": "Prueba recuperar Bb y enlazarlo con los demás acordes.",
+          "novel": 0,
+          "heldBass": false
+        },
+        {
+          "kind": "transformation",
+          "chords": [
+            "Dm",
+            "Asus4",
+            "Bb"
+          ],
+          "action": "Prueba otro color sobre una fundamental que ya utilizas.",
+          "novel": 0,
+          "heldBass": false
+        },
+        {
+          "kind": "contrast",
+          "chords": [
+            "Gb",
+            "Bbm",
+            "Db"
+          ],
+          "action": "Escucha el cambio de color entre Bb y Gb.",
+          "novel": 3,
+          "heldBass": false
+        }
+      ]
+    },
+    {
+      "source": "Gm C/G Gm C/G",
+      "old": [
+        [
+          "Am7",
+          "Bbmaj7",
+          "Fmaj7"
+        ],
+        [
+          "Bbmaj7",
+          "Gm7",
+          "Bbmaj7"
+        ],
+        [
+          "Dm7",
+          "Bbmaj7",
+          "Dm7"
+        ]
+      ],
+      "candidate": [
+        {
+          "kind": "continuity",
+          "chords": [
+            "Gsus4",
+            "C/G",
+            "Gm"
+          ],
+          "action": "Mantén el mismo bajo y prueba los acordes de arriba.",
+          "novel": 0,
+          "heldBass": true
+        },
+        {
+          "kind": "transformation",
+          "chords": [
+            "Em/G",
+            "C/G",
+            "Gsus4"
+          ],
+          "action": "Prueba otro color sobre una fundamental que ya utilizas.",
+          "novel": 1,
+          "heldBass": true
+        },
+        {
+          "kind": "contrast",
+          "chords": [
+            "G#/G",
+            "Fm/G",
+            "C/G"
+          ],
+          "action": "Escucha el cambio de color entre C/G y G#/G.",
+          "novel": 3,
+          "heldBass": true
+        }
+      ]
+    },
+    {
+      "source": "F Bb Gm C7",
+      "old": [
+        [
+          "Dm7",
+          "Bbmaj7",
+          "Fadd9"
+        ],
+        [
+          "Bbmaj7",
+          "Gm7",
+          "Bbmaj7"
+        ],
+        [
+          "Dm7",
+          "Bbmaj7",
+          "Dm7"
+        ]
+      ],
+      "candidate": [
+        {
+          "kind": "continuity",
+          "chords": [
+            "Fsus4",
+            "A#",
+            "Gm"
+          ],
+          "action": "Prueba recuperar A# y enlazarlo con los demás acordes.",
+          "novel": 0,
+          "heldBass": false
+        },
+        {
+          "kind": "transformation",
+          "chords": [
+            "Am7",
+            "C7",
+            "Fsus4"
+          ],
+          "action": "Prueba otro color sobre una fundamental que ya utilizas.",
+          "novel": 0,
+          "heldBass": false
+        },
+        {
+          "kind": "contrast",
+          "chords": [
+            "G#maj7",
+            "Fm7",
+            "C#add9"
+          ],
+          "action": "Escucha cómo cambia la dirección al introducir notas nuevas.",
+          "novel": 3,
+          "heldBass": false
+        }
+      ]
+    },
+    {
+      "source": "Bb D Gb Bb",
+      "old": [
+        [
+          "Gm7",
+          "Ebmaj7",
+          "Bbadd9"
+        ],
+        [
+          "Ebmaj7",
+          "Cm7",
+          "Ebmaj7"
+        ],
+        [
+          "Gm7",
+          "Ebmaj7",
+          "Gm7"
+        ]
+      ],
+      "candidate": [
+        {
+          "kind": "continuity",
+          "chords": [
+            "D",
+            "Gb",
+            "Bb"
+          ],
+          "action": "Prueba recuperar D y enlazarlo con los demás acordes.",
+          "novel": 0,
+          "heldBass": false
+        },
+        {
+          "kind": "transformation",
+          "chords": [
+            "Gm7",
+            "Bb",
+            "Dm"
+          ],
+          "action": "Prueba otro color sobre una fundamental que ya utilizas.",
+          "novel": 1,
+          "heldBass": false
+        },
+        {
+          "kind": "contrast",
+          "chords": [
+            "G",
+            "Bm",
+            "Gbsus4"
+          ],
+          "action": "Escucha el cambio de color entre Bb y G.",
+          "novel": 2,
+          "heldBass": false
+        }
+      ]
+    },
+    {
+      "source": "Cm Abmaj7 Eb/G Fm7",
+      "old": [
+        [
+          "Dbmaj7",
+          "Bbm7",
+          "Abmaj7"
+        ],
+        [
+          "Dbmaj7",
+          "Bbm7",
+          "Dbmaj7"
+        ],
+        [
+          "Cm7",
+          "Dbmaj7",
+          "Abmaj7"
+        ]
+      ],
+      "candidate": [
+        {
+          "kind": "continuity",
+          "chords": [
+            "Cm",
+            "G#maj7",
+            "D#"
+          ],
+          "action": "Prueba recuperar Cm y enlazarlo con los demás acordes.",
+          "novel": 0,
+          "heldBass": false
+        },
+        {
+          "kind": "transformation",
+          "chords": [
+            "G#7",
+            "Fm7",
+            "C#add9"
+          ],
+          "action": "Prueba otro color sobre una fundamental que ya utilizas.",
+          "novel": 2,
+          "heldBass": false
+        },
+        {
+          "kind": "contrast",
+          "chords": [
+            "Emaj7",
+            "G#m",
+            "Cm"
+          ],
+          "action": "Escucha el cambio de color entre G#m y Cm.",
+          "novel": 2,
+          "heldBass": false
+        }
+      ]
+    },
+    {
+      "source": "C Dm7 G7 C",
+      "old": [
+        [
+          "Am7",
+          "Fmaj7",
+          "Cadd9"
+        ],
+        [
+          "Fmaj7",
+          "Dm7",
+          "Fmaj7"
+        ],
+        [
+          "Am7",
+          "Fmaj7",
+          "Am7"
+        ]
+      ],
+      "candidate": [
+        {
+          "kind": "continuity",
+          "chords": [
+            "Am7",
+            "C",
+            "Dm7"
+          ],
+          "action": "Prueba recuperar C y enlazarlo con los demás acordes.",
+          "novel": 0,
+          "heldBass": false
+        },
+        {
+          "kind": "transformation",
+          "chords": [
+            "D#",
+            "Gm",
+            "C"
+          ],
+          "action": "Prueba otro color sobre una fundamental que ya utilizas.",
+          "novel": 2,
+          "heldBass": false
+        },
+        {
+          "kind": "contrast",
+          "chords": [
+            "G#",
+            "Cm",
+            "D#"
+          ],
+          "action": "Escucha el cambio de color entre C y G#.",
+          "novel": 3,
+          "heldBass": false
+        }
+      ]
+    },
+    {
+      "source": "Am E/G# Fmaj7 Dm/F E7",
+      "old": [
+        [
+          "Fmaj7",
+          "Dm7",
+          "Amadd9"
+        ],
+        [
+          "Fmaj7",
+          "Dm7",
+          "C"
+        ],
+        [
+          "C",
+          "Fmaj7",
+          "Amadd9"
+        ]
+      ],
+      "candidate": [
+        {
+          "kind": "continuity",
+          "chords": [
+            "Am",
+            "Fmaj7",
+            "Dm/F"
+          ],
+          "action": "Prueba recuperar Am y enlazarlo con los demás acordes.",
+          "novel": 0,
+          "heldBass": false
+        },
+        {
+          "kind": "transformation",
+          "chords": [
+            "C#m7",
+            "Aadd9",
+            "E"
+          ],
+          "action": "Prueba otro color sobre una fundamental que ya utilizas.",
+          "novel": 1,
+          "heldBass": false
+        },
+        {
+          "kind": "contrast",
+          "chords": [
+            "Gmaj7",
+            "Bm",
+            "Dm"
+          ],
+          "action": "Escucha el cambio de color entre Bm y Dm.",
+          "novel": 2,
+          "heldBass": false
+        }
+      ]
+    }
+  ],
+  "composer": [
+    {
+      "id": "williams",
+      "routes": [
+        [
+          "C",
+          "C7",
+          "Fadd9"
+        ],
+        [
+          "C7",
+          "Fsus4",
+          "Bbm"
+        ],
+        [
+          "Cm",
+          "Gsus4",
+          "C/G"
+        ]
+      ],
+      "compatible": 1
+    },
+    {
+      "id": "herrmann",
+      "routes": [
+        [
+          "C",
+          "C7",
+          "Edim"
+        ],
+        [
+          "Em",
+          "Edim",
+          "Gdim"
+        ],
+        [
+          "Cm",
+          "C",
+          "C7"
+        ]
+      ],
+      "compatible": 1
+    },
+    {
+      "id": "zimmer",
+      "routes": [
+        [
+          "C/G",
+          "Cadd9/G",
+          "Gsus4"
+        ],
+        [
+          "Cm/G",
+          "Gsus4",
+          "Gm"
+        ],
+        [
+          "Em/G",
+          "C/G",
+          "Cadd9/G"
+        ]
+      ],
+      "compatible": 1
+    },
+    {
+      "id": "giacchino",
+      "routes": [
+        [
+          "C",
+          "C7",
+          "Fadd9"
+        ],
+        [
+          "Cadd9",
+          "Gsus4",
+          "Cmadd9"
+        ],
+        [
+          "Fadd9",
+          "C",
+          "Cadd9"
+        ]
+      ],
+      "compatible": 2
+    },
+    {
+      "id": "elfman",
+      "routes": [
+        [
+          "Em",
+          "C",
+          "Edim"
+        ],
+        [
+          "Dbdim",
+          "Bbdim",
+          "Gdim"
+        ],
+        [
+          "Adim",
+          "Cdim",
+          "Ebdim"
+        ]
+      ],
+      "compatible": 0
+    },
+    {
+      "id": "silvestri",
+      "routes": [
+        [
+          "C",
+          "C7",
+          "Fadd9"
+        ],
+        [
+          "C7",
+          "Fm",
+          "Gsus4"
+        ],
+        [
+          "Gb7",
+          "C7",
+          "Fmaj7"
+        ]
+      ],
+      "compatible": 1
+    },
+    {
+      "id": "horner",
+      "routes": [
+        [
+          "C",
+          "Em",
+          "C/G"
+        ],
+        [
+          "Em",
+          "C/G",
+          "C"
+        ],
+        [
+          "Am",
+          "C",
+          "Em"
+        ]
+      ],
+      "compatible": 0
+    },
+    {
+      "id": "shore",
+      "routes": [
+        [
+          "C",
+          "C/G",
+          "C7"
+        ],
+        [
+          "Am",
+          "C",
+          "C/G"
+        ],
+        [
+          "Am7",
+          "C7",
+          "C"
+        ]
+      ],
+      "compatible": 3
+    },
+    {
+      "id": "morricone",
+      "routes": [
+        [
+          "C/E",
+          "C/G",
+          "Cm/G"
+        ],
+        [
+          "Cm/G",
+          "C/E",
+          "C/G"
+        ],
+        [
+          "Am",
+          "C/G",
+          "C/E"
+        ]
+      ],
+      "compatible": 1
+    },
+    {
+      "id": "newman",
+      "routes": [
+        [
+          "C",
+          "Cadd9",
+          "Cadd9/G"
+        ],
+        [
+          "C/E",
+          "Cadd9/E",
+          "Cadd9"
+        ],
+        [
+          "Cmaj7/G",
+          "C/G",
+          "Cadd9/E"
+        ]
+      ],
+      "compatible": 2
+    },
+    {
+      "id": "goransson",
+      "routes": [
+        [
+          "C/G",
+          "C",
+          "C"
+        ],
+        [
+          "C",
+          "C7",
+          "C7"
+        ],
+        [
+          "Gm",
+          "Gm",
+          "Gsus4"
+        ]
+      ],
+      "compatible": 3
+    }
+  ],
+  "scope": "Exploratory comparison: existing emotional routes ordered by their original ranking, not labeled creative tasks. Candidate explicitly optimizes these metrics; no claim of listener preference. No changes to composer profiles."
+}
