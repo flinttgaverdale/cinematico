@@ -1,0 +1,7 @@
+{
+  "baseCoreMatchesWeb": true,
+  "candidateWebMaxContexts": 96,
+  "midiVoicingChecks": 60,
+  "defaultGeneratedNotesIdentical": true,
+  "limitations": "The Max core was assembled in memory, not built as .amxd. Mocked Max messages, no physical Live host or Android."
+}
