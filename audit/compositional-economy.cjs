@@ -27,7 +27,7 @@ function makeResult(chords,task,operation,proposed,action,facts={}){
 function cost(E,M,chords,path,m){
  const f=M.assess(E,chords,path,m);
  const extra=path.reduce((n,c)=>n+Math.max(0,c.notes.length-3)+Number(c.bass!==c.root&&!c.notes.includes(c.bass)),0);
- return {newChords:path.length,novel:f.novel.length,extra,retention:f.retention,motion:f.motion,heldBass:f.heldBass,modal:f.modal,recalls:f.recalls,
+ return {addedEvents:path.length,novel:f.novel.length,extra,retention:f.retention,motion:f.motion,heldBass:f.heldBass,modal:f.modal,recalls:f.recalls,
   value:path.length*1.1+f.novel.length*.65+extra*.45+f.motion*.12-f.retention*.6};
 }
 function suggest(E,M,chords,{task='continue',intent='calma'}={}){
@@ -41,7 +41,7 @@ function suggest(E,M,chords,{task='continue',intent='calma'}={}){
  if(task==='open'){
   if(['7','9','sus4','7sus4','dim','dim7','mMaj7'].includes(last.type))
    return result('hold',[],'Prueba mantener '+last.label+' un poco más antes de decidir el siguiente acorde.',{held:last.label,notACadence:true});
-  return result('hold',[],'Prueba alargar '+last.label+' antes de decidir si quieres seguir.',{held:last.label,notACadence:true});
+  return result('hold',[],'Prueba alargar '+last.label+' antes de decidir si quieres seguir.',{held:last.label,notACadence:true,openUnconfirmed:true});
  }
  if(task==='simplify'){
   const reduced=chords.filter((c,i)=>!i||exact(c)!==exact(chords[i-1]));
@@ -91,7 +91,7 @@ function suggest(E,M,chords,{task='continue',intent='calma'}={}){
   const gesture=E.emotionCreativeProfile(intent).creativeGesture;
   if(target&&!['delay','uncertainty','contrast'].includes(gesture))return result('append',[target],'Prueba llegar a '+target.label+' antes de añadir más acordes.',{directed:true,added:1});
   if(target&&['delay','uncertainty'].includes(gesture))return result('hold',[],'Prueba mantener '+last.label+' antes de resolver.',{held:last.label,notACadence:true});
-  if(m.tailBass!==null)return suggest(E,M,chords,{task:'pedal',intent})&&{...suggest(E,M,chords,{task:'pedal',intent}),task:'continue'};
+  if(m.tailBass!==null){const p=suggest(E,M,chords,{task:'pedal',intent});return p?{...p,task:'continue'}:null;}
   if(chords.length<2||m.roots.length<2)return result('hold',[],'Prueba cambiar la duración o el registro de '+last.label+' sin añadir otra armonía.',{held:last.label});
   const candidates=chords.slice(0,-1).filter(c=>pitchKey(c)!==pitchKey(last)).map(c=>({p:[c],c:cost(E,M,chords,[c],m)})).sort((a,b)=>a.c.value-b.c.value);
   const best=candidates[0];return best?result('append',best.p,'Prueba volver a '+best.p[0].label+' antes de buscar más acordes.',{cost:best.c}):null;
