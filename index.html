@@ -1008,6 +1008,14 @@ function economicalRouteAdvice(chords,route,mood){
  if(r?.operation==="append"&&r.chords.length===1&&r.chords[0]===route.chords[0])return "Prueba primero "+r.chords[0]+" antes de añadir los demás acordes.";
  return contextualMemory.advice(chords,route);
 }
+function economyPreview(chords,mood){
+ const E=CinematicoEngine,M=contextualMemory;
+ const r=compositionalEconomy.suggest(E,M,chords,{task:"continue",intent:mood});
+ if(!r)return null;
+ if(r.operation==="append"&&r.chords.length===1)return {label:"Escuchar continuación breve",preview:[...r.original,...r.chords],action:r.action};
+ if(r.operation==="hold"&&r.original.length>1)return {label:"Escuchar final prolongado",preview:r.original,pulses:r.original.map((_,i)=>i===r.original.length-1?4:2),action:"Prueba dar más tiempo al último acorde."};
+ return null;
+}
 const routeMarks={continuity:"M2 10H18",transformation:"M2 10H6L10 5L14 10H18",contrast:"M2 14H7L13 6H18"};
 function simpleExplore(){
  stopSimplePreview();
@@ -1028,6 +1036,7 @@ function simpleExplore(){
  const reference=$("simpleReference").value;
  const paths=CinematicoEngine.composerContinuations(userMaterial,mood,reference,{ending:$("simpleEnding").value});
  const listening=[];
+ const economy=!reference?economyPreview(p.chords,mood):null;
  const original=p.chords.map(c=>c.label);
  const audition=(label,preview,composerPerformance=null)=>{const i=listening.length;listening.push({preview,fullPreview:true,composerPerformance,listenAs:label==="Escuchar"?"Escuchando la propuesta":"Escuchando "+label});return '<button class="secondary simple-play-button" type="button" data-simple-preview="'+i+'" data-listen-label="'+esc(label)+'" aria-pressed="false">'+esc(label)+'</button>';};
  const chosenDirection={resolver:"Posible regreso al centro","mantener tensión":"Una llegada que queda abierta",tonicizar:"Otra región tonal posible","cambiar dirección":"Un cambio de color armónico"};
@@ -1040,6 +1049,7 @@ function simpleExplore(){
  const canAnalyze=q=>p.chords.length+q.chords.length<=8;
  if(paths.some(q=>!canAnalyze(q)))$("simpleFeedback").textContent="Puedes escucharlos todos. Para analizar, usa hasta 8 acordes.";
  if(!paths.length)return;
+ const economyMarkup=()=>{if(!economy)return "";const button=audition(economy.label,economy.preview);if(economy.pulses)listening.at(-1).pulses=economy.pulses;return '<p class="simple-direction">'+esc(economy.action)+'</p>'+button;};
  const connector=' <svg class="simple-arrow" viewBox="0 0 25 12" aria-hidden="true"><path d="M1 6H22M18 2L22 6L18 10"/></svg> ';
  out.innerHTML='<div class="simple-results-intro"><h3>'+ (reference&&COMPOSERS[reference]?"Ideas · "+esc(COMPOSERS[reference].name):"Ideas para continuar")+
   '</h3><div class="simple-start-chips" role="group" aria-label="Tu progresión original"><span class="simple-start-label">Tu idea</span>'+
@@ -1053,7 +1063,7 @@ function simpleExplore(){
    '</div><div class="simple-chips" role="group" aria-label="Acordes sugeridos">'+q.chords.map((c,i)=>'<span class="chord-step">'+(i?connector:'')+'<span class="new" title="Acorde propuesto">'+esc(c)+'</span></span>').join('')+
    '</div><div class="simple-audio-row">'+audition('Escuchar',[...original,...q.chords])+'</div>'+
    '<details><summary aria-label="Más opciones de esta propuesta">Más</summary><div class="simple-extra-actions">'+audition('Continuación',q.chords)+'<button class="secondary" type="button" data-open-advanced="'+i+'" '+(canAnalyze(q)?"":"disabled title=\"El estudio admite 8 acordes como máximo\"")+
-   '>Abrir en avanzado</button></div>'+harmonicRhythmMarkup(i,q.chords.length,audition('Escuchar ritmo',q.chords))+(q.composerId?'<p class="simple-source">'+esc(q.title)+'</p>':'')+'<p class="simple-direction">'+esc(economicalRouteAdvice(p.chords,q,mood)||q.arcSummary||q.gestureSummary||chosenDirection[q.direction]||"Explorar una alternativa")+'</p>'+(q.gestureSummary&&q.gestureSummary!==q.arcSummary&&q.arcSummary?'<p>Gesto armónico: '+esc(q.gestureSummary)+'</p>':'')+
+   '>Abrir en avanzado</button></div>'+harmonicRhythmMarkup(i,q.chords.length,audition('Escuchar ritmo',q.chords))+(q.composerId?'<p class="simple-source">'+esc(q.title)+'</p>':'')+'<p class="simple-direction">'+esc(economicalRouteAdvice(p.chords,q,mood)||q.arcSummary||q.gestureSummary||chosenDirection[q.direction]||"Explorar una alternativa")+'</p>'+(i===0?economyMarkup():"")+(q.gestureSummary&&q.gestureSummary!==q.arcSummary&&q.arcSummary?'<p>Gesto armónico: '+esc(q.gestureSummary)+'</p>':'')+
    (!q.composerId&&i>0&&q.variantDescription?'<p>'+esc(q.variantDescription)+'</p>':'')+(q.suggestedCenter?'<p>Centro de referencia: '+esc(q.suggestedCenter)+' (hipótesis).</p>':'')+continuationLinkFacts(p.chords,q)+(q.composerId&&q.explanation?'<details><summary>Contexto musical</summary><p>'+esc(q.explanation)+'</p></details>':'')+(q.evidence?'<p class="simple-source">Ejercicio original · <a href="'+esc(q.evidence.source)+'" target="_blank" rel="noopener noreferrer">'+esc(q.evidence.work)+'</a></p>':'')+(q.candidateCenters?.length?'<p>Centros de referencia posibles: '+esc(q.candidateCenters.join(' / '))+'.</p>':'')+(q.phrase?'<details><summary>Desarrollo de la frase</summary><p><strong>Presentación:</strong> '+esc(q.phrase.presentation)+'</p><p><strong>Desarrollo:</strong> '+esc(q.phrase.development)+'</p><p><strong>Culminación:</strong> '+esc(q.phrase.culmination)+'</p><p><strong>Resolución:</strong> '+esc(q.phrase.resolution)+'</p><p>'+esc(q.phrase.scope)+'</p></details>':'') +harmonicGestureDetails(q)+structuralDetails(q,i)+(q.composerId?'<p>Mismos acordes y piano; varían la disposición, el ritmo y la articulación.</p>'+audition('Piano interpretado',[...original,...q.chords],q.composerId):'')+'</details></article>';
   }).join("");
  out.querySelectorAll("[data-simple-preview]").forEach(button=>button.onclick=()=>playSimplePreview(Number(button.dataset.simplePreview),p.chords,listening));
