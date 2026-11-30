@@ -281,23 +281,6 @@ async function checkSafeAreas(browser){
      assert.equal(await page.locator('#areaHeading').innerText(),({chords:'Mis acordes',inspire:'Inspiración',tools:'Herramientas'})[mode]);
      assert.equal(await color(modeButton,'backgroundColor'),mode==='inspire'?'rgb(45, 40, 55)':mode==='tools'?'rgb(37, 49, 45)':'rgb(38, 49, 58)',
        'The selected advanced mode uses its semantic surface');
-     if(mode==='chords'&&width<=430){
-       await page.locator('#studyVoicesDetails > summary').click();
-       await page.locator('#labLockDetails > summary').click();
-       await page.locator('#labVoiceStyle').selectOption('sustained');
-       for(const selector of ['#labVoiceCount','#labVoiceStyle','#labLockVoice']){
-         const select=page.locator(selector);
-         assert.ok((await select.boundingBox()).height>=48,'Voice select reaches 48px');
-         assert.ok(await select.evaluate(el=>{
-           const style=getComputedStyle(el);
-           const context=document.createElement('canvas').getContext('2d');
-           context.font=style.font;
-           const label=context.measureText(el.selectedOptions[0].text).width;
-           const available=el.clientWidth-parseFloat(style.paddingLeft)-parseFloat(style.paddingRight)-14;
-           return label<=available;
-         }),selector+' selected label fits next to the native arrow');
-       }
-     }
      if(mode==='chords'){
        assert.equal(await color('label[for="userChords"]'),'rgb(163, 185, 206)','Own material uses analysis blue');
        assert.equal(await color('#areaHeading'),'rgb(227, 204, 255)','Chord overview heading uses lavender');
@@ -312,6 +295,23 @@ async function checkSafeAreas(browser){
        }
        await overflow(page,'Closed colorful chord overview '+width);
        await capture(page,`${width}x${height}-text${fontScale}-chords-overview`);
+       if(width<=430){
+         await page.locator('#studyVoicesDetails > summary').click();
+         await page.locator('#labLockDetails > summary').click();
+         await page.locator('#labVoiceStyle').selectOption('sustained');
+         for(const selector of ['#labVoiceCount','#labVoiceStyle','#labLockVoice']){
+           const select=page.locator(selector);
+           assert.ok((await select.boundingBox()).height>=48,'Voice select reaches 48px');
+           assert.ok(await select.evaluate(el=>{
+             const style=getComputedStyle(el);
+             const context=document.createElement('canvas').getContext('2d');
+             context.font=style.font;
+             const label=context.measureText(el.selectedOptions[0].text).width;
+             const available=el.clientWidth-parseFloat(style.paddingLeft)-parseFloat(style.paddingRight)-14;
+             return label<=available;
+           }),selector+' selected label fits next to the native arrow');
+         }
+       }
        await page.locator('#userChords').fill('Am F C G');
        await page.locator('#userAnalyze').click();
        const alternatives=page.locator('#userAlternatives .tech-card');
