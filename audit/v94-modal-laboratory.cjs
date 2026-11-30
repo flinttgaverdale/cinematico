@@ -20,7 +20,8 @@ const isTonic=(c,tonic,mode)=>c.root===tonic&&c.notes.includes(mod(tonic+(qualit
 function parse(E,label){const p=E.parseUserProgression(label);return p.errors.length||p.chords.length!==1?null:p.chords[0]}
 function spelledRoot(E,chords,tonic){
  const anchor=chords.find(c=>c.root===tonic);
- return anchor?.label.match(/^[A-Ga-g][#♯b♭]?/)?.[0].toUpperCase().replace(/B$/,(x,i)=>i?'b':x).replace('♯','#').replace('♭','b')||E.spell(tonic);
+ const name=anchor?.label.match(/^[A-Ga-g][#♯b♭]?/)?.[0];
+ return name?name[0].toUpperCase()+name.slice(1).replace('♯','#').replace('♭','b'):E.spell(tonic);
 }
 function makePool(E,chords,tonic,mode){
  const scale=collection(tonic,mode),key=spelledRoot(E,chords,tonic);
@@ -64,7 +65,18 @@ function score(E,original,path,tonic,mode,intent){
  s+=ev.characteristicPitches.length*1.4+Number(ev.anchorReturn)*1.3;
  if(mode!=='ionian'&&ev.dominantArrival)s-=3;
  const past=new Set(original.map(identity));s+=path.filter(c=>past.has(identity(c))).length*.2;
- s+=unique(path.map(c=>c.root)).length*.35;
+ s+=unique(path.map(c=>c.root)).length*.65;
+ // Prefer clear modal syntax over incidental diatonic diminished/secondary-dominant chains.
+ const modalRoots={ionian:[5,7],dorian:[5],phrygian:[1],lydian:[2],mixolydian:[10],aeolian:[8]}[mode];
+ s+=Number(path.some(c=>modalRoots.includes(mod(c.root-tonic))&&c.notes.includes(mod(c.root+4))))*2.1;
+ s-=path.filter(c=>c.type==='dim'||c.type==='m7b5').length*1.8;
+ s-=Math.max(0,path.filter(c=>c.notes.length>3).length-1)*.85;
+ const chain=[original.at(-1),...path];
+ for(let i=1;i<chain.length;i++){
+  const a=chain[i-1],b=chain[i];
+  if(a.root===b.root)s-=1.35;
+  if(b.root!==tonic&&mod(a.root-b.root)===7&&a.notes.includes(mod(b.root-1))&&a.type==='7')s-=2.4;
+ }
  const gesture=E.emotionCreativeProfile(intent).creativeGesture;
  if(gesture==='continuity')s+=ev.meanRetention*1.7-ev.motion*.12;
  if(gesture==='opening')s+=Number(path.some(c=>c.type==='maj7'||c.type==='m7'))*.45;
@@ -105,6 +117,7 @@ function modalContinuations(E,chords,{tonic,mode,intent='calma',ending='auto',pe
  for(const item of candidates){
   if(selected.length===3)break;
   if(selected.some(x=>x.path.map(c=>c.root).join(',')===item.path.map(c=>c.root).join(',')))continue;
+  if(selected.length<2&&selected.some(x=>x.path[0].root===item.path[0].root)&&candidates.some(x=>x.path[0].root!==selected[0].path[0].root&&((closed||open)||x.evidence.anchorReturn!==selected[0].evidence.anchorReturn)))continue;
   if(selected.length===1&&selected[0].evidence.anchorReturn===item.evidence.anchorReturn&&!closed&&!open&&candidates.some(x=>x.evidence.anchorReturn!==selected[0].evidence.anchorReturn))continue;
   selected.push(item);
  }
