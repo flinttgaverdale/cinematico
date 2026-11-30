@@ -316,6 +316,14 @@ async function checkSafeAreas(browser){
        await page.locator('#userAnalyze').click();
        const alternatives=page.locator('#userAlternatives .tech-card');
        assert.ok(await alternatives.count()>0,'Chord alternatives still render');
+       assert.match(await page.locator('footer').textContent(),/Diseño v94/);
+       const slotColors=await page.locator('#userProgress button').evaluateAll(buttons=>buttons.map(button=>getComputedStyle(button).backgroundImage));
+       assert.equal(new Set(slotColors).size,4,'The four chord slots have distinct, dark color surfaces');
+       assert.ok(await alternatives.evaluateAll(cards=>cards.every(card=>
+         getComputedStyle(card).backgroundImage.includes('radial-gradient')&&
+         getComputedStyle(card,'::before').opacity==='0.34'&&
+         getComputedStyle(card,'::before').pointerEvents==='none'
+       )),'Soft card gradients and artwork leave the chord and controls unobstructed');
        const altVisuals=await alternatives.evaluateAll(cards=>cards.map(card=>{
          const style=getComputedStyle(card), art=getComputedStyle(card,'::before'), scrim=getComputedStyle(card,'::after');
          return {tone:style.getPropertyValue('--alt-tone').trim(),mask:art.maskImage,pointer:art.pointerEvents,layer:art.zIndex,scrim:scrim.backgroundImage};
