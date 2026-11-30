@@ -1,0 +1,70 @@
+{
+  "applicationId": "io.github.flinttgaverdale.cinematico.beta02",
+  "versionName": "0.2.0-beta.8",
+  "versionCode": 8,
+  "design": "v92",
+  "sourceCommit": "a54ef9f919fbc75ac9754f88794041517631e1a3",
+  "sourceBranch": "main",
+  "apk": "Cinematico-Android-Beta-0.2.8.apk",
+  "apkSha256": "2b65565d252d4802534b8b316f49f2c58a3a66e235bdad5c6602a0738c5a1c0e",
+  "certificateSha256": "e0e4962de0056ee7a4044bf38eae136720a3961fe77a694fecc4765af8345289",
+  "previousApkSha256": "c8fed6d257a5e7d62084da31ee2c06ead31a1fc4244389115d5f15bef024cc49",
+  "previousVersionCode": 7,
+  "packagedIndexReplacements": [
+    [
+      "<meta name=\"cinematico-release\" content=\"0.2.0-beta.7\">",
+      "<meta name=\"cinematico-release\" content=\"0.2.0-beta.8\">"
+    ],
+    [
+      "<meta name=\"cinematico-design\" content=\"v91\">",
+      "<meta name=\"cinematico-design\" content=\"v92\">"
+    ],
+    [
+      "0.2.0-beta.7 · Diseño v92",
+      "0.2.0-beta.8 · Diseño v92"
+    ]
+  ],
+  "verifiedAssets": {
+    "index.html": "c5da103922f554aa77766bab1d6f717395ecfd2a6299f3f8ef955c200bd2f1b5",
+    "engine.js": "34a2df478cdfacbe7ece0327d2b4e4aff4a509859998be1d20454440b321507c",
+    "studio.css": "56a6de8f5a76ce7901c7aa81a2437ebd5c51d9396f90f6e705685ff48cd9b3da",
+    "manifest.json": "5c28baa32501783df6df3ea76b185ae709559760d53275515881203db83335e4",
+    "icon-192.png": "be2fc2c847e844c885727c96840b570a98f0f4e8836e14434837408b4256208d",
+    "icon-512.png": "36c1ae12bd4edfe1a47d4d03871bc55d449c537d3f76e35cda5c39b1c76d4fe7",
+    "assets/fonts/ibm-plex-mono-OFL.txt": "23b0a9d0c6d3f140a0b77e483c5cfa6bba574325ef5cb189ed9f2fec4884533f",
+    "assets/fonts/ibm-plex-mono-latin-400-normal.woff2": "08949f728dc52d528e69b1667d15c89a5686a4ee9a296ff90983985f99c380f7",
+    "assets/fonts/ibm-plex-mono-latin-ext-400-normal.woff2": "6bc0f226a5b7884a8170e3f62c63d7675609d4631bdc5931b5cdab81821f00eb",
+    "assets/fonts/inter-OFL.txt": "3b0a5fca3d17942cde889069889dedbbbd075e9b599968c82a95f4d944e9b345",
+    "assets/fonts/inter-latin-ext-wght-normal.woff2": "34b9c504cab7a73e37b746343a449132e56cf7b5481af2cb81dc74dcff25c956",
+    "assets/fonts/inter-latin-wght-normal.woff2": "3100e775e8616cd2611beecfa23a4263d7037586789b43f035236a2e6fbd4c62",
+    "assets/fonts/manrope-OFL.txt": "d826ab6583b12c26807d8716a545bdbbb672df04f48608a364ba9efdbe501c30",
+    "assets/fonts/manrope-latin-ext-wght-normal.woff2": "3911b66d9f2e005a4b989223405d0e5032619c668597ba467cc76a23c8fffcfb",
+    "assets/fonts/manrope-latin-wght-normal.woff2": "a30ddcd349703aff7464c34bef3fffdff405ee50c113440d7c8693c02d210972"
+  },
+  "androidUpgrade": {
+    "test": "android-package-in-place-upgrade",
+    "androidSdk": 35,
+    "device": "Android 15 emulator",
+    "package": "io.github.flinttgaverdale.cinematico.beta02",
+    "command": "pm install -r --user 0",
+    "packageManager": "Success",
+    "before": {
+      "versionCode": "7",
+      "versionName": "0.2.0-beta.7",
+      "appId": "10148",
+      "firstInstallTime": "2026-11-29 21:34:32"
+    },
+    "after": {
+      "versionCode": "8",
+      "versionName": "0.2.0-beta.8",
+      "appId": "10148",
+      "firstInstallTime": "2026-11-29 21:34:32"
+    },
+    "installedApkSha256": "2b65565d252d4802534b8b316f49f2c58a3a66e235bdad5c6602a0738c5a1c0e"
+  },
+  "sourceChecks": {
+    "nodeMajor": 22,
+    "scriptsPassed": 40,
+    "responsiveConfigurationsPassed": 15
+  }
+}
