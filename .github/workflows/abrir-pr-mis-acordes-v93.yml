@@ -39,10 +39,16 @@ jobs:
 
           [Notas de diseño y verificación](https://github.com/flinttgaverdale/cinematico/blob/design/mis-acordes-boutique/docs/diseno-mis-acordes-v93.md)
           MD
-          if ! result=$(gh pr view "$DESIGN_BRANCH" --json url --jq '.url' 2>/dev/null); then
-            if ! result=$(gh pr create --base main --head "$DESIGN_BRANCH" --title 'Mis acordes adopta la estética de Crear · Diseño v93' --body-file "$body" 2>&1); then
-              printf '%s\n' "$result" | tee -a "$GITHUB_STEP_SUMMARY"
-              exit 1
-            fi
+          existing=$(gh api --method GET "repos/$GH_REPO/pulls" -f "head=${GH_REPO%/*}:$DESIGN_BRANCH" -f base=main -f state=open --jq '.[0].html_url // empty')
+          if [[ -n "$existing" ]]; then
+            printf '%s\n' "$existing" | tee -a "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          if ! result=$(gh api --method POST "repos/$GH_REPO/pulls" -f base=main -f "head=$DESIGN_BRANCH" \
+            -f 'title=Mis acordes adopta la estética de Crear · Diseño v93' -F "body=@$body" --jq .html_url 2>&1); then
+            printf '%s\n' "$result" >> "$GITHUB_STEP_SUMMARY"
+            annotation=$(printf '%s' "$result" | tr '\n\r' '  ')
+            printf '::error title=GitHub rechazó la creación de la PR::%s\n' "$annotation"
+            exit 1
           fi
           printf '%s\n' "$result" | tee -a "$GITHUB_STEP_SUMMARY"
