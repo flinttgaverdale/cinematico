@@ -175,12 +175,13 @@ function suggest(chords,reading,intent,ending){
  // Fixed bass only when actually written across three differing chords.
  const tail=chords.slice(-3);
  const pedal=tail.length===3&&tail.every(c=>c.bass===h.tonic)&&new Set(tail.map(c=>c.root)).size>1;
- const result=modalContinuations(E,chords,{tonic:h.tonic,mode:h.mode,intent,ending,pedal});
+ // This optional aid deliberately prioritizes preservation, not emotional ranking.
+ const result=modalContinuations(E,chords,{tonic:h.tonic,mode:h.mode,intent:'calma',ending,pedal});
  const route=result.routes[0];if(!route)return null;
  return {chords:route.chords,original:route.original,anchor:h.anchorLabel,mode:h.modeLabel,characteristic:h.noteLabel,
   title:"Conservar el color de "+h.anchorLabel,
   action:(route.anchorReturn?"Prueba volver a "+h.anchorLabel:"Prueba continuar sin volver todavía a "+h.anchorLabel)+" con la nota "+h.noteLabel+" presente en los acordes.",
-  explanation:"Una lectura posible es "+h.tonicLabel+" "+h.modeLabel+". Las notas de esta propuesta encajan en esa colección. Comprueba con tu melodía si ese acorde se siente como punto de apoyo.",
+  explanation:"Una lectura posible es "+h.tonicLabel+" "+h.modeLabel+". Las notas de esta propuesta encajan en esa colección. Es una idea para conservar el color, no para predecir una emoción. Comprueba con tu melodía si ese acorde se siente como punto de apoyo.",
   pedal,anchorReturn:route.anchorReturn,compatible:route.compatible};
 }
 root.CinematicoModalCreate=Object.freeze({opportunities,suggest});
