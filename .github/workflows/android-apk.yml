@@ -7,6 +7,7 @@ on:
       - 'android/**'
       - 'index.html'
       - 'engine.js'
+      - 'modal-create.js'
       - 'studio.css'
       - 'assets/fonts/**'
       - 'manifest.json'
@@ -42,7 +43,7 @@ jobs:
         run: |
           bundle=android/app/src/main/assets
           mkdir -p "$bundle/assets"
-          cp index.html engine.js studio.css manifest.json icon-192.png icon-512.png "$bundle/"
+          cp index.html engine.js modal-create.js studio.css manifest.json icon-192.png icon-512.png "$bundle/"
           cp -R assets/fonts "$bundle/assets/"
       - name: Build PR validation APK
         if: github.event_name == 'pull_request'
@@ -97,7 +98,7 @@ jobs:
           from zipfile import ZipFile
           path = os.environ.get('APK_PATH', os.environ['DEBUG_APK'])
           files = [Path(name) for name in (
-              'index.html', 'engine.js', 'studio.css', 'manifest.json', 'icon-192.png', 'icon-512.png',
+              'index.html', 'engine.js', 'modal-create.js', 'studio.css', 'manifest.json', 'icon-192.png', 'icon-512.png',
           )]
           files.extend(Path('assets/fonts').iterdir())
           with ZipFile(path) as apk:
