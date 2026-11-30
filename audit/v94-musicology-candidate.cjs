@@ -8,22 +8,20 @@ const MODAL=`
 function modalHypotheses(chords){
  if(!Array.isArray(chords)||chords.length<3)return [];
  const pcs=new Set(chords.flatMap(c=>[...c.notes,c.bass]).map(mod));
- const characteristic={dorian:9,phrygian:1,lydian:6,mixolydian:10,locrian:6};
+ const characteristic={dorian:9,phrygian:1,lydian:6,mixolydian:10};
  const out=[];
  for(const tonic of new Set(chords.map(c=>c.root))){
   const matches=chords.filter(c=>c.root===tonic);
   // A repeated root with tonic quality, not just a pitch collection or last chord.
   if(matches.length<2)continue;
   for(const [mode,degree] of Object.entries(characteristic)){
-   const quality=mode==="locrian"?[3,6]:["dorian","phrygian"].includes(mode)?[3,7]:[4,7];
+   const quality=["dorian","phrygian"].includes(mode)?[3,7]:[4,7];
    if(!matches.some(c=>quality.every(n=>c.notes.includes(mod(tonic+n)))))continue;
    const collection=MODAL_INTERVALS[mode].map(n=>mod(tonic+n));
    const note=mod(tonic+degree);
    if(!pcs.has(note)||![...pcs].every(pc=>collection.includes(pc)))continue;
    const outsideTonic=chords.some(c=>c.root!==tonic&&[...c.notes,c.bass].includes(note));
-   if(!outsideTonic&&mode!=="locrian")continue;
-   // Distinguish locrian from an isolated diminished chord.
-   if(mode==="locrian"&&!chords.some(c=>c.root!==tonic&&c.notes.includes(mod(tonic+1))))continue;
+   if(!outsideTonic)continue; // Locrian deliberately deferred: diminished-tonic ambiguity.
    out.push({tonic,mode,characteristicPitch:note,rootOccurrences:matches.length,
     startsAtAnchor:chords[0].root===tonic,endsAtAnchor:chords.at(-1).root===tonic,
     collectionCoverage:pcs.size,scope:"Colección compatible y ancla escrita recurrente; no confirma un centro modal."});
@@ -45,13 +43,13 @@ function expressiveDimensions(original,path,centers=[]){
   return {common,retention:common/Math.max(an.size,bn.size),motion:motion.distance,unmatched:motion.unmatched,
    bassDistance:Math.min(mod(b.bass-a.bass),mod(a.bass-b.bass)),
    sameHarmony:a.root===b.root&&a.type===b.type&&a.bass===b.bass,
-   expectation:expectation.kind,contextual:expectation.contextual};
+   expectation:expectation.kind,contextual:expectation.kind!=="none"&&expectation.contextual};
  });
  const end=path.at(-1),last=transitions.at(-1);
  const anchor=centers.some(c=>c.tonic===end.root&&(c.mode==="menor natural"?MINOR_TONIC_TYPES:MAJOR_TONIC_TYPES).includes(end.type));
  const added=new Set(path.flatMap(c=>[...c.notes,c.bass].map(mod)).filter(n=>!history.has(n)));
  return {
-  stability:{candidateTonic:anchor,rootBass:end.bass===end.root,unresolvedSonority:["7","9","dim","dim7","mMaj7","sus2","sus4","7sus4","m7b5"].includes(end.type)},
+  stability:{candidateTonic:anchor,rootBass:end.bass===end.root,tendencySonority:["7","9","dim","dim7","mMaj7","sus2","sus4","7sus4","m7b5"].includes(end.type)},
   expectation:{events:transitions.map(t=>({kind:t.expectation,contextual:t.contextual}))},
   novelty:{newPitchClasses:added.size,relativeToHistory:true},
   continuity:{meanRetention:transitions.reduce((a,t)=>a+t.retention,0)/transitions.length,
