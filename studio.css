@@ -556,7 +556,7 @@ span.tool-preview { display: flex; flex-wrap: wrap; align-items: center; gap: va
 /* Adaptation. The native host already removes its WindowInsets. */
 @media (max-width: 55.99rem) {
   .workspace-switch { position: fixed; z-index: 4; inset: auto calc(8px + env(safe-area-inset-right, 0px)) calc(8px + env(safe-area-inset-bottom, 0px)) calc(8px + env(safe-area-inset-left, 0px)); padding: var(--space-1); border: 1px solid #abb8a639; border-radius: var(--radius-lg); background: linear-gradient(151deg, #304236, #1d2c23 64%); box-shadow: var(--shadow); container: navigation / inline-size; }
-  .workspace-tabs { max-inline-size: 40rem; margin-inline: auto; gap: 1px; align-items: stretch; }
+  .workspace-tabs { max-inline-size: 40rem; margin-inline: auto; grid-template-columns: minmax(48px, .82fr) minmax(48px, 1.05fr) minmax(48px, 1.06fr) minmax(48px, 1.18fr) minmax(48px, .89fr); gap: 1px; align-items: stretch; }
   .workspace-tabs button { flex-direction: column; gap: 2px; padding: var(--space-1) 0; font-size: .6875rem; min-block-size: max(var(--tap), 3.25rem); border-radius: var(--radius-sm); }
   .workspace-tabs .module-icon { inline-size: 1rem; block-size: 1rem; }
   .foot { margin-block-end: 4rem; }
