@@ -690,6 +690,6 @@ body {
 @media(max-width:55.99rem){
  .top{margin-block-end:.75rem;}
  .workspace-switch{background:linear-gradient(153deg,#344d3a,#17271e 76%);border-color:#9bb99b52;box-shadow:inset 0 1px #edf5db20,0 8px 18px #060e0980;}
- .workspace-tabs button[aria-pressed="true"]{background:radial-gradient(ellipse 100% 70% at 45% 108%,#689b5c,transparent),linear-gradient(145deg,#405f43,#243e2c);box-shadow:inset 0 0 8px #d2eeb13b,0 0 8px #9dc58c25;}
+ .workspace-tabs button[aria-pressed="true"]{background:radial-gradient(ellipse 100% 70% at 45% 108%,#689b5c,transparent),linear-gradient(145deg,#405f43,#243e2c),#243e2c;box-shadow:inset 0 0 8px #d2eeb13b,0 0 8px #9dc58c25;}
 }
 @media(max-height:30rem){.welcome-line{margin-block:1rem;}.welcome-palette{margin-block-end:1rem;}.welcome-content .welcome-mark{inline-size:4.5rem;}}
