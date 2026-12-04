@@ -1,0 +1,130 @@
+name: Publish signed SendaHarmonic 0.2.0
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/publish-senda-0.2.0.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: cinematico-android-beta
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    environment: android-beta-release
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 'ef429d6ce977410b4bcc0f8019ff019967eb6032'
+          fetch-depth: 0
+      - name: Verify approved source and unpublished release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = 'ef429d6ce977410b4bcc0f8019ff019967eb6032'
+          git diff --exit-code 'fc48e5f8dc0688e59d3a88b967bd77efce5bca96' HEAD --
+          for run in 47311034226 47311034201; do
+            test "$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run" --jq .head_sha)" = 'fc48e5f8dc0688e59d3a88b967bd77efce5bca96'
+            test "$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run" --jq .conclusion)" = success
+          done
+          if git ls-remote --exit-code --tags origin refs/tags/v0.2.0; then
+            echo "Version tag already exists; refusing to overwrite the release."
+            exit 1
+          fi
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Install Android SDK 35
+        run: |
+          echo "SDK root: ${ANDROID_HOME:-$ANDROID_SDK_ROOT}"
+          SDKMANAGER=$(find "$ANDROID_HOME/cmdline-tools" -type f -name sdkmanager | sort -V | tail -n 1)
+          test -n "$SDKMANAGER"
+          "$SDKMANAGER" --install "platforms;android-35" "build-tools;35.0.0"
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+      - name: Build signed beta candidate
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_STORE_PASSWORD: ${{ secrets.ANDROID_STORE_PASSWORD }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ vars.ANDROID_KEY_ALIAS }}
+          ANDROID_CERT_SHA256: ${{ vars.ANDROID_CERT_SHA256 }}
+        run: |
+          set -euo pipefail
+          : "${ANDROID_KEYSTORE_BASE64:?Missing release keystore}"
+          : "${ANDROID_STORE_PASSWORD:?Missing keystore password}"
+          : "${ANDROID_KEY_PASSWORD:?Missing key password}"
+          : "${ANDROID_KEY_ALIAS:?Missing release key alias}"
+          : "${ANDROID_CERT_SHA256:?Missing expected certificate SHA-256}"
+          gradle --project-dir android :app:assembleRelease --no-daemon
+          build_tools="$ANDROID_HOME/build-tools/35.0.0"
+          staging=$(mktemp -d)
+          trap 'rm -rf "$staging"' EXIT
+          umask 077
+          printf '%s' "$ANDROID_KEYSTORE_BASE64" | base64 --decode > "$staging/release.jks"
+          mkdir -p android-candidate
+          "$build_tools/aapt" dump badging android/app/build/outputs/apk/release/app-release-unsigned.apk > "$staging/unsigned.txt"
+          read -r version_code version_name < <(sed -nE "s/^package: name='[^']+' versionCode='([^']+)' versionName='([^']+)'.*/\1 \2/p" "$staging/unsigned.txt")
+          test "$version_code" = 11
+          test "$version_name" = 0.2.0
+          apk="android-candidate/SendaHarmonic-$version_name.apk"
+          "$build_tools/zipalign" -f -P 16 4 android/app/build/outputs/apk/release/app-release-unsigned.apk "$staging/aligned.apk"
+          "$build_tools/apksigner" sign --ks "$staging/release.jks" --ks-key-alias "$ANDROID_KEY_ALIAS" \
+            --ks-pass env:ANDROID_STORE_PASSWORD --key-pass env:ANDROID_KEY_PASSWORD \
+            --v4-signing-enabled false --out "$apk" "$staging/aligned.apk"
+          "$build_tools/apksigner" verify --verbose --print-certs "$apk" > "$staging/signature.txt"
+          fingerprint=$(awk -F ': ' '/^Signer #1 certificate SHA-256 digest:/ {print $2}' "$staging/signature.txt")
+          expected=$(printf '%s' "$ANDROID_CERT_SHA256" | tr -d ':' | tr '[:upper:]' '[:lower:]')
+          test "$fingerprint" = "$expected"
+          "$build_tools/aapt" dump badging "$apk" > "$staging/package.txt"
+          grep -F "package: name='io.github.flinttgaverdale.cinematico.beta02'" "$staging/package.txt"
+          grep -F "versionCode='$version_code' versionName='$version_name'" "$staging/package.txt"
+          printf 'APK_PATH=%s\n' "$apk" >> "$GITHUB_ENV"
+          printf '{"commit":"%s","versionCode":%s,"versionName":"%s","certificateSha256":"%s"}\n' \
+            "$(git rev-parse HEAD)" "$version_code" "$version_name" "$fingerprint" > android-candidate/build-info.json
+          (cd android-candidate && sha256sum ./*.apk > SHA256SUMS)
+      - name: Verify APK and exact website assets
+        env:
+          DEBUG_APK: android/app/build/outputs/apk/debug/app-debug.apk
+        run: |
+          python3 - <<'PY'
+          import os
+          from pathlib import Path
+          from zipfile import ZipFile
+          path = os.environ.get('APK_PATH', os.environ['DEBUG_APK'])
+          files = [Path(name) for name in (
+              'index.html', 'engine.js', 'studio.css', 'manifest.json', 'icon-192.png', 'icon-512.png',
+          )]
+          files.extend(Path('assets/fonts').iterdir())
+          with ZipFile(path) as apk:
+              assert apk.testzip() is None
+              assert 'classes.dex' in apk.namelist()
+              for file in files:
+                  assert apk.read('assets/' + file.as_posix()) == file.read_bytes(), file
+          PY
+      - name: Verify Max for Live package and prepare release checksums
+        run: |
+          set -euo pipefail
+          python3 live/build_amxd.py --check
+          cp downloads/Cinematico-Generator-Beta-0.2.4.amxd android-candidate/
+          (cd android-candidate && sha256sum ./*.apk ./*.amxd > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SendaHarmonic-0.2.0-verified
+          path: android-candidate/
+          if-no-files-found: error
+      - name: Publish one immutable acceptance release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh release create v0.2.0 android-candidate/SendaHarmonic-0.2.0.apk android-candidate/Cinematico-Generator-Beta-0.2.4.amxd android-candidate/SHA256SUMS android-candidate/build-info.json \
+            --target 'ef429d6ce977410b4bcc0f8019ff019967eb6032' --title 'SendaHarmonic 0.2.0' --prerelease \
+            --notes 'Aplicación única. Web/PWA y Android 15 emulado validados, incluida recuperación de WebView. APK firmado con identidad existente y versionCode 11. AMXD autónomo con el motor compartido, validado estructuralmente. Pendientes: aceptación en Pixel físico y Ableton Live 12 Suite en Windows.'
