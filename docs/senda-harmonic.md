@@ -1,16 +1,16 @@
 # SendaHarmonic · sistema visual y revisión
 
-SendaHarmonic es el nombre provisional de la interfaz hasta completar la comprobación comercial. La revisión parte de `cbcdb51` de `main`, con Diseño v94 y el ritmo armónico de la PR #38. El texto de dirección artística está disponible. La maqueta mencionada en la solicitud está pendiente de recepción, por lo que la fidelidad al original y la aprobación visual siguen abiertas.
+SendaHarmonic es el nombre provisional de la interfaz hasta completar la comprobación comercial. La revisión parte de `cbcdb51` de `main`, con Diseño v94 y el ritmo armónico de la PR #38. La segunda iteración toma como referencia la maqueta de cinco pantallas facilitada durante la revisión. La aprobación visual sigue abierta.
 
 ## Auditoría inicial
 
 | Hallazgo en `cbcdb51` | Decisión |
 | --- | --- |
 | La edición de Crear, el tono de Inspiración y los controles avanzados compartían estilos base y varias rondas de overrides. | `studio.css` organiza los tokens, los componentes comunes, cada área y la adaptación responsive. Las fuentes y sus licencias siguen en local. |
-| Cuatro pestañas superiores y un acceso separado a Estudio avanzado. | Cinco accesos directos. Avanzado abre un índice de controles existentes. En móvil la barra queda abajo, dentro del área útil. |
+| Cuatro pestañas superiores y un acceso separado a Estudio avanzado. | Cinco accesos directos. Avanzado abre una retícula de seis accesos a controles existentes. En móvil la barra queda abajo, dentro del área útil. |
 | La progresión de Crear se distinguía principalmente como texto en el editor. | Cifrado con caras reutilizables y grados solo si el motor sugiere un centro. La notación original se conserva. |
 | El contexto de Inspiración y los ajustes de Crear eran visualmente dispares. | Tonalidad y modo de referencia se pueden consultar desde Crear. Ambos valores controlan la misma referencia de Inspiración. El compositor y el final de frase de Crear mantienen sus efectos previos. |
-| Mis acordes y Herramientas combinaban niveles de detalle con estilos de ficha distintos. | Las notas comunes, el cifrado y los diagramas de datos tienen prioridad. Los detalles permanecen disponibles bajo sus desplegables. |
+| Mis acordes y Herramientas combinaban niveles de detalle con estilos de ficha distintos. | Las notas comunes, el cifrado y los diagramas de datos tienen prioridad. Los trazos de la portada de Herramientas se alimentan de las voces y destinos calculados. Los detalles permanecen disponibles bajo sus desplegables. |
 | La producción web usa GitHub Pages y una caché de shell versionada. Android empaqueta los assets en un WebView que consume `WindowInsets`. | La revisión conserva la ruta de instalación PWA, las claves de almacenamiento, el origen local de Android y el protocolo de actualización. |
 
 ## Sistema visual
@@ -19,14 +19,14 @@ SendaHarmonic es el nombre provisional de la interfaz hasta completar la comprob
 - **Tipografía.** Manrope en la marca y los encabezados, Inter en el texto y cifrado, IBM Plex Mono para las etiquetas de altura del gráfico. Las tres familias se distribuyen con sus licencias SIL OFL.
 - **Componentes.** Espaciado en pasos de 4 px CSS a tamaño de texto normal. Radios de 10, 14 y 16 px. Acciones y desplegables de al menos 48 px. Foco de 2 px con separación. Los controles nativos conservan selección por teclado y escalado del sistema.
 - **Identidad.** Dos ondas redondeadas en la cabecera, el icono instalable, el favicon y el arranque Android. Las formas dejan margen para las máscaras de PWA. El logotipo usa mayor peso en Senda.
-- **Color.** Esperanza, Tensión, Asombro y Contraste conservan sus acciones rápidas. Los matices complementarios mantienen su catálogo. El color de emoción vive en estos controles. Las notas comunes y los estados de escucha usan salvia. Las líneas de voces se distinguen también por formas. Los doce sectores de la rueda siguen el orden de quintas y sus colores no codifican emociones.
+- **Color.** Esperanza, Melancolía, Tensión, Épica, Misterio y Calma usan los valores existentes del catálogo. «Ver todas» conserva las quince opciones, incluido Suspense, Asombro y Contraste. El color de emoción vive en estos controles. Las notas comunes y los estados de escucha usan salvia. Las líneas de voces se distinguen también por formas. Los doce sectores de la rueda siguen el orden de quintas y sus colores no codifican emociones.
 - **Estados.** La selección usa contorno y fondo, la escucha cambia el icono y la etiqueta a Detener, un mensaje de error acompaña a la entrada y el detalle se abre bajo demanda. El sistema admite colores forzados. Los efectos son estáticos.
 
 ## Funciones preservadas
 
 | Área | Comprobación |
 | --- | --- |
-| Crear | Cuatro direcciones rápidas, quince matices, once compositores, final opcional, tres propuestas, transporte del piano, apertura de una propuesta en Mis acordes y Regular, Impulso y Reposo dentro de Más. |
+| Crear | Seis accesos rápidos, los quince matices del catálogo, once compositores, final opcional, tres propuestas, transporte del piano, apertura de una propuesta en Mis acordes y Regular, Impulso y Reposo dentro de Más. |
 | Mis acordes | Edición y selección, inversión y bajo independiente, alternativas, contraste, notas comunes, laboratorio de voces, bloqueos y lectura armónica. |
 | Inspiración | Rueda de doce sectores táctiles y accesibles por teclado, tonalidad, modo, intención, compositor, ejemplos y escucha de caminos. |
 | Herramientas y Avanzado | Gráfico de voces con desplazamiento interno, fijación de notas, giros P/L/R/SLIDE, rutas tonales y accesos a los análisis existentes. |

@@ -49,8 +49,8 @@ for(let i=0;i<groupTags.length;i++){
 assert.deepEqual(found.slice().sort(),expected.slice().sort(),'Every optional nuance appears exactly once');
 assert.equal((selectHtml.match(/ selected>/g)||[]).length,1,'One default nuance');
 assert.match(selectHtml,/<option value="esperanza" selected>/,'Quick intent default remains aligned');
-assert.equal((html.match(/data-quick-intent="/g)||[]).length,4,'The same four primary choices');
-assert.equal((html.match(/data-study-open="/g)||[]).length,3,'The advanced study is still intentionally compact');
+assert.equal((html.match(/data-quick-intent="/g)||[]).length,6,'Six existing emotions are directly available');
+assert.equal((html.match(/<button[^>]+data-study-open="/g)||[]).length,3,'The advanced study is still intentionally compact');
 assert.ok(!html.includes('id="save"'),'No accidental notebook');
 const origin=E.parseUserProgression('Am F C G').chords;
 for(const mood of expected){

@@ -125,8 +125,8 @@ async function checkSafeAreas(browser){
    const intentions=page.locator('.simple-intent-pills button');
    const intentSurfaces=await intentions.evaluateAll(buttons=>buttons.map(b=>getComputedStyle(b).backgroundImage));
    assert.ok(intentSurfaces.every(fill=>fill.includes('linear-gradient')));
-   assert.equal(new Set(intentSurfaces).size,4,'The four existing directions have different tinted surfaces');
-   for(const value of ['contraste','asombro','suspense','esperanza']){
+   assert.equal(new Set(intentSurfaces).size,6,'The six existing emotions have different tinted surfaces');
+   for(const value of ['calma','misterio','epica','tension','melancolia','esperanza']){
      const target=page.locator(`[data-quick-intent="${value}"]`);
      await target.click();
      assert.equal(await target.getAttribute('aria-pressed'),'true');
@@ -271,7 +271,7 @@ async function checkSafeAreas(browser){
      }).map(word=>word[0]);
    }));
    assert.deepEqual(navBroken,[],'Navigation keeps labels intact');
-   assert.equal(await page.locator('.advanced-entry:visible').count(),3,'Advanced opens the existing concepts');
+   assert.equal(await page.locator('.advanced-entry:visible').count(),6,'Advanced opens existing concepts');
    await capture(page,`${width}x${height}-text${fontScale}-avanzado`);
    assert.equal(await page.locator('#studioGuide').count(),0,'Advanced study should start with the area chooser');
    await overflow(page,'Advanced home '+width);
@@ -283,7 +283,7 @@ async function checkSafeAreas(browser){
      assert.equal(await page.locator('#areaHeading').innerText(),({chords:'Mis acordes',inspire:'Inspiración',tools:'Herramientas'})[mode]);
      assert.notEqual(await color(modeButton,'backgroundColor'),'rgba(0, 0, 0, 0)','The selected tab has a tinted surface');
      if(mode==='chords'){
-       assert.ok((await color('.card[data-study-panel="chords"]','backgroundImage')).includes('radial-gradient'),'Progression editor has a tinted surface');
+       assert.ok((await color('#chordEditor','backgroundImage')).includes('linear-gradient'),'Progression editor has a tinted surface');
        assert.equal(await page.locator('#studyVoicesDetails[open],#studyMore[open]').count(),0,'Overview remains collapsed');
        assert.notEqual(await color('#studyVoicesDetails','backgroundImage'),await color('#studyMore','backgroundImage'),'Closed disclosures retain distinct tints');
        for(const summary of await page.locator('#studyVoicesDetails > summary,#studyMore > summary').all()){
@@ -309,6 +309,7 @@ async function checkSafeAreas(browser){
            }),selector+' selected label fits next to the native arrow');
          }
        }
+       if(!await page.locator('#userChords').isVisible())await page.locator('#chordEditor > summary').click();
        await page.locator('#userChords').fill('Am F C G');
        await page.locator('#userAnalyze').click();
        const alternatives=page.locator('#userAlternatives .tech-card');
@@ -400,7 +401,7 @@ async function checkSafeAreas(browser){
      }
      if(mode==='tools'){
        for(const panel of await page.locator('.study-tool > summary').all()) await panel.click();
-       assert.deepEqual(await page.locator('.study-tool > summary').allTextContents(),['Cómo enlazar los acordes','Cambiar un acorde','Explorar tonalidades']);
+       assert.deepEqual(await page.locator('.study-tool > summary > .tool-heading').allTextContents(),['Cómo enlazar los acordes','Cambiar un acorde','Explorar tonalidades']);
        assert.equal(await page.locator('#vlStyleNote').isVisible(),false,'Style explanation is optional');
        assert.equal(await page.locator('#vlChord').isVisible(),false,'Voice note locks are optional');
        assert.ok(await page.locator('#voiceLeading').evaluate(el=>Boolean(el.compareDocumentPosition(document.querySelector('#vlEditDetails'))&Node.DOCUMENT_POSITION_FOLLOWING)),'Graph precedes editing controls');
