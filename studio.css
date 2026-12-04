@@ -614,3 +614,82 @@ span.tool-preview { display: flex; flex-wrap: wrap; align-items: center; gap: va
   .vl-track, .vl-mark { stroke: CanvasText; }
   .vl-chart g text { fill: CanvasText; stroke: Canvas; }
 }
+
+/* Senda 2 — atmosphere and luminous glass from the approved reference.
+   No fixed artwork or remote assets: controls remain actual HTML and SVG. */
+body {
+  background:
+    linear-gradient(147deg,transparent 0 43%,#c3af6722 46%,#f0d89448 47%,#9fb77410 48%,transparent 53%) top right / min(100%,36rem) 12rem no-repeat,
+    radial-gradient(ellipse 20rem 13rem at 91% 3rem,#8792523d,transparent 80%),
+    radial-gradient(ellipse 40rem 31rem at 2% 55%,#375c3c35,transparent 76%),
+    radial-gradient(ellipse 26rem 25rem at 96% 96%,#486c4b26,transparent 80%),
+    #111e16;
+}
+.welcome-cover {
+  background:
+    radial-gradient(ellipse 32rem 23rem at 48% 42%,#355b3c58,transparent 77%),
+    radial-gradient(ellipse 19rem 26rem at 0% 61%,#b0a15a37,transparent 78%),
+    radial-gradient(ellipse 22rem 30rem at 100% 100%,#50784b2a,transparent 80%),
+    linear-gradient(155deg,#102018,#0d1813 70%);
+}
+.welcome-content { inline-size:min(100%,32rem); }
+.welcome-content .welcome-mark { inline-size:clamp(6.75rem,25vw,9rem);color:#bbdfb3;filter:drop-shadow(0 0 13px #a0cf8d4a);margin-block-end:1rem; }
+.welcome-content h1 { font-size:clamp(1.375rem,7.7vw,3.125rem); }
+.welcome-subtitle { letter-spacing:.22em; }
+.welcome-line { margin-block:clamp(1.5rem,5vh,2.5rem);color:#d5d8c3; }
+.welcome-line::before { inline-size:7rem;border-color:#a6ba9b85; }
+.welcome-palette { margin-block:0 clamp(1.5rem,4vh,2.5rem);gap:clamp(.375rem,2vw,.75rem); }
+.welcome-palette span { inline-size:clamp(1.75rem,9vw,2.875rem);border-radius:.8rem;border-color:#dbe5bc45;box-shadow:inset 0 1px 5px #f4edcf35,0 4px 15px #080f0a60; }
+.welcome-palette span:nth-child(3){--palette-base:#98774a;}
+.welcome-palette span:nth-child(4){--palette-base:#765f79;}
+.welcome-palette span:nth-child(5){--palette-base:#4f7087;}
+#welcomeEnter { inline-size:min(100%,19rem);border:1px solid #a9d8a675; background:radial-gradient(ellipse 80% 130% at 20% 105%,#567e50,transparent 80%),linear-gradient(145deg,#34533a,#1d3426);color:var(--txt);box-shadow:inset 0 1px #e1efc72e,0 6px 24px #080f0a55; }
+.welcome-build { margin-block-start:1rem;font-size:.6875rem;letter-spacing:.1em;color:var(--muted); }
+.create-heading{margin-block-end:.625rem;}
+.create-heading .page-title{margin:0;}
+.area-subtitle{color:var(--muted);font-size:.8125rem;line-height:1.35;margin-block-start:.125rem;}
+.section-heading {margin-block-end:.75rem;}
+.area-heading-copy {min-inline-size:0;}
+.brand .mark{filter:drop-shadow(0 0 5px #b9ddb836);}
+.simple-intent-pills button {
+  position:relative; isolation:isolate;overflow:hidden;
+  background:
+    radial-gradient(ellipse 92% 43% at 50% 108%,color-mix(in srgb,var(--mood) 78%,transparent),transparent 91%),
+    linear-gradient(157deg,color-mix(in srgb,var(--mood) 40%,#1d2921),#17231c 78%);
+  border-color:color-mix(in srgb,var(--mood) 50%,#26312a);
+  box-shadow:inset 0 1px 2px #f4f4da1f,0 3px 7px #080e0a40;
+}
+.simple-intent-pills button::before{
+  content:"";position:absolute;z-index:-1;pointer-events:none;inset:auto -12% -14% -12%;height:43%;
+  border-radius:50%;border-top:1px solid color-mix(in srgb,var(--mood) 70%,transparent);
+  background:linear-gradient(170deg,transparent,color-mix(in srgb,var(--mood) 36%,transparent));
+  transform:rotate(-9deg);
+}
+.simple-intent-pills button[aria-pressed="true"] {box-shadow:inset 0 0 0 1px var(--mood),inset 0 0 15px color-mix(in srgb,var(--mood) 40%,transparent),0 0 10px color-mix(in srgb,var(--mood) 30%,transparent);}
+.chord[data-tone]:not([data-tone=""]) {
+  background:radial-gradient(ellipse 110% 72% at 32% 105%,color-mix(in srgb,var(--face-tone) 68%,transparent),transparent 90%),linear-gradient(150deg,color-mix(in srgb,var(--face-tone) 53%,#26312a),#18251d);
+  border-color:color-mix(in srgb,var(--face-tone) 62%,#34463a);
+  box-shadow:inset 0 1px 4px #f5f3d529,0 3px 8px #08130b40;
+}
+.chord[data-tone][aria-pressed="true"]{border-color:var(--sage);box-shadow:inset 0 0 6px #b9ddb855,0 0 8px #b9ddb839;}
+.reference-setup,.study-inspect,.study-tool,.chord-editor{
+  border-color:#c5d5ba27;box-shadow:inset 0 1px #e0e9ca17,0 4px 12px #080f0a32;
+}
+#simpleExplore {background-image:linear-gradient(145deg,#f1ffe235,#78a67540);box-shadow:inset 0 1px #eaffde,0 3px 12px #99c39027;}
+.advanced-entry {
+  border-color:color-mix(in srgb,var(--tile-tone) 32%,#263b2b);
+  background:radial-gradient(ellipse 96% 55% at 8% 0,color-mix(in srgb,var(--tile-tone) 31%,transparent),transparent),linear-gradient(155deg,#ffffff0b,#17261e);
+  box-shadow:inset 0 1px #e3eedb21,0 4px 10px #070d093f;
+}
+.study-tool > summary .tool-preview{opacity:.95;}
+.circle .core{filter:drop-shadow(0 0 8px #08130c66);}
+.circle .wheel-sector{stroke:#dbe4c25c;}
+.circle .wheel-mark{stroke-width:4.5;filter:drop-shadow(0 0 5px #b9ddb855);}
+.foot{align-items:center;}
+#welcomeHome{color:var(--muted);font-size:.75rem;}
+@media(max-width:55.99rem){
+ .top{margin-block-end:.75rem;}
+ .workspace-switch{background:linear-gradient(153deg,#344d3a,#17271e 76%);border-color:#9bb99b52;box-shadow:inset 0 1px #edf5db20,0 8px 18px #060e0980;}
+ .workspace-tabs button[aria-pressed="true"]{background:radial-gradient(ellipse 100% 70% at 45% 108%,#689b5c,transparent),linear-gradient(145deg,#405f43,#243e2c),#243e2c;box-shadow:inset 0 0 8px #d2eeb13b,0 0 8px #9dc58c25;}
+}
+@media(max-height:30rem){.welcome-line{margin-block:1rem;}.welcome-palette{margin-block-end:1rem;}.welcome-content .welcome-mark{inline-size:4.5rem;}}

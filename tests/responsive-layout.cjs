@@ -72,6 +72,9 @@ async function checkSafeAreas(browser){
    assert.ok(await page.locator('#welcomeEnter').isVisible());
    assert.ok((await page.locator('#welcomeEnter').boundingBox()).height>=48);
    await overflow(page,'Welcome '+width);
+   assert.equal(await page.locator('meta[name="cinematico-design"]').getAttribute('content'),'senda.2');
+   assert.equal(await page.locator('#studioShell').isVisible(),false,'Cover is the real entry page');
+   assert.equal(await page.locator('.welcome-palette span').count(),5);
    await capture(page,`${width}x${height}-text${fontScale}-portada`);
    await page.locator('#welcomeEnter').click();
    const gutter=await page.locator('.shell').evaluate(el=>parseFloat(getComputedStyle(el).paddingLeft));
@@ -124,6 +127,9 @@ async function checkSafeAreas(browser){
     const target=await tab.boundingBox();
     assert.ok(Math.min(target.width,target.height)>=48,'Workspace navigation keeps a 48px target');
    }
+   // Entering from the cover can leave the pointer over the primary action.
+   // Measure the resting color, not the intentional hover feedback.
+   await page.mouse.move(0,0);
    assert.equal(await page.locator('#simpleExplore').evaluate(el=>getComputedStyle(el).backgroundColor),'rgb(185, 221, 184)','Sage primary action');
    const color=(selector,property='color')=>page.locator(selector).first().evaluate((el,key)=>getComputedStyle(el)[key],property);
    assert.equal(await color('#simpleIntentTitle'),'rgb(241, 242, 236)','Intent title uses ivory');
