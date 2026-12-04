@@ -1,0 +1,335 @@
+{
+  "base": "4ca3d16",
+  "experiment": "Remove literal repeat reward +3 only for Göransson; in-memory variant, not production",
+  "contexts": [
+    {
+      "material": "C F Dm G7",
+      "mood": "calma",
+      "baseline": {
+        "repeated": 2,
+        "stationary": 0,
+        "exactZimmer": 0,
+        "nearZimmer": 0,
+        "unique": 3,
+        "paths": [
+          [
+            "G7",
+            "G",
+            "Cadd9"
+          ],
+          [
+            "C",
+            "Csus4",
+            "Csus4"
+          ],
+          [
+            "Cm",
+            "C",
+            "C"
+          ]
+        ]
+      },
+      "variant": {
+        "repeated": 1,
+        "stationary": 0,
+        "exactZimmer": 0,
+        "nearZimmer": 1,
+        "unique": 3,
+        "paths": [
+          [
+            "G7",
+            "G",
+            "Cadd9"
+          ],
+          [
+            "G",
+            "G7",
+            "Cmaj7"
+          ],
+          [
+            "Cm",
+            "C",
+            "C"
+          ]
+        ]
+      }
+    },
+    {
+      "material": "Am F C G",
+      "mood": "tension",
+      "baseline": {
+        "repeated": 3,
+        "stationary": 2,
+        "exactZimmer": 1,
+        "nearZimmer": 2,
+        "unique": 3,
+        "paths": [
+          [
+            "G",
+            "G7",
+            "G7"
+          ],
+          [
+            "Gm",
+            "Gsus4",
+            "Gsus4"
+          ],
+          [
+            "Gsus4",
+            "Csus4",
+            "Csus4"
+          ]
+        ]
+      },
+      "variant": {
+        "repeated": 0,
+        "stationary": 2,
+        "exactZimmer": 0,
+        "nearZimmer": 2,
+        "unique": 3,
+        "paths": [
+          [
+            "G",
+            "G7",
+            "Gsus4"
+          ],
+          [
+            "Gm",
+            "G",
+            "G7"
+          ],
+          [
+            "Gdim",
+            "Gsus4",
+            "Csus4"
+          ]
+        ]
+      }
+    },
+    {
+      "material": "Ebm Gb Abm/Bb Db7",
+      "mood": "epica",
+      "baseline": {
+        "repeated": 3,
+        "stationary": 2,
+        "exactZimmer": 0,
+        "nearZimmer": 0,
+        "unique": 3,
+        "paths": [
+          [
+            "Db7",
+            "Db",
+            "Db"
+          ],
+          [
+            "Gbm",
+            "Gb",
+            "Gb"
+          ],
+          [
+            "Dbmaj7",
+            "Db7",
+            "Db7"
+          ]
+        ]
+      },
+      "variant": {
+        "repeated": 0,
+        "stationary": 1,
+        "exactZimmer": 0,
+        "nearZimmer": 0,
+        "unique": 3,
+        "paths": [
+          [
+            "Db7",
+            "Db",
+            "Dbsus4"
+          ],
+          [
+            "Gbm",
+            "Gb",
+            "Gbsus4"
+          ],
+          [
+            "Gbm7",
+            "Gbm",
+            "Gb"
+          ]
+        ]
+      }
+    },
+    {
+      "material": "Dm G Dm C",
+      "mood": "nostalgia",
+      "baseline": {
+        "repeated": 2,
+        "stationary": 3,
+        "exactZimmer": 0,
+        "nearZimmer": 0,
+        "unique": 3,
+        "paths": [
+          [
+            "C",
+            "C7",
+            "Cmaj7"
+          ],
+          [
+            "Cm",
+            "C",
+            "C"
+          ],
+          [
+            "Csus4",
+            "Csus4",
+            "Cadd9"
+          ]
+        ]
+      },
+      "variant": {
+        "repeated": 1,
+        "stationary": 3,
+        "exactZimmer": 0,
+        "nearZimmer": 0,
+        "unique": 3,
+        "paths": [
+          [
+            "C",
+            "C7",
+            "Cmaj7"
+          ],
+          [
+            "Cm",
+            "C",
+            "Cadd9"
+          ],
+          [
+            "Csus4",
+            "Csus4",
+            "C"
+          ]
+        ]
+      }
+    },
+    {
+      "material": "Cmaj9/E Fmaj7 G7 C",
+      "mood": "esperanza",
+      "baseline": {
+        "repeated": 2,
+        "stationary": 3,
+        "exactZimmer": 0,
+        "nearZimmer": 1,
+        "unique": 3,
+        "paths": [
+          [
+            "C",
+            "C7",
+            "Cmaj7"
+          ],
+          [
+            "Cm",
+            "C",
+            "C"
+          ],
+          [
+            "C7",
+            "Cadd9",
+            "Cadd9"
+          ]
+        ]
+      },
+      "variant": {
+        "repeated": 0,
+        "stationary": 3,
+        "exactZimmer": 1,
+        "nearZimmer": 1,
+        "unique": 3,
+        "paths": [
+          [
+            "C",
+            "C7",
+            "Cmaj7"
+          ],
+          [
+            "Cm",
+            "C",
+            "Cadd9"
+          ],
+          [
+            "Cm7",
+            "Cm",
+            "C"
+          ]
+        ]
+      }
+    },
+    {
+      "material": "F#m/C# D/C# Bm/C# C#7",
+      "mood": "tension",
+      "baseline": {
+        "repeated": 3,
+        "stationary": 2,
+        "exactZimmer": 0,
+        "nearZimmer": 1,
+        "unique": 3,
+        "paths": [
+          [
+            "C#7",
+            "C#sus4",
+            "C#sus4"
+          ],
+          [
+            "C#",
+            "C#7",
+            "C#7"
+          ],
+          [
+            "D/C#",
+            "D/C#",
+            "D7"
+          ]
+        ]
+      },
+      "variant": {
+        "repeated": 0,
+        "stationary": 2,
+        "exactZimmer": 1,
+        "nearZimmer": 1,
+        "unique": 3,
+        "paths": [
+          [
+            "C#7",
+            "C#",
+            "C#sus4"
+          ],
+          [
+            "C#",
+            "C#m",
+            "C#7"
+          ],
+          [
+            "D/C#",
+            "D",
+            "D7"
+          ]
+        ]
+      }
+    }
+  ],
+  "totals": {
+    "baseline": {
+      "repeated": 15,
+      "stationary": 12,
+      "exactZimmer": 1,
+      "nearZimmer": 4,
+      "unique": 18
+    },
+    "variant": {
+      "repeated": 2,
+      "stationary": 11,
+      "exactZimmer": 2,
+      "nearZimmer": 5,
+      "unique": 18
+    }
+  },
+  "limit": "Small exploratory sample; some contexts overlap previous research; not an independent holdout; no human listening, no global profile comparison."
+}

@@ -1,0 +1,621 @@
+{
+  "pools": 72,
+  "contexts": 48,
+  "routes": 144,
+  "parallel": 12,
+  "pedal": 18,
+  "legacyTotal": 18,
+  "legacyCompatible": 12,
+  "legacyRootReturns": 3,
+  "legacyBoth": 3,
+  "modalBoth": 18,
+  "negatives": [
+    {
+      "source": "C G",
+      "status": "insufficient"
+    },
+    {
+      "source": "C Dm G7 C",
+      "status": "insufficient"
+    },
+    {
+      "source": "Dm G Dm G",
+      "status": "ambiguous"
+    },
+    {
+      "source": "Bdim C Bdim C",
+      "status": "insufficient"
+    }
+  ],
+  "examples": [
+    {
+      "source": "D G D G",
+      "mode": "ionian",
+      "target": "lydian",
+      "legacy": [
+        [
+          "Em7",
+          "Cmaj7",
+          "Gadd9"
+        ],
+        [
+          "Cmaj7",
+          "Am7",
+          "Cmaj7"
+        ],
+        [
+          "Em7",
+          "Cmaj7",
+          "Em7"
+        ]
+      ],
+      "continuity": [
+        [
+          "Em7",
+          "G",
+          "D"
+        ],
+        [
+          "A7",
+          "F♯m",
+          "D"
+        ],
+        [
+          "Gmaj7",
+          "Bm",
+          "D"
+        ]
+      ],
+      "parallel": [
+        {
+          "kind": "borrow",
+          "chords": [
+            "Bm",
+            "Amaj7",
+            "D"
+          ],
+          "altered": [
+            8
+          ]
+        },
+        {
+          "kind": "transition",
+          "chords": [
+            "G♯dim",
+            "E7",
+            "D"
+          ],
+          "altered": [
+            8
+          ]
+        }
+      ],
+      "pedal": [
+        [
+          "Em7/D",
+          "G/D",
+          "D"
+        ],
+        [
+          "Bm/D",
+          "Gmaj7/D",
+          "D"
+        ],
+        [
+          "A7/D",
+          "F♯m/D",
+          "D"
+        ]
+      ]
+    },
+    {
+      "source": "Gm C Gm C",
+      "mode": "dorian",
+      "target": "aeolian",
+      "legacy": [
+        [
+          "Am7",
+          "Bbmaj7",
+          "Fmaj7"
+        ],
+        [
+          "Bbmaj7",
+          "Gm7",
+          "Bbmaj7"
+        ],
+        [
+          "Dm7",
+          "Bbmaj7",
+          "Dm7"
+        ]
+      ],
+      "continuity": [
+        [
+          "Am7",
+          "C",
+          "Gm"
+        ],
+        [
+          "C7",
+          "B♭",
+          "Gm"
+        ],
+        [
+          "C7",
+          "Edim",
+          "Gm"
+        ]
+      ],
+      "parallel": [
+        {
+          "kind": "borrow",
+          "chords": [
+            "Gm",
+            "E♭maj7",
+            "Gm"
+          ],
+          "altered": [
+            3
+          ]
+        },
+        {
+          "kind": "transition",
+          "chords": [
+            "Cm",
+            "E♭",
+            "Gm"
+          ],
+          "altered": [
+            3
+          ]
+        }
+      ],
+      "pedal": [
+        [
+          "Am7/G",
+          "C/G",
+          "Gm"
+        ],
+        [
+          "Edim/G",
+          "C7/G",
+          "Gm"
+        ],
+        [
+          "C7/G",
+          "Edim/G",
+          "Gm"
+        ]
+      ]
+    },
+    {
+      "source": "Em F Em F",
+      "mode": "phrygian",
+      "target": "dorian",
+      "legacy": [
+        [
+          "Dm7",
+          "Bbmaj7",
+          "Fadd9"
+        ],
+        [
+          "Bbmaj7",
+          "Gm7",
+          "Bbmaj7"
+        ],
+        [
+          "Dm7",
+          "Bbmaj7",
+          "Dm7"
+        ]
+      ],
+      "continuity": [
+        [
+          "Dm7",
+          "F",
+          "Em"
+        ],
+        [
+          "Am",
+          "Fmaj7",
+          "Em"
+        ],
+        [
+          "Fmaj7",
+          "C",
+          "Em"
+        ]
+      ],
+      "parallel": [
+        {
+          "kind": "borrow",
+          "chords": [
+            "Em",
+            "C♯m7b5",
+            "Em"
+          ],
+          "altered": [
+            1
+          ]
+        },
+        {
+          "kind": "transition",
+          "chords": [
+            "F♯m",
+            "A7",
+            "Em"
+          ],
+          "altered": [
+            6,
+            1
+          ]
+        }
+      ],
+      "pedal": [
+        [
+          "Am/E",
+          "Fmaj7/E",
+          "Em"
+        ],
+        [
+          "Dm7/E",
+          "F/E",
+          "Em"
+        ],
+        [
+          "Fmaj7/E",
+          "C/E",
+          "Em"
+        ]
+      ]
+    },
+    {
+      "source": "F G F G",
+      "mode": "lydian",
+      "target": "ionian",
+      "legacy": [
+        [
+          "Am7",
+          "Fmaj7",
+          "Cadd9"
+        ],
+        [
+          "Fmaj7",
+          "Dm7",
+          "Fmaj7"
+        ],
+        [
+          "Am7",
+          "Fmaj7",
+          "Am7"
+        ]
+      ],
+      "continuity": [
+        [
+          "Em7",
+          "G7",
+          "F"
+        ],
+        [
+          "G7",
+          "Dm",
+          "F"
+        ],
+        [
+          "G7",
+          "Am",
+          "F"
+        ]
+      ],
+      "parallel": [
+        {
+          "kind": "borrow",
+          "chords": [
+            "Dm",
+            "B♭maj7",
+            "F"
+          ],
+          "altered": [
+            10
+          ]
+        },
+        {
+          "kind": "transition",
+          "chords": [
+            "Gm",
+            "C7",
+            "F"
+          ],
+          "altered": [
+            10
+          ]
+        }
+      ],
+      "pedal": [
+        [
+          "Em7/F",
+          "G7/F",
+          "F"
+        ],
+        [
+          "G7/F",
+          "Dm/F",
+          "F"
+        ],
+        [
+          "Em/F",
+          "Am/F",
+          "F"
+        ]
+      ]
+    },
+    {
+      "source": "A G D A",
+      "mode": "mixolydian",
+      "target": "ionian",
+      "legacy": [
+        [
+          "Bm7",
+          "Gmaj7",
+          "Dadd9"
+        ],
+        [
+          "Gmaj7",
+          "Em7",
+          "Gmaj7"
+        ],
+        [
+          "Bm7",
+          "Gmaj7",
+          "Bm7"
+        ]
+      ],
+      "continuity": [
+        [
+          "Em7",
+          "G",
+          "A"
+        ],
+        [
+          "G",
+          "Em7",
+          "A"
+        ],
+        [
+          "F♯m",
+          "Gmaj7",
+          "A"
+        ]
+      ],
+      "parallel": [
+        {
+          "kind": "borrow",
+          "chords": [
+            "F♯m7",
+            "C♯m",
+            "A"
+          ],
+          "altered": [
+            8
+          ]
+        },
+        {
+          "kind": "transition",
+          "chords": [
+            "C♯m",
+            "E7",
+            "A"
+          ],
+          "altered": [
+            8
+          ]
+        }
+      ],
+      "pedal": [
+        [
+          "Em7/A",
+          "G/A",
+          "A"
+        ],
+        [
+          "G/A",
+          "Em7/A",
+          "A"
+        ],
+        [
+          "C♯dim/A",
+          "F♯m7/A",
+          "A"
+        ]
+      ]
+    },
+    {
+      "source": "Cm Ab Fm Cm",
+      "mode": "aeolian",
+      "target": "dorian",
+      "legacy": [
+        [
+          "Abmaj7",
+          "Fm7",
+          "Cmadd9"
+        ],
+        [
+          "Abmaj7",
+          "Fm7",
+          "Eb"
+        ],
+        [
+          "Fm7",
+          "Eb",
+          "Cmadd9"
+        ]
+      ],
+      "continuity": [
+        [
+          "Fm7",
+          "A♭",
+          "Cm"
+        ],
+        [
+          "A♭",
+          "Fm7",
+          "Cm"
+        ],
+        [
+          "A♭",
+          "A♭maj7",
+          "Cm"
+        ]
+      ],
+      "parallel": [
+        {
+          "kind": "borrow",
+          "chords": [
+            "E♭",
+            "Am7b5",
+            "Cm"
+          ],
+          "altered": [
+            9
+          ]
+        },
+        {
+          "kind": "transition",
+          "chords": [
+            "F7",
+            "Adim",
+            "Cm"
+          ],
+          "altered": [
+            9
+          ]
+        }
+      ],
+      "pedal": [
+        [
+          "Fm7/C",
+          "A♭/C",
+          "Cm"
+        ],
+        [
+          "A♭/C",
+          "Fm7/C",
+          "Cm"
+        ],
+        [
+          "E♭/C",
+          "A♭maj7/C",
+          "Cm"
+        ]
+      ]
+    }
+  ],
+  "composer": [
+    {
+      "id": "williams",
+      "paths": [
+        [
+          "G",
+          "G7",
+          "C"
+        ],
+        [
+          "Dsus4",
+          "G",
+          "C"
+        ],
+        [
+          "Gm",
+          "G/D",
+          "C"
+        ]
+      ],
+      "compatible": 2
+    },
+    {
+      "id": "horner",
+      "paths": [
+        [
+          "G",
+          "Em",
+          "C"
+        ],
+        [
+          "Em",
+          "C",
+          "Am"
+        ],
+        [
+          "Bm",
+          "G",
+          "C"
+        ]
+      ],
+      "compatible": 2
+    },
+    {
+      "id": "shore",
+      "paths": [
+        [
+          "G",
+          "G7",
+          "C"
+        ],
+        [
+          "Em",
+          "G",
+          "C"
+        ],
+        [
+          "Bm",
+          "G/D",
+          "C"
+        ]
+      ],
+      "compatible": 2
+    },
+    {
+      "id": "newman",
+      "paths": [
+        [
+          "G",
+          "G7",
+          "Cadd9"
+        ],
+        [
+          "Gadd9/D",
+          "G/D",
+          "Cmaj7"
+        ],
+        [
+          "G/B",
+          "G",
+          "C"
+        ]
+      ],
+      "compatible": 3
+    },
+    {
+      "id": "zimmer",
+      "paths": [
+        [
+          "G/D",
+          "G7",
+          "C"
+        ],
+        [
+          "Gm/D",
+          "G/D",
+          "C"
+        ],
+        [
+          "Bm/D",
+          "G/D",
+          "C"
+        ]
+      ],
+      "compatible": 1
+    }
+  ],
+  "scope": "Strict selected-mode exercise vs legacy calm intent without that constraint; not equivalent objectives or auditory preference. Transposition invariants are checked, not exact ranking equivariance. No composer attribution."
+}

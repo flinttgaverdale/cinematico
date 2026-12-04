@@ -33,7 +33,7 @@ async function main(){
  try{
   const page=await browser.newPage();
   await page.goto(base,{waitUntil:'domcontentloaded'});
-  const cases=await page.evaluate(ids=>{
+  const cases=process.env.CINEMATICO_PILOT_PAIRS?JSON.parse(fs.readFileSync(process.env.CINEMATICO_PILOT_PAIRS,"utf8")).records:await page.evaluate(ids=>{
    const {parseUserProgression,contextualComposerExperiment}=CinematicoEngine;
    const chords=parseUserProgression('Am F C G').chords;
    return ids.map(id=>{
@@ -41,7 +41,8 @@ async function main(){
     return {id,procedure:experiment.id,...experiment.comparison};
    });
   },ids);
-  cases.push({id:'control',procedure:'par-idéntico',before:['C','G'],after:['C','G']});
+  if(!cases.some(c=>c.id==="control"))cases.push({id:"control",procedure:"par-idéntico",before:["C","G"],after:["C","G"]});
+  assert.equal(cases.filter(c=>c.id==="control").length,1);
   const records=[];
   for(const [index,trial] of cases.entries()){
    assert.ok(trial.before.length>=2&&trial.after.length===trial.before.length);

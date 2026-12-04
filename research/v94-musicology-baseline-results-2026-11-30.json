@@ -1,0 +1,4602 @@
+{
+  "base": "4ca3d16e46f05466f33ee29408c1fc3bfeadb614",
+  "engineBlob": "a0f350a958be01ae5d3963d87e1327b1e9ea0ae6",
+  "environment": "isolated JavaScript execution, not Node/CI or auditory validation",
+  "engine": "v94 baseline",
+  "count": 100,
+  "corpusSize": 100,
+  "alternativeCount": 246,
+  "routeCount": 300,
+  "duplicateCases": 0,
+  "voiceCases": 20,
+  "bassErrors": 0,
+  "foreignNotes": 0,
+  "voiceMissing": 0,
+  "voiceEssentialMissing": 0,
+  "failures": [],
+  "profiles": {
+    "williams": {
+      "contexts": 2,
+      "changed": 2,
+      "routes": 12,
+      "repeated": 0,
+      "stationary": 0,
+      "extended": 18
+    },
+    "herrmann": {
+      "contexts": 2,
+      "changed": 2,
+      "routes": 12,
+      "repeated": 0,
+      "stationary": 6,
+      "extended": 11
+    },
+    "zimmer": {
+      "contexts": 2,
+      "changed": 2,
+      "routes": 12,
+      "repeated": 1,
+      "stationary": 4,
+      "extended": 13
+    },
+    "giacchino": {
+      "contexts": 2,
+      "changed": 2,
+      "routes": 12,
+      "repeated": 0,
+      "stationary": 0,
+      "extended": 26
+    },
+    "elfman": {
+      "contexts": 2,
+      "changed": 2,
+      "routes": 12,
+      "repeated": 0,
+      "stationary": 0,
+      "extended": 8
+    },
+    "silvestri": {
+      "contexts": 2,
+      "changed": 2,
+      "routes": 12,
+      "repeated": 0,
+      "stationary": 0,
+      "extended": 16
+    },
+    "horner": {
+      "contexts": 2,
+      "changed": 2,
+      "routes": 12,
+      "repeated": 0,
+      "stationary": 0,
+      "extended": 0
+    },
+    "shore": {
+      "contexts": 2,
+      "changed": 2,
+      "routes": 12,
+      "repeated": 0,
+      "stationary": 0,
+      "extended": 11
+    },
+    "morricone": {
+      "contexts": 2,
+      "changed": 2,
+      "routes": 12,
+      "repeated": 0,
+      "stationary": 1,
+      "extended": 10
+    },
+    "newman": {
+      "contexts": 2,
+      "changed": 2,
+      "routes": 12,
+      "repeated": 0,
+      "stationary": 5,
+      "extended": 29
+    },
+    "goransson": {
+      "contexts": 2,
+      "changed": 2,
+      "routes": 12,
+      "repeated": 11,
+      "stationary": 6,
+      "extended": 10
+    }
+  },
+  "comparisons": 660,
+  "exact": 9,
+  "noProfileEndingIdentical": true,
+  "cases": [
+    {
+      "id": 1,
+      "split": "diagnostic",
+      "group": "tonal",
+      "source": "C Dm G7 C",
+      "mood": "esperanza",
+      "tonal": "suggestive",
+      "centers": [
+        "C mayor",
+        "F mayor",
+        "A menor natural"
+      ],
+      "routes": [
+        [
+          "Am",
+          "F",
+          "Cmaj7"
+        ],
+        [
+          "F",
+          "G",
+          "Cadd9"
+        ],
+        [
+          "Dm",
+          "F",
+          "Cadd9"
+        ]
+      ],
+      "alternatives": [
+        "Cm",
+        "Em",
+        "Am"
+      ]
+    },
+    {
+      "id": 2,
+      "split": "holdout",
+      "group": "tonal",
+      "source": "G C Am D7 G",
+      "mood": "tension",
+      "tonal": "suggestive",
+      "centers": [
+        "G mayor",
+        "C mayor",
+        "E menor natural"
+      ],
+      "routes": [
+        [
+          "E7",
+          "A7",
+          "D7"
+        ],
+        [
+          "A7",
+          "D7",
+          "Gm"
+        ],
+        [
+          "C#7",
+          "D7",
+          "Gm"
+        ]
+      ],
+      "alternatives": [
+        "Gm",
+        "Bm",
+        "Em"
+      ]
+    },
+    {
+      "id": 3,
+      "split": "diagnostic",
+      "group": "tonal",
+      "source": "D G Em A7 D",
+      "mood": "calma",
+      "tonal": "suggestive",
+      "centers": [
+        "D mayor",
+        "G mayor",
+        "B menor natural"
+      ],
+      "routes": [
+        [
+          "Bm7",
+          "Gmaj7",
+          "Dadd9"
+        ],
+        [
+          "Gmaj7",
+          "Em7",
+          "Gmaj7"
+        ],
+        [
+          "Bm7",
+          "Gmaj7",
+          "Bm7"
+        ]
+      ],
+      "alternatives": [
+        "Dm",
+        "F#m",
+        "Bm"
+      ]
+    },
+    {
+      "id": 4,
+      "split": "holdout",
+      "group": "tonal",
+      "source": "F Bb Gm C7 F",
+      "mood": "contraste",
+      "tonal": "suggestive",
+      "centers": [
+        "F mayor",
+        "Bb mayor",
+        "D menor natural"
+      ],
+      "routes": [
+        [
+          "A",
+          "Db",
+          "Ab"
+        ],
+        [
+          "Gb",
+          "Bm",
+          "Eb"
+        ],
+        [
+          "B",
+          "Dbm",
+          "Fm"
+        ]
+      ],
+      "alternatives": [
+        "Fm",
+        "Am",
+        "Dm"
+      ]
+    },
+    {
+      "id": 5,
+      "split": "diagnostic",
+      "group": "tonal",
+      "source": "Bb Eb Cm F7 Bb",
+      "mood": "melancolia",
+      "tonal": "suggestive",
+      "centers": [
+        "Bb mayor",
+        "Eb mayor",
+        "G menor natural"
+      ],
+      "routes": [
+        [
+          "Gm",
+          "F7",
+          "Bbm"
+        ],
+        [
+          "Gb",
+          "Ab",
+          "Db"
+        ],
+        [
+          "Ebm",
+          "F7",
+          "Gb"
+        ]
+      ],
+      "alternatives": [
+        "A#m",
+        "Dm",
+        "Gm"
+      ]
+    },
+    {
+      "id": 6,
+      "split": "holdout",
+      "group": "tonal",
+      "source": "E A F#m B7 E",
+      "mood": "asombro",
+      "tonal": "suggestive",
+      "centers": [
+        "E mayor",
+        "A mayor",
+        "C# menor natural"
+      ],
+      "routes": [
+        [
+          "G#",
+          "C",
+          "Eadd9"
+        ],
+        [
+          "C",
+          "G#m",
+          "C#m"
+        ],
+        [
+          "G",
+          "C",
+          "Amaj7"
+        ]
+      ],
+      "alternatives": [
+        "Em",
+        "G#m",
+        "C#m"
+      ]
+    },
+    {
+      "id": 7,
+      "split": "diagnostic",
+      "group": "tonal",
+      "source": "A D Bm E7 A",
+      "mood": "nostalgia",
+      "tonal": "suggestive",
+      "centers": [
+        "A mayor",
+        "D mayor",
+        "F# menor natural"
+      ],
+      "routes": [
+        [
+          "F#m7",
+          "Dmaj7",
+          "Amaj7"
+        ],
+        [
+          "C#m",
+          "F#m7",
+          "Dmaj7"
+        ],
+        [
+          "F#m7",
+          "Bm7",
+          "Dmaj7"
+        ]
+      ],
+      "alternatives": [
+        "Am",
+        "C#m",
+        "F#m"
+      ]
+    },
+    {
+      "id": 8,
+      "split": "holdout",
+      "group": "tonal",
+      "source": "Ab Db Bbm Eb7 Ab",
+      "mood": "epica",
+      "tonal": "suggestive",
+      "centers": [
+        "Ab mayor",
+        "Db mayor",
+        "F menor natural"
+      ],
+      "routes": [
+        [
+          "Db",
+          "Gb",
+          "Ab"
+        ],
+        [
+          "Db",
+          "Gb",
+          "Ebsus4"
+        ],
+        [
+          "E",
+          "Gb",
+          "Db"
+        ]
+      ],
+      "alternatives": [
+        "G#m",
+        "Cm",
+        "Fm"
+      ]
+    },
+    {
+      "id": 9,
+      "split": "diagnostic",
+      "group": "tonal",
+      "source": "Eb Ab Fm Bb7 Eb",
+      "mood": "ternura",
+      "tonal": "suggestive",
+      "centers": [
+        "Eb mayor",
+        "Ab mayor",
+        "C menor natural"
+      ],
+      "routes": [
+        [
+          "Cm7",
+          "Abmaj7",
+          "Ebadd9"
+        ],
+        [
+          "Cm7",
+          "Abmaj7",
+          "Cm7"
+        ],
+        [
+          "Gm7",
+          "Abmaj7",
+          "Fm7"
+        ]
+      ],
+      "alternatives": [
+        "D#m",
+        "Gm",
+        "Cm"
+      ]
+    },
+    {
+      "id": 10,
+      "split": "holdout",
+      "group": "tonal",
+      "source": "B E C#m F#7 B",
+      "mood": "oscuridad",
+      "tonal": "suggestive",
+      "centers": [
+        "B mayor",
+        "E mayor",
+        "G# menor natural"
+      ],
+      "routes": [
+        [
+          "Fm",
+          "C",
+          "Bm"
+        ],
+        [
+          "Dm",
+          "F",
+          "C"
+        ],
+        [
+          "Gm",
+          "C",
+          "Fm"
+        ]
+      ],
+      "alternatives": [
+        "Bm",
+        "D#m",
+        "G#m"
+      ]
+    },
+    {
+      "id": 11,
+      "split": "diagnostic",
+      "group": "minor",
+      "source": "Am Dm E7 Am",
+      "mood": "alegria",
+      "tonal": "suggestive",
+      "centers": [
+        "A menor natural",
+        "C mayor",
+        "D menor natural"
+      ],
+      "routes": [
+        [
+          "D",
+          "E7",
+          "A"
+        ],
+        [
+          "Bm",
+          "D",
+          "Gbm"
+        ],
+        [
+          "D",
+          "A",
+          "Esus4"
+        ]
+      ],
+      "alternatives": [
+        "A",
+        "F",
+        "C",
+        "Am7"
+      ]
+    },
+    {
+      "id": 12,
+      "split": "holdout",
+      "group": "minor",
+      "source": "Cm Fm G7 Cm",
+      "mood": "suspense",
+      "tonal": "suggestive",
+      "centers": [
+        "C menor natural",
+        "Eb mayor",
+        "F menor natural"
+      ],
+      "routes": [
+        [
+          "Dm",
+          "G7",
+          "Csus4"
+        ],
+        [
+          "Gbdim",
+          "G7",
+          "Gsus4"
+        ],
+        [
+          "Am",
+          "G7",
+          "Fm"
+        ]
+      ],
+      "alternatives": [
+        "C",
+        "G#",
+        "D#",
+        "Cm7"
+      ]
+    },
+    {
+      "id": 13,
+      "split": "diagnostic",
+      "group": "minor",
+      "source": "Dm Gm A7 Dm",
+      "mood": "inquietud",
+      "tonal": "suggestive",
+      "centers": [
+        "D menor natural",
+        "F mayor",
+        "G menor natural"
+      ],
+      "routes": [
+        [
+          "C#dim",
+          "Ebm",
+          "Dm"
+        ],
+        [
+          "Abdim",
+          "Eb",
+          "Abdim"
+        ],
+        [
+          "C#dim",
+          "Ebm",
+          "Asus4"
+        ]
+      ],
+      "alternatives": [
+        "D",
+        "A#",
+        "F",
+        "Dm7"
+      ]
+    },
+    {
+      "id": 14,
+      "split": "holdout",
+      "group": "minor",
+      "source": "Em Am B7 Em",
+      "mood": "misterio",
+      "tonal": "suggestive",
+      "centers": [
+        "E menor natural",
+        "G mayor",
+        "A menor natural"
+      ],
+      "routes": [
+        [
+          "C",
+          "Fm",
+          "A#m"
+        ],
+        [
+          "F",
+          "A#m",
+          "Cm"
+        ],
+        [
+          "A#",
+          "Fm",
+          "Cm"
+        ]
+      ],
+      "alternatives": [
+        "E",
+        "C",
+        "G",
+        "Em7"
+      ]
+    },
+    {
+      "id": 15,
+      "split": "diagnostic",
+      "group": "minor",
+      "source": "Gm Cm D7 Gm",
+      "mood": "tristeza",
+      "tonal": "suggestive",
+      "centers": [
+        "G menor natural",
+        "Bb mayor",
+        "C menor natural"
+      ],
+      "routes": [
+        [
+          "Eb",
+          "Cm",
+          "Gm"
+        ],
+        [
+          "Eb",
+          "Cm",
+          "Bb"
+        ],
+        [
+          "Bb",
+          "D7",
+          "Gm"
+        ]
+      ],
+      "alternatives": [
+        "G",
+        "D#",
+        "A#",
+        "Gm7"
+      ]
+    },
+    {
+      "id": 16,
+      "split": "holdout",
+      "group": "minor",
+      "source": "Bm Em F#7 Bm",
+      "mood": "esperanza",
+      "tonal": "suggestive",
+      "centers": [
+        "B menor natural",
+        "D mayor",
+        "E menor natural"
+      ],
+      "routes": [
+        [
+          "G#m",
+          "E",
+          "Bmaj7"
+        ],
+        [
+          "E",
+          "F#",
+          "Badd9"
+        ],
+        [
+          "C#m",
+          "E",
+          "Badd9"
+        ]
+      ],
+      "alternatives": [
+        "B",
+        "G",
+        "D",
+        "Bm7"
+      ]
+    },
+    {
+      "id": 17,
+      "split": "diagnostic",
+      "group": "minor",
+      "source": "F#m Bm C#7 F#m",
+      "mood": "tension",
+      "tonal": "suggestive",
+      "centers": [
+        "F# menor natural",
+        "A mayor",
+        "B menor natural"
+      ],
+      "routes": [
+        [
+          "G#7",
+          "C#7",
+          "F#m"
+        ],
+        [
+          "D#7",
+          "G#7",
+          "C#7"
+        ],
+        [
+          "C7",
+          "C#7",
+          "F#m"
+        ]
+      ],
+      "alternatives": [
+        "F#",
+        "D",
+        "A",
+        "F#m7"
+      ]
+    },
+    {
+      "id": 18,
+      "split": "holdout",
+      "group": "minor",
+      "source": "C#m F#m G#7 C#m",
+      "mood": "calma",
+      "tonal": "suggestive",
+      "centers": [
+        "C# menor natural",
+        "E mayor",
+        "F# menor natural"
+      ],
+      "routes": [
+        [
+          "Amaj7",
+          "F#m7",
+          "C#madd9"
+        ],
+        [
+          "Amaj7",
+          "F#m7",
+          "E"
+        ],
+        [
+          "F#m7",
+          "E",
+          "C#madd9"
+        ]
+      ],
+      "alternatives": [
+        "C#",
+        "A",
+        "E",
+        "C#m7"
+      ]
+    },
+    {
+      "id": 19,
+      "split": "diagnostic",
+      "group": "minor",
+      "source": "Fm Bbm C7 Fm",
+      "mood": "contraste",
+      "tonal": "suggestive",
+      "centers": [
+        "F menor natural",
+        "Ab mayor",
+        "Bb menor natural"
+      ],
+      "routes": [
+        [
+          "A",
+          "Db",
+          "Ab"
+        ],
+        [
+          "Gb",
+          "Bm",
+          "Eb"
+        ],
+        [
+          "B",
+          "Dbm",
+          "F"
+        ]
+      ],
+      "alternatives": [
+        "F",
+        "C#",
+        "G#",
+        "Fm7"
+      ]
+    },
+    {
+      "id": 20,
+      "split": "holdout",
+      "group": "minor",
+      "source": "Bbm Ebm F7 Bbm",
+      "mood": "melancolia",
+      "tonal": "suggestive",
+      "centers": [
+        "Bb menor natural",
+        "Db mayor",
+        "Eb menor natural"
+      ],
+      "routes": [
+        [
+          "Ebm",
+          "F7",
+          "Bbm"
+        ],
+        [
+          "Gb",
+          "Ab",
+          "Db"
+        ],
+        [
+          "Ebm",
+          "F7",
+          "Gb"
+        ]
+      ],
+      "alternatives": [
+        "A#",
+        "F#",
+        "C#",
+        "A#m7"
+      ]
+    },
+    {
+      "id": 21,
+      "split": "diagnostic",
+      "group": "modal",
+      "source": "Dm G Dm G",
+      "mood": "asombro",
+      "tonal": "ambiguous",
+      "centers": [
+        "C mayor",
+        "A menor natural",
+        "G mayor"
+      ],
+      "routes": [
+        [
+          "Eb",
+          "Ab",
+          "Fmaj7"
+        ],
+        [
+          "Ab",
+          "Em",
+          "Am"
+        ],
+        [
+          "E",
+          "Ab",
+          "Cadd9"
+        ]
+      ],
+      "alternatives": [
+        "Gm",
+        "Bm",
+        "Em"
+      ]
+    },
+    {
+      "id": 22,
+      "split": "holdout",
+      "group": "modal",
+      "source": "Em A Em D",
+      "mood": "nostalgia",
+      "tonal": "ambiguous",
+      "centers": [
+        "D mayor",
+        "B menor natural",
+        "G mayor"
+      ],
+      "routes": [
+        [
+          "Bm7",
+          "Gmaj7",
+          "Dmaj7"
+        ],
+        [
+          "F#m",
+          "Bm7",
+          "Gmaj7"
+        ],
+        [
+          "Bm7",
+          "Em7",
+          "Gmaj7"
+        ]
+      ],
+      "alternatives": [
+        "Dm",
+        "F#m",
+        "Bm"
+      ]
+    },
+    {
+      "id": 23,
+      "split": "diagnostic",
+      "group": "modal",
+      "source": "Am D Am G",
+      "mood": "epica",
+      "tonal": "ambiguous",
+      "centers": [
+        "G mayor",
+        "E menor natural",
+        "C mayor"
+      ],
+      "routes": [
+        [
+          "C",
+          "F",
+          "G"
+        ],
+        [
+          "C",
+          "F",
+          "Dsus4"
+        ],
+        [
+          "D#",
+          "F",
+          "C"
+        ]
+      ],
+      "alternatives": [
+        "Gm",
+        "Bm",
+        "Em"
+      ]
+    },
+    {
+      "id": 24,
+      "split": "holdout",
+      "group": "modal",
+      "source": "C D C D",
+      "mood": "ternura",
+      "tonal": "ambiguous",
+      "centers": [
+        "G mayor",
+        "E menor natural",
+        "D menor natural"
+      ],
+      "routes": [
+        [
+          "Em7",
+          "Cmaj7",
+          "Gadd9"
+        ],
+        [
+          "Bm7",
+          "Cmaj7",
+          "Am7"
+        ],
+        [
+          "Em7",
+          "Cmaj7",
+          "Em7"
+        ]
+      ],
+      "alternatives": [
+        "Dm",
+        "F#m",
+        "Bm"
+      ]
+    },
+    {
+      "id": 25,
+      "split": "diagnostic",
+      "group": "modal",
+      "source": "F G F G",
+      "mood": "oscuridad",
+      "tonal": "ambiguous",
+      "centers": [
+        "C mayor",
+        "A menor natural",
+        "G menor natural"
+      ],
+      "routes": [
+        [
+          "Abm",
+          "Db",
+          "Cm"
+        ],
+        [
+          "Ebm",
+          "Gb",
+          "Db"
+        ],
+        [
+          "Abm",
+          "Db",
+          "Gbm"
+        ]
+      ],
+      "alternatives": [
+        "Gm",
+        "Bm",
+        "Em"
+      ]
+    },
+    {
+      "id": 26,
+      "split": "holdout",
+      "group": "modal",
+      "source": "G F G F",
+      "mood": "alegria",
+      "tonal": "ambiguous",
+      "centers": [
+        "C mayor",
+        "A menor natural",
+        "F mayor"
+      ],
+      "routes": [
+        [
+          "Bb",
+          "C7",
+          "F"
+        ],
+        [
+          "Bb",
+          "F",
+          "Csus4"
+        ],
+        [
+          "Gm",
+          "C7",
+          "F"
+        ]
+      ],
+      "alternatives": [
+        "Fm",
+        "Am",
+        "Dm"
+      ]
+    },
+    {
+      "id": 27,
+      "split": "diagnostic",
+      "group": "modal",
+      "source": "D C G D",
+      "mood": "suspense",
+      "tonal": "ambiguous",
+      "centers": [
+        "G mayor",
+        "D mayor",
+        "E menor natural"
+      ],
+      "routes": [
+        [
+          "Am",
+          "D7",
+          "Gsus4"
+        ],
+        [
+          "C#dim",
+          "D7",
+          "Dsus4"
+        ],
+        [
+          "Em",
+          "D7",
+          "Cm"
+        ]
+      ],
+      "alternatives": [
+        "Dm",
+        "F#m",
+        "Bm"
+      ]
+    },
+    {
+      "id": 28,
+      "split": "holdout",
+      "group": "modal",
+      "source": "E D A E",
+      "mood": "inquietud",
+      "tonal": "ambiguous",
+      "centers": [
+        "A mayor",
+        "E mayor",
+        "F# menor natural"
+      ],
+      "routes": [
+        [
+          "G#dim",
+          "A#m",
+          "Am"
+        ],
+        [
+          "D#dim",
+          "A#",
+          "D#dim"
+        ],
+        [
+          "G#dim",
+          "A#m",
+          "Esus4"
+        ]
+      ],
+      "alternatives": [
+        "Em",
+        "G#m",
+        "C#m"
+      ]
+    },
+    {
+      "id": 29,
+      "split": "diagnostic",
+      "group": "modal",
+      "source": "Am Bb Am Bb",
+      "mood": "misterio",
+      "tonal": "ambiguous",
+      "centers": [
+        "D menor natural",
+        "F mayor",
+        "Bb mayor"
+      ],
+      "routes": [
+        [
+          "Gb",
+          "Bm",
+          "Em"
+        ],
+        [
+          "B",
+          "Em",
+          "Gbm"
+        ],
+        [
+          "E",
+          "Bm",
+          "Gbm"
+        ]
+      ],
+      "alternatives": [
+        "A#m",
+        "Dm",
+        "Gm"
+      ]
+    },
+    {
+      "id": 30,
+      "split": "holdout",
+      "group": "modal",
+      "source": "Em F Em F",
+      "mood": "tristeza",
+      "tonal": "ambiguous",
+      "centers": [
+        "C mayor",
+        "A menor natural",
+        "F mayor"
+      ],
+      "routes": [
+        [
+          "Db",
+          "Bbm",
+          "Fm"
+        ],
+        [
+          "Eb",
+          "Bbm",
+          "C7"
+        ],
+        [
+          "Db",
+          "Bbm",
+          "Ab"
+        ]
+      ],
+      "alternatives": [
+        "Fm",
+        "Am",
+        "Dm"
+      ]
+    },
+    {
+      "id": 31,
+      "split": "diagnostic",
+      "group": "ambiguous",
+      "source": "Am F C G",
+      "mood": "esperanza",
+      "tonal": "suggestive",
+      "centers": [
+        "C mayor",
+        "G mayor",
+        "A menor natural"
+      ],
+      "routes": [
+        [
+          "Dm",
+          "F",
+          "Cadd9"
+        ],
+        [
+          "Am",
+          "F",
+          "Cmaj7"
+        ],
+        [
+          "F",
+          "G",
+          "Cadd9"
+        ]
+      ],
+      "alternatives": [
+        "Gm",
+        "Bm",
+        "Em"
+      ]
+    },
+    {
+      "id": 32,
+      "split": "holdout",
+      "group": "ambiguous",
+      "source": "C Am F G",
+      "mood": "tension",
+      "tonal": "suggestive",
+      "centers": [
+        "C mayor",
+        "A menor natural",
+        "F mayor"
+      ],
+      "routes": [
+        [
+          "A7",
+          "D7",
+          "G7"
+        ],
+        [
+          "D7",
+          "G7",
+          "Cm"
+        ],
+        [
+          "Gb7",
+          "G7",
+          "Cm"
+        ]
+      ],
+      "alternatives": [
+        "Gm",
+        "Bm",
+        "Em"
+      ]
+    },
+    {
+      "id": 33,
+      "split": "diagnostic",
+      "group": "ambiguous",
+      "source": "C G Am F",
+      "mood": "calma",
+      "tonal": "ambiguous",
+      "centers": [
+        "C mayor",
+        "A menor natural",
+        "F mayor"
+      ],
+      "routes": [
+        [
+          "Am7",
+          "Fmaj7",
+          "Cadd9"
+        ],
+        [
+          "Fmaj7",
+          "Dm7",
+          "Fmaj7"
+        ],
+        [
+          "Am7",
+          "Fmaj7",
+          "Am7"
+        ]
+      ],
+      "alternatives": [
+        "Fm",
+        "Am",
+        "Dm"
+      ]
+    },
+    {
+      "id": 34,
+      "split": "holdout",
+      "group": "ambiguous",
+      "source": "F Am C G",
+      "mood": "contraste",
+      "tonal": "ambiguous",
+      "centers": [
+        "C mayor",
+        "G mayor",
+        "A menor natural"
+      ],
+      "routes": [
+        [
+          "E",
+          "Ab",
+          "Eb"
+        ],
+        [
+          "Gb",
+          "Abm",
+          "Cm"
+        ],
+        [
+          "Db",
+          "Gbm",
+          "Bb"
+        ]
+      ],
+      "alternatives": [
+        "Gm",
+        "Bm",
+        "Em"
+      ]
+    },
+    {
+      "id": 35,
+      "split": "diagnostic",
+      "group": "ambiguous",
+      "source": "Em C G D",
+      "mood": "melancolia",
+      "tonal": "suggestive",
+      "centers": [
+        "G mayor",
+        "D mayor",
+        "E menor natural"
+      ],
+      "routes": [
+        [
+          "Adim",
+          "D7",
+          "Gm"
+        ],
+        [
+          "Cm",
+          "D7",
+          "D#"
+        ],
+        [
+          "Cm",
+          "D7",
+          "Gm"
+        ]
+      ],
+      "alternatives": [
+        "Dm",
+        "F#m",
+        "Bm"
+      ]
+    },
+    {
+      "id": 36,
+      "split": "holdout",
+      "group": "ambiguous",
+      "source": "D Bm G A",
+      "mood": "asombro",
+      "tonal": "suggestive",
+      "centers": [
+        "D mayor",
+        "B menor natural",
+        "G mayor"
+      ],
+      "routes": [
+        [
+          "F",
+          "A#",
+          "Gmaj7"
+        ],
+        [
+          "A#",
+          "F#m",
+          "Bm"
+        ],
+        [
+          "F#",
+          "A#",
+          "Dadd9"
+        ]
+      ],
+      "alternatives": [
+        "Am",
+        "C#m",
+        "F#m"
+      ]
+    },
+    {
+      "id": 37,
+      "split": "diagnostic",
+      "group": "ambiguous",
+      "source": "C G",
+      "mood": "nostalgia",
+      "tonal": "insufficient",
+      "centers": [
+        "G mayor",
+        "C mayor",
+        "E menor natural"
+      ],
+      "routes": [
+        [
+          "Em7",
+          "Cmaj7",
+          "Gmaj7"
+        ],
+        [
+          "Bm",
+          "Em7",
+          "Cmaj7"
+        ],
+        [
+          "Em7",
+          "Am7",
+          "Cmaj7"
+        ]
+      ],
+      "alternatives": [
+        "Gm",
+        "Bm",
+        "Em"
+      ]
+    },
+    {
+      "id": 38,
+      "split": "holdout",
+      "group": "ambiguous",
+      "source": "Am F",
+      "mood": "epica",
+      "tonal": "insufficient",
+      "centers": [
+        "F mayor",
+        "A menor natural",
+        "C mayor"
+      ],
+      "routes": [
+        [
+          "Bb",
+          "Eb",
+          "F"
+        ],
+        [
+          "Db",
+          "Eb",
+          "Bb"
+        ],
+        [
+          "Bb",
+          "Eb",
+          "Csus4"
+        ]
+      ],
+      "alternatives": [
+        "Fm",
+        "Am",
+        "Dm"
+      ]
+    },
+    {
+      "id": 39,
+      "split": "diagnostic",
+      "group": "ambiguous",
+      "source": "Csus2 Fsus2",
+      "mood": "ternura",
+      "tonal": "insufficient",
+      "centers": [
+        "F mayor",
+        "C mayor",
+        "C menor natural"
+      ],
+      "routes": [
+        [
+          "Dm7",
+          "Bbmaj7",
+          "Fadd9"
+        ],
+        [
+          "Am7",
+          "Bbmaj7",
+          "Gm7"
+        ],
+        [
+          "Dm7",
+          "Bbmaj7",
+          "Dm7"
+        ]
+      ],
+      "alternatives": []
+    },
+    {
+      "id": 40,
+      "split": "holdout",
+      "group": "ambiguous",
+      "source": "C5 G5",
+      "mood": "oscuridad",
+      "tonal": "insufficient",
+      "centers": [
+        "G mayor",
+        "G menor natural",
+        "C mayor"
+      ],
+      "routes": [
+        [
+          "C#m",
+          "G#",
+          "Gm"
+        ],
+        [
+          "A#m",
+          "C#",
+          "G#"
+        ],
+        [
+          "D#m",
+          "G#",
+          "C#m"
+        ]
+      ],
+      "alternatives": []
+    },
+    {
+      "id": 41,
+      "split": "diagnostic",
+      "group": "mixture",
+      "source": "C F Fm C",
+      "mood": "alegria",
+      "tonal": "suggestive",
+      "centers": [
+        "F mayor",
+        "F menor natural",
+        "C mayor"
+      ],
+      "routes": [
+        [
+          "Gm",
+          "C7",
+          "F"
+        ],
+        [
+          "Bb",
+          "C7",
+          "F"
+        ],
+        [
+          "Dm",
+          "C7",
+          "F"
+        ]
+      ],
+      "alternatives": [
+        "Cm",
+        "Em",
+        "Am"
+      ]
+    },
+    {
+      "id": 42,
+      "split": "holdout",
+      "group": "mixture",
+      "source": "G C Cm G",
+      "mood": "suspense",
+      "tonal": "suggestive",
+      "centers": [
+        "C mayor",
+        "C menor natural",
+        "G mayor"
+      ],
+      "routes": [
+        [
+          "Dm",
+          "G7",
+          "Csus4"
+        ],
+        [
+          "Gbdim",
+          "G7",
+          "Gsus4"
+        ],
+        [
+          "Am",
+          "G7",
+          "Fm"
+        ]
+      ],
+      "alternatives": [
+        "Gm",
+        "Bm",
+        "Em"
+      ]
+    },
+    {
+      "id": 43,
+      "split": "diagnostic",
+      "group": "mixture",
+      "source": "D G Gm D",
+      "mood": "inquietud",
+      "tonal": "suggestive",
+      "centers": [
+        "G mayor",
+        "G menor natural",
+        "D mayor"
+      ],
+      "routes": [
+        [
+          "F#dim",
+          "G#m",
+          "Gm"
+        ],
+        [
+          "C#dim",
+          "G#",
+          "C#dim"
+        ],
+        [
+          "F#dim",
+          "G#m",
+          "Dsus4"
+        ]
+      ],
+      "alternatives": [
+        "Dm",
+        "F#m",
+        "Bm"
+      ]
+    },
+    {
+      "id": 44,
+      "split": "holdout",
+      "group": "mixture",
+      "source": "A D Dm A",
+      "mood": "misterio",
+      "tonal": "suggestive",
+      "centers": [
+        "D mayor",
+        "D menor natural",
+        "A mayor"
+      ],
+      "routes": [
+        [
+          "A#",
+          "D#m",
+          "G#m"
+        ],
+        [
+          "D#",
+          "G#m",
+          "A#m"
+        ],
+        [
+          "G#",
+          "D#m",
+          "A#m"
+        ]
+      ],
+      "alternatives": [
+        "Am",
+        "C#m",
+        "F#m"
+      ]
+    },
+    {
+      "id": 45,
+      "split": "diagnostic",
+      "group": "mixture",
+      "source": "E A Am E",
+      "mood": "tristeza",
+      "tonal": "suggestive",
+      "centers": [
+        "A mayor",
+        "A menor natural",
+        "E mayor"
+      ],
+      "routes": [
+        [
+          "C",
+          "E7",
+          "Am"
+        ],
+        [
+          "G",
+          "Dm",
+          "E7"
+        ],
+        [
+          "F",
+          "Dm",
+          "C"
+        ]
+      ],
+      "alternatives": [
+        "Em",
+        "G#m",
+        "C#m"
+      ]
+    },
+    {
+      "id": 46,
+      "split": "holdout",
+      "group": "mixture",
+      "source": "C Ab Bb C",
+      "mood": "esperanza",
+      "tonal": "ambiguous",
+      "centers": [
+        "C menor natural",
+        "F mayor",
+        "Eb mayor"
+      ],
+      "routes": [
+        [
+          "F",
+          "G",
+          "Cadd9"
+        ],
+        [
+          "Am",
+          "F",
+          "Cmaj7"
+        ],
+        [
+          "Dm",
+          "F",
+          "Cadd9"
+        ]
+      ],
+      "alternatives": [
+        "Cm",
+        "Em",
+        "Am"
+      ]
+    },
+    {
+      "id": 47,
+      "split": "diagnostic",
+      "group": "mixture",
+      "source": "G Eb F G",
+      "mood": "tension",
+      "tonal": "ambiguous",
+      "centers": [
+        "G menor natural",
+        "C mayor",
+        "Bb mayor"
+      ],
+      "routes": [
+        [
+          "A7",
+          "D7",
+          "Gm"
+        ],
+        [
+          "E7",
+          "A7",
+          "D7"
+        ],
+        [
+          "C#7",
+          "D7",
+          "Gm"
+        ]
+      ],
+      "alternatives": [
+        "Gm",
+        "Bm",
+        "Em"
+      ]
+    },
+    {
+      "id": 48,
+      "split": "holdout",
+      "group": "mixture",
+      "source": "D Bb C D",
+      "mood": "calma",
+      "tonal": "ambiguous",
+      "centers": [
+        "D menor natural",
+        "G mayor",
+        "F mayor"
+      ],
+      "routes": [
+        [
+          "Gmaj7",
+          "Em7",
+          "Dmaj7"
+        ],
+        [
+          "Bm7",
+          "Gmaj7",
+          "Bm7"
+        ],
+        [
+          "Gmaj7",
+          "Em7",
+          "Gmaj7"
+        ]
+      ],
+      "alternatives": [
+        "Dm",
+        "F#m",
+        "Bm"
+      ]
+    },
+    {
+      "id": 49,
+      "split": "diagnostic",
+      "group": "mixture",
+      "source": "F Db Eb F",
+      "mood": "contraste",
+      "tonal": "ambiguous",
+      "centers": [
+        "F menor natural",
+        "Bb mayor",
+        "Ab mayor"
+      ],
+      "routes": [
+        [
+          "A",
+          "Db",
+          "Ab"
+        ],
+        [
+          "B",
+          "Dbm",
+          "Fm"
+        ],
+        [
+          "Gb",
+          "Bm",
+          "Eb"
+        ]
+      ],
+      "alternatives": [
+        "Fm",
+        "Am",
+        "Dm"
+      ]
+    },
+    {
+      "id": 50,
+      "split": "holdout",
+      "group": "mixture",
+      "source": "A F G A",
+      "mood": "melancolia",
+      "tonal": "ambiguous",
+      "centers": [
+        "A menor natural",
+        "D mayor",
+        "C mayor"
+      ],
+      "routes": [
+        [
+          "Dm",
+          "E7",
+          "Am"
+        ],
+        [
+          "F",
+          "G",
+          "C"
+        ],
+        [
+          "Dm",
+          "E7",
+          "F"
+        ]
+      ],
+      "alternatives": [
+        "Am",
+        "C#m",
+        "F#m"
+      ]
+    },
+    {
+      "id": 51,
+      "split": "diagnostic",
+      "group": "applied",
+      "source": "C A7 Dm G7",
+      "mood": "asombro",
+      "tonal": "suggestive",
+      "centers": [
+        "C mayor",
+        "D menor natural",
+        "A menor natural"
+      ],
+      "routes": [
+        [
+          "E",
+          "Ab",
+          "Cadd9"
+        ],
+        [
+          "Eb",
+          "Ab",
+          "Fmaj7"
+        ],
+        [
+          "Ab",
+          "Em",
+          "Am"
+        ]
+      ],
+      "alternatives": []
+    },
+    {
+      "id": 52,
+      "split": "holdout",
+      "group": "applied",
+      "source": "G E7 Am D7",
+      "mood": "nostalgia",
+      "tonal": "suggestive",
+      "centers": [
+        "G mayor",
+        "A menor natural",
+        "E menor natural"
+      ],
+      "routes": [
+        [
+          "Bm",
+          "Em7",
+          "Gmaj7"
+        ],
+        [
+          "Em7",
+          "Am7",
+          "Cmaj7"
+        ],
+        [
+          "Em7",
+          "Cmaj7",
+          "Gmaj7"
+        ]
+      ],
+      "alternatives": []
+    },
+    {
+      "id": 53,
+      "split": "diagnostic",
+      "group": "applied",
+      "source": "F D7 Gm C7",
+      "mood": "epica",
+      "tonal": "suggestive",
+      "centers": [
+        "F mayor",
+        "G menor natural",
+        "D menor natural"
+      ],
+      "routes": [
+        [
+          "Gm",
+          "Eb",
+          "F"
+        ],
+        [
+          "Bb",
+          "Eb",
+          "Csus4"
+        ],
+        [
+          "Db",
+          "Eb",
+          "Bb"
+        ]
+      ],
+      "alternatives": []
+    },
+    {
+      "id": 54,
+      "split": "holdout",
+      "group": "applied",
+      "source": "D B7 Em A7",
+      "mood": "ternura",
+      "tonal": "suggestive",
+      "centers": [
+        "D mayor",
+        "E menor natural",
+        "B menor natural"
+      ],
+      "routes": [
+        [
+          "Bm7",
+          "Gmaj7",
+          "Dadd9"
+        ],
+        [
+          "F#m7",
+          "Gmaj7",
+          "Em7"
+        ],
+        [
+          "Bm7",
+          "Gmaj7",
+          "Bm7"
+        ]
+      ],
+      "alternatives": []
+    },
+    {
+      "id": 55,
+      "split": "diagnostic",
+      "group": "applied",
+      "source": "Bb G7 Cm F7",
+      "mood": "oscuridad",
+      "tonal": "suggestive",
+      "centers": [
+        "Bb mayor",
+        "C menor natural",
+        "G menor natural"
+      ],
+      "routes": [
+        [
+          "Em",
+          "B",
+          "Bbm"
+        ],
+        [
+          "Gbm",
+          "B",
+          "Em"
+        ],
+        [
+          "Dbm",
+          "E",
+          "B"
+        ]
+      ],
+      "alternatives": []
+    },
+    {
+      "id": 56,
+      "split": "holdout",
+      "group": "applied",
+      "source": "C D7 G7 C",
+      "mood": "alegria",
+      "tonal": "suggestive",
+      "centers": [
+        "C mayor",
+        "E menor natural",
+        "A menor natural"
+      ],
+      "routes": [
+        [
+          "F",
+          "G7",
+          "C"
+        ],
+        [
+          "F",
+          "C",
+          "Gsus4"
+        ],
+        [
+          "Dm",
+          "G7",
+          "C"
+        ]
+      ],
+      "alternatives": [
+        "Cm",
+        "Em",
+        "Am"
+      ]
+    },
+    {
+      "id": 57,
+      "split": "diagnostic",
+      "group": "applied",
+      "source": "Am B7 E7 Am",
+      "mood": "suspense",
+      "tonal": "suggestive",
+      "centers": [
+        "A menor natural",
+        "E menor natural",
+        "G mayor"
+      ],
+      "routes": [
+        [
+          "Ebdim",
+          "E7",
+          "Esus4"
+        ],
+        [
+          "Bm",
+          "E7",
+          "Asus4"
+        ],
+        [
+          "Gbm",
+          "E7",
+          "Dm"
+        ]
+      ],
+      "alternatives": [
+        "A",
+        "F",
+        "C",
+        "Am7"
+      ]
+    },
+    {
+      "id": 58,
+      "split": "holdout",
+      "group": "applied",
+      "source": "C C7 F G7",
+      "mood": "inquietud",
+      "tonal": "suggestive",
+      "centers": [
+        "C mayor",
+        "F mayor",
+        "A menor natural"
+      ],
+      "routes": [
+        [
+          "Bdim",
+          "Dbm",
+          "Cm"
+        ],
+        [
+          "Gbdim",
+          "Db",
+          "Gbdim"
+        ],
+        [
+          "Bdim",
+          "Dbm",
+          "Gsus4"
+        ]
+      ],
+      "alternatives": []
+    },
+    {
+      "id": 59,
+      "split": "diagnostic",
+      "group": "applied",
+      "source": "F F7 Bb C7",
+      "mood": "misterio",
+      "tonal": "suggestive",
+      "centers": [
+        "F mayor",
+        "Bb mayor",
+        "D menor natural"
+      ],
+      "routes": [
+        [
+          "Db",
+          "Gbm",
+          "Bm"
+        ],
+        [
+          "Gb",
+          "Bm",
+          "Dbm"
+        ],
+        [
+          "B",
+          "Gbm",
+          "Dbm"
+        ]
+      ],
+      "alternatives": []
+    },
+    {
+      "id": 60,
+      "split": "holdout",
+      "group": "applied",
+      "source": "G G7 C D7",
+      "mood": "tristeza",
+      "tonal": "suggestive",
+      "centers": [
+        "G mayor",
+        "C mayor",
+        "E menor natural"
+      ],
+      "routes": [
+        [
+          "F",
+          "Cm",
+          "Gm"
+        ],
+        [
+          "F",
+          "Cm",
+          "D7"
+        ],
+        [
+          "A#",
+          "D7",
+          "Gm"
+        ]
+      ],
+      "alternatives": []
+    },
+    {
+      "id": 61,
+      "split": "diagnostic",
+      "group": "chromatic",
+      "source": "C E Ab C",
+      "mood": "esperanza",
+      "tonal": "ambiguous",
+      "centers": [
+        "C mayor",
+        "E menor natural",
+        "G mayor"
+      ],
+      "routes": [
+        [
+          "Am",
+          "F",
+          "Cmaj7"
+        ],
+        [
+          "F",
+          "G",
+          "Cadd9"
+        ],
+        [
+          "Dm",
+          "F",
+          "Cadd9"
+        ]
+      ],
+      "alternatives": [
+        "Cm",
+        "Em",
+        "Am"
+      ]
+    },
+    {
+      "id": 62,
+      "split": "holdout",
+      "group": "chromatic",
+      "source": "Am Ab Fm E",
+      "mood": "tension",
+      "tonal": "suggestive",
+      "centers": [
+        "A menor natural",
+        "E mayor",
+        "A mayor"
+      ],
+      "routes": [
+        [
+          "B7",
+          "E7",
+          "Am"
+        ],
+        [
+          "Gb7",
+          "B7",
+          "E7"
+        ],
+        [
+          "Eb7",
+          "E7",
+          "Am"
+        ]
+      ],
+      "alternatives": [
+        "Em",
+        "G#m",
+        "C#m"
+      ]
+    },
+    {
+      "id": 63,
+      "split": "diagnostic",
+      "group": "chromatic",
+      "source": "C Eb Gb A",
+      "mood": "calma",
+      "tonal": "ambiguous",
+      "centers": [
+        "D mayor",
+        "D menor natural",
+        "B menor natural"
+      ],
+      "routes": [
+        [
+          "F#m7",
+          "Dmaj7",
+          "Aadd9"
+        ],
+        [
+          "Dmaj7",
+          "Bm7",
+          "Dmaj7"
+        ],
+        [
+          "F#m7",
+          "Dmaj7",
+          "F#m7"
+        ]
+      ],
+      "alternatives": [
+        "Am",
+        "C#m",
+        "F#m"
+      ]
+    },
+    {
+      "id": 64,
+      "split": "holdout",
+      "group": "chromatic",
+      "source": "D F# Bb D",
+      "mood": "contraste",
+      "tonal": "ambiguous",
+      "centers": [
+        "D mayor",
+        "F# menor natural",
+        "A mayor"
+      ],
+      "routes": [
+        [
+          "F#",
+          "A#",
+          "F"
+        ],
+        [
+          "G#",
+          "A#m",
+          "Dm"
+        ],
+        [
+          "D#",
+          "G#m",
+          "C"
+        ]
+      ],
+      "alternatives": [
+        "Dm",
+        "F#m",
+        "Bm"
+      ]
+    },
+    {
+      "id": 65,
+      "split": "diagnostic",
+      "group": "chromatic",
+      "source": "Cm E Gm Db",
+      "mood": "melancolia",
+      "tonal": "ambiguous",
+      "centers": [
+        "F menor natural",
+        "Ab mayor",
+        "C menor natural"
+      ],
+      "routes": [
+        [
+          "Bbm",
+          "Ab7",
+          "Dbm"
+        ],
+        [
+          "A",
+          "B",
+          "E"
+        ],
+        [
+          "Gbm",
+          "Ab7",
+          "A"
+        ]
+      ],
+      "alternatives": [
+        "C#m",
+        "Fm",
+        "A#m"
+      ]
+    },
+    {
+      "id": 66,
+      "split": "holdout",
+      "group": "chromatic",
+      "source": "F Ab B D",
+      "mood": "asombro",
+      "tonal": "ambiguous",
+      "centers": [
+        "G mayor",
+        "G menor natural",
+        "E menor natural"
+      ],
+      "routes": [
+        [
+          "F",
+          "A#",
+          "Gmaj7"
+        ],
+        [
+          "A#",
+          "F#m",
+          "Bm"
+        ],
+        [
+          "F#",
+          "A#",
+          "Dadd9"
+        ]
+      ],
+      "alternatives": [
+        "Dm",
+        "F#m",
+        "Bm"
+      ]
+    },
+    {
+      "id": 67,
+      "split": "diagnostic",
+      "group": "chromatic",
+      "source": "Am C#m Fm Am",
+      "mood": "nostalgia",
+      "tonal": "ambiguous",
+      "centers": [
+        "A menor natural",
+        "F mayor",
+        "C mayor"
+      ],
+      "routes": [
+        [
+          "Fmaj7",
+          "C",
+          "Amadd9"
+        ],
+        [
+          "Dm7",
+          "G",
+          "C"
+        ],
+        [
+          "Fmaj7",
+          "C",
+          "Fmaj7"
+        ]
+      ],
+      "alternatives": [
+        "A",
+        "F",
+        "C",
+        "Am7"
+      ]
+    },
+    {
+      "id": 68,
+      "split": "holdout",
+      "group": "chromatic",
+      "source": "G B Eb G",
+      "mood": "epica",
+      "tonal": "ambiguous",
+      "centers": [
+        "G mayor",
+        "B menor natural",
+        "D mayor"
+      ],
+      "routes": [
+        [
+          "A#",
+          "F",
+          "G"
+        ],
+        [
+          "C",
+          "F",
+          "Dsus4"
+        ],
+        [
+          "D#",
+          "F",
+          "C"
+        ]
+      ],
+      "alternatives": [
+        "Gm",
+        "Bm",
+        "Em"
+      ]
+    },
+    {
+      "id": 69,
+      "split": "diagnostic",
+      "group": "chromatic",
+      "source": "C Dbm C Fm",
+      "mood": "ternura",
+      "tonal": "suggestive",
+      "centers": [
+        "F menor natural",
+        "C mayor",
+        "Ab mayor"
+      ],
+      "routes": [
+        [
+          "Dbmaj7",
+          "Bbm7",
+          "Fmadd9"
+        ],
+        [
+          "Ab",
+          "Dbmaj7",
+          "Bbm7"
+        ],
+        [
+          "Dbmaj7",
+          "Bbm7",
+          "Ab"
+        ]
+      ],
+      "alternatives": [
+        "F",
+        "C#",
+        "G#",
+        "Fm7"
+      ]
+    },
+    {
+      "id": 70,
+      "split": "holdout",
+      "group": "chromatic",
+      "source": "D Ebm Bm F#",
+      "mood": "oscuridad",
+      "tonal": "ambiguous",
+      "centers": [
+        "B menor natural",
+        "B mayor",
+        "F# mayor"
+      ],
+      "routes": [
+        [
+          "Dm",
+          "G",
+          "F#m"
+        ],
+        [
+          "Am",
+          "C",
+          "G"
+        ],
+        [
+          "Dm",
+          "G",
+          "Cm"
+        ]
+      ],
+      "alternatives": [
+        "F#m",
+        "A#m",
+        "D#m"
+      ]
+    },
+    {
+      "id": 71,
+      "split": "diagnostic",
+      "group": "extended",
+      "source": "Cmaj9 Dm9 G7 Cmaj7",
+      "mood": "alegria",
+      "tonal": "suggestive",
+      "centers": [
+        "C mayor",
+        "A menor natural",
+        "G mayor"
+      ],
+      "routes": [
+        [
+          "F",
+          "G7",
+          "C"
+        ],
+        [
+          "F",
+          "C",
+          "Gsus4"
+        ],
+        [
+          "Dm",
+          "G7",
+          "C"
+        ]
+      ],
+      "alternatives": []
+    },
+    {
+      "id": 72,
+      "split": "holdout",
+      "group": "extended",
+      "source": "Amadd9 Fmaj7 Cadd9 Gsus4",
+      "mood": "suspense",
+      "tonal": "ambiguous",
+      "centers": [
+        "C mayor",
+        "A menor natural",
+        "F mayor"
+      ],
+      "routes": [
+        [
+          "Dm",
+          "G7",
+          "Csus4"
+        ],
+        [
+          "Gbdim",
+          "G7",
+          "Gsus4"
+        ],
+        [
+          "Am",
+          "G7",
+          "Fm"
+        ]
+      ],
+      "alternatives": []
+    },
+    {
+      "id": 73,
+      "split": "diagnostic",
+      "group": "extended",
+      "source": "Fmaj7#11 Em7 Dm7 G7",
+      "mood": "inquietud",
+      "tonal": "ambiguous",
+      "centers": [
+        "C mayor",
+        "A menor natural",
+        "D menor natural"
+      ],
+      "routes": [
+        [
+          "Bdim",
+          "Dbm",
+          "Cm"
+        ],
+        [
+          "Gbdim",
+          "Db",
+          "Gbdim"
+        ],
+        [
+          "Bdim",
+          "Dbm",
+          "Gsus4"
+        ]
+      ],
+      "alternatives": []
+    },
+    {
+      "id": 74,
+      "split": "holdout",
+      "group": "extended",
+      "source": "DmMaj7 Gm7 A7 Dm",
+      "mood": "misterio",
+      "tonal": "suggestive",
+      "centers": [
+        "D menor natural",
+        "F mayor",
+        "G menor natural"
+      ],
+      "routes": [
+        [
+          "Bb",
+          "Ebm",
+          "Abm"
+        ],
+        [
+          "Eb",
+          "Abm",
+          "Bbm"
+        ],
+        [
+          "Ab",
+          "Ebm",
+          "Bbm"
+        ]
+      ],
+      "alternatives": [
+        "D",
+        "A#",
+        "F",
+        "Dm7"
+      ]
+    },
+    {
+      "id": 75,
+      "split": "diagnostic",
+      "group": "extended",
+      "source": "CmMaj7 Abmaj7 Fm7 G7",
+      "mood": "tristeza",
+      "tonal": "suggestive",
+      "centers": [
+        "C menor natural",
+        "Eb mayor",
+        "F menor natural"
+      ],
+      "routes": [
+        [
+          "Eb",
+          "G7",
+          "Cm"
+        ],
+        [
+          "Bb",
+          "Fm",
+          "G7"
+        ],
+        [
+          "Ab",
+          "Fm",
+          "Eb"
+        ]
+      ],
+      "alternatives": []
+    },
+    {
+      "id": 76,
+      "split": "holdout",
+      "group": "extended",
+      "source": "Gmaj9 Em7 Cadd9 D7",
+      "mood": "esperanza",
+      "tonal": "suggestive",
+      "centers": [
+        "G mayor",
+        "E menor natural",
+        "C mayor"
+      ],
+      "routes": [
+        [
+          "C",
+          "D",
+          "Gadd9"
+        ],
+        [
+          "Em",
+          "C",
+          "Gmaj7"
+        ],
+        [
+          "Am",
+          "C",
+          "Gadd9"
+        ]
+      ],
+      "alternatives": []
+    },
+    {
+      "id": 77,
+      "split": "diagnostic",
+      "group": "extended",
+      "source": "Amaj7 F#m9 Dmaj7 E7",
+      "mood": "tension",
+      "tonal": "suggestive",
+      "centers": [
+        "A mayor",
+        "F# menor natural",
+        "E mayor"
+      ],
+      "routes": [
+        [
+          "F#7",
+          "B7",
+          "E7"
+        ],
+        [
+          "B7",
+          "E7",
+          "Am"
+        ],
+        [
+          "D#7",
+          "E7",
+          "Am"
+        ]
+      ],
+      "alternatives": []
+    },
+    {
+      "id": 78,
+      "split": "holdout",
+      "group": "extended",
+      "source": "Caug Fm6 G7 Cm",
+      "mood": "calma",
+      "tonal": "suggestive",
+      "centers": [
+        "C menor natural",
+        "Eb mayor",
+        "F menor natural"
+      ],
+      "routes": [
+        [
+          "Abmaj7",
+          "Fm7",
+          "Cmadd9"
+        ],
+        [
+          "Abmaj7",
+          "Fm7",
+          "Eb"
+        ],
+        [
+          "Fm7",
+          "Eb",
+          "Cmadd9"
+        ]
+      ],
+      "alternatives": [
+        "C",
+        "G#",
+        "D#",
+        "Cm7"
+      ]
+    },
+    {
+      "id": 79,
+      "split": "diagnostic",
+      "group": "extended",
+      "source": "Dm7b5 G7 Cm9 Abmaj7",
+      "mood": "contraste",
+      "tonal": "suggestive",
+      "centers": [
+        "C menor natural",
+        "Eb mayor",
+        "G menor natural"
+      ],
+      "routes": [
+        [
+          "E",
+          "Ab",
+          "Eb"
+        ],
+        [
+          "Db",
+          "Gbm",
+          "Bb"
+        ],
+        [
+          "Gb",
+          "Abm",
+          "C"
+        ]
+      ],
+      "alternatives": []
+    },
+    {
+      "id": 80,
+      "split": "holdout",
+      "group": "extended",
+      "source": "C6 Am7 Dm7 G9",
+      "mood": "melancolia",
+      "tonal": "suggestive",
+      "centers": [
+        "C mayor",
+        "A menor natural",
+        "D menor natural"
+      ],
+      "routes": [
+        [
+          "Ddim",
+          "G7",
+          "Cm"
+        ],
+        [
+          "Fm",
+          "G7",
+          "Ab"
+        ],
+        [
+          "Fm",
+          "G7",
+          "Cm"
+        ]
+      ],
+      "alternatives": []
+    },
+    {
+      "id": 81,
+      "split": "diagnostic",
+      "group": "bass",
+      "source": "C/E F/A G/B C",
+      "mood": "asombro",
+      "tonal": "suggestive",
+      "centers": [
+        "C mayor",
+        "F mayor",
+        "A menor natural"
+      ],
+      "routes": [
+        [
+          "E",
+          "Ab",
+          "Cadd9"
+        ],
+        [
+          "Ab",
+          "Em",
+          "Am"
+        ],
+        [
+          "Eb",
+          "Ab",
+          "Fmaj7"
+        ]
+      ],
+      "alternatives": [
+        "Cm",
+        "Em",
+        "Am"
+      ]
+    },
+    {
+      "id": 82,
+      "split": "holdout",
+      "group": "bass",
+      "source": "Am/E F/E Dm/E E7",
+      "mood": "nostalgia",
+      "tonal": "suggestive",
+      "centers": [
+        "A menor natural",
+        "C mayor",
+        "D menor natural"
+      ],
+      "routes": [
+        [
+          "Fmaj7",
+          "C",
+          "Amadd9"
+        ],
+        [
+          "Dm7",
+          "G",
+          "C"
+        ],
+        [
+          "Fmaj7",
+          "C",
+          "Fmaj7"
+        ]
+      ],
+      "alternatives": []
+    },
+    {
+      "id": 83,
+      "split": "diagnostic",
+      "group": "bass",
+      "source": "C/Bb F/A G7/B C",
+      "mood": "epica",
+      "tonal": "suggestive",
+      "centers": [
+        "C mayor",
+        "F mayor",
+        "A menor natural"
+      ],
+      "routes": [
+        [
+          "F",
+          "Bb",
+          "C"
+        ],
+        [
+          "F",
+          "Bb",
+          "Gsus4"
+        ],
+        [
+          "Ab",
+          "Bb",
+          "F"
+        ]
+      ],
+      "alternatives": [
+        "Cm",
+        "Em",
+        "Am"
+      ]
+    },
+    {
+      "id": 84,
+      "split": "holdout",
+      "group": "bass",
+      "source": "Dm/F Gm/Bb A7/C# Dm",
+      "mood": "ternura",
+      "tonal": "suggestive",
+      "centers": [
+        "D menor natural",
+        "F mayor",
+        "G menor natural"
+      ],
+      "routes": [
+        [
+          "Bbmaj7",
+          "Gm7",
+          "Dmadd9"
+        ],
+        [
+          "F",
+          "Bbmaj7",
+          "Gm7"
+        ],
+        [
+          "Bbmaj7",
+          "Gm7",
+          "F"
+        ]
+      ],
+      "alternatives": [
+        "D",
+        "A#",
+        "F",
+        "Dm7"
+      ]
+    },
+    {
+      "id": 85,
+      "split": "diagnostic",
+      "group": "bass",
+      "source": "G/D C/D D7 G",
+      "mood": "oscuridad",
+      "tonal": "suggestive",
+      "centers": [
+        "G mayor",
+        "C mayor",
+        "E menor natural"
+      ],
+      "routes": [
+        [
+          "C#m",
+          "G#",
+          "Gm"
+        ],
+        [
+          "A#m",
+          "C#",
+          "G#"
+        ],
+        [
+          "D#m",
+          "G#",
+          "C#m"
+        ]
+      ],
+      "alternatives": [
+        "Gm",
+        "Bm",
+        "Em"
+      ]
+    },
+    {
+      "id": 86,
+      "split": "holdout",
+      "group": "bass",
+      "source": "Cmaj9/E Dm7 G7 C",
+      "mood": "alegria",
+      "tonal": "suggestive",
+      "centers": [
+        "C mayor",
+        "A menor natural",
+        "F mayor"
+      ],
+      "routes": [
+        [
+          "F",
+          "G7",
+          "C"
+        ],
+        [
+          "F",
+          "C",
+          "Gsus4"
+        ],
+        [
+          "Dm",
+          "G7",
+          "C"
+        ]
+      ],
+      "alternatives": [
+        "Cm",
+        "Em",
+        "Am"
+      ]
+    },
+    {
+      "id": 87,
+      "split": "diagnostic",
+      "group": "bass",
+      "source": "F/A Bb/D C7/E F",
+      "mood": "suspense",
+      "tonal": "suggestive",
+      "centers": [
+        "F mayor",
+        "Bb mayor",
+        "D menor natural"
+      ],
+      "routes": [
+        [
+          "Gm",
+          "C7",
+          "Fsus4"
+        ],
+        [
+          "Bdim",
+          "C7",
+          "Csus4"
+        ],
+        [
+          "Dm",
+          "C7",
+          "Bbm"
+        ]
+      ],
+      "alternatives": [
+        "Fm",
+        "Am",
+        "Dm"
+      ]
+    },
+    {
+      "id": 88,
+      "split": "holdout",
+      "group": "bass",
+      "source": "Em/B C/B Am/B B7",
+      "mood": "inquietud",
+      "tonal": "suggestive",
+      "centers": [
+        "E menor natural",
+        "G mayor",
+        "C mayor"
+      ],
+      "routes": [
+        [
+          "D#dim",
+          "Fm",
+          "Em"
+        ],
+        [
+          "D#dim",
+          "Fm",
+          "Bsus4"
+        ],
+        [
+          "A#dim",
+          "F",
+          "A#dim"
+        ]
+      ],
+      "alternatives": []
+    },
+    {
+      "id": 89,
+      "split": "diagnostic",
+      "group": "bass",
+      "source": "A/C# D/F# E/G# A",
+      "mood": "misterio",
+      "tonal": "suggestive",
+      "centers": [
+        "A mayor",
+        "D mayor",
+        "F# menor natural"
+      ],
+      "routes": [
+        [
+          "F",
+          "A#m",
+          "D#m"
+        ],
+        [
+          "A#",
+          "D#m",
+          "Fm"
+        ],
+        [
+          "D#",
+          "A#m",
+          "Fm"
+        ]
+      ],
+      "alternatives": [
+        "Am",
+        "C#m",
+        "F#m"
+      ]
+    },
+    {
+      "id": 90,
+      "split": "holdout",
+      "group": "bass",
+      "source": "C/G F/G G7 C",
+      "mood": "tristeza",
+      "tonal": "suggestive",
+      "centers": [
+        "C mayor",
+        "F mayor",
+        "A menor natural"
+      ],
+      "routes": [
+        [
+          "Ab",
+          "Fm",
+          "Cm"
+        ],
+        [
+          "Bb",
+          "Fm",
+          "G7"
+        ],
+        [
+          "Ab",
+          "Fm",
+          "Eb"
+        ]
+      ],
+      "alternatives": [
+        "Cm",
+        "Em",
+        "Am"
+      ]
+    },
+    {
+      "id": 91,
+      "split": "diagnostic",
+      "group": "phrase",
+      "source": "C F Dm G7",
+      "mood": "esperanza",
+      "tonal": "suggestive",
+      "centers": [
+        "C mayor",
+        "F mayor",
+        "A menor natural"
+      ],
+      "routes": [
+        [
+          "F",
+          "G",
+          "Cadd9"
+        ],
+        [
+          "Am",
+          "F",
+          "Cmaj7"
+        ],
+        [
+          "Dm",
+          "F",
+          "Cadd9"
+        ]
+      ],
+      "alternatives": []
+    },
+    {
+      "id": 92,
+      "split": "holdout",
+      "group": "phrase",
+      "source": "Am Dm F E7",
+      "mood": "tension",
+      "tonal": "suggestive",
+      "centers": [
+        "A menor natural",
+        "C mayor",
+        "D menor natural"
+      ],
+      "routes": [
+        [
+          "B7",
+          "E7",
+          "Am"
+        ],
+        [
+          "Gb7",
+          "B7",
+          "E7"
+        ],
+        [
+          "Eb7",
+          "E7",
+          "Am"
+        ]
+      ],
+      "alternatives": []
+    },
+    {
+      "id": 93,
+      "split": "diagnostic",
+      "group": "phrase",
+      "source": "Dmaj7 Gmaj7 Em7 Asus4",
+      "mood": "calma",
+      "tonal": "ambiguous",
+      "centers": [
+        "D mayor",
+        "B menor natural",
+        "E menor natural"
+      ],
+      "routes": [
+        [
+          "F#m7",
+          "Dmaj7",
+          "Aadd9"
+        ],
+        [
+          "Dmaj7",
+          "Bm7",
+          "Dmaj7"
+        ],
+        [
+          "F#m7",
+          "Dmaj7",
+          "F#m7"
+        ]
+      ],
+      "alternatives": []
+    },
+    {
+      "id": 94,
+      "split": "holdout",
+      "group": "phrase",
+      "source": "C Gsus4 G C",
+      "mood": "contraste",
+      "tonal": "suggestive",
+      "centers": [
+        "C mayor",
+        "G mayor",
+        "E menor natural"
+      ],
+      "routes": [
+        [
+          "E",
+          "Ab",
+          "Eb"
+        ],
+        [
+          "Gb",
+          "Abm",
+          "Cm"
+        ],
+        [
+          "Db",
+          "Gbm",
+          "Bb"
+        ]
+      ],
+      "alternatives": [
+        "Cm",
+        "Em",
+        "Am"
+      ]
+    },
+    {
+      "id": 95,
+      "split": "diagnostic",
+      "group": "phrase",
+      "source": "Am F G Am",
+      "mood": "melancolia",
+      "tonal": "ambiguous",
+      "centers": [
+        "C mayor",
+        "A menor natural",
+        "F mayor"
+      ],
+      "routes": [
+        [
+          "Fm",
+          "G7",
+          "Cm"
+        ],
+        [
+          "Ab",
+          "Bb",
+          "Eb"
+        ],
+        [
+          "Fm",
+          "G7",
+          "Ab"
+        ]
+      ],
+      "alternatives": [
+        "A",
+        "F",
+        "C",
+        "Am7"
+      ]
+    },
+    {
+      "id": 96,
+      "split": "holdout",
+      "group": "phrase",
+      "source": "Cm Db Cm G7",
+      "mood": "asombro",
+      "tonal": "suggestive",
+      "centers": [
+        "C menor natural",
+        "F menor natural",
+        "Ab mayor"
+      ],
+      "routes": [
+        [
+          "E",
+          "Ab",
+          "Cadd9"
+        ],
+        [
+          "Ab",
+          "Em",
+          "Am"
+        ],
+        [
+          "Eb",
+          "Ab",
+          "Fmaj7"
+        ]
+      ],
+      "alternatives": []
+    },
+    {
+      "id": 97,
+      "split": "diagnostic",
+      "group": "phrase",
+      "source": "F G Em Am",
+      "mood": "nostalgia",
+      "tonal": "ambiguous",
+      "centers": [
+        "A menor natural",
+        "C mayor",
+        "E menor natural"
+      ],
+      "routes": [
+        [
+          "Fmaj7",
+          "C",
+          "Amadd9"
+        ],
+        [
+          "Dm7",
+          "G",
+          "C"
+        ],
+        [
+          "Fmaj7",
+          "C",
+          "Fmaj7"
+        ]
+      ],
+      "alternatives": [
+        "A",
+        "F",
+        "C",
+        "Am7"
+      ]
+    },
+    {
+      "id": 98,
+      "split": "holdout",
+      "group": "phrase",
+      "source": "C E7 Am F",
+      "mood": "epica",
+      "tonal": "suggestive",
+      "centers": [
+        "A menor natural",
+        "C mayor",
+        "F mayor"
+      ],
+      "routes": [
+        [
+          "C",
+          "G",
+          "A"
+        ],
+        [
+          "D",
+          "G",
+          "Esus4"
+        ],
+        [
+          "Bm",
+          "G",
+          "A"
+        ]
+      ],
+      "alternatives": [
+        "Fm",
+        "Am",
+        "Dm"
+      ]
+    },
+    {
+      "id": 99,
+      "split": "diagnostic",
+      "group": "phrase",
+      "source": "G D/F# Em C",
+      "mood": "ternura",
+      "tonal": "ambiguous",
+      "centers": [
+        "G mayor",
+        "E menor natural",
+        "C mayor"
+      ],
+      "routes": [
+        [
+          "Em7",
+          "Cmaj7",
+          "Gadd9"
+        ],
+        [
+          "Em7",
+          "Cmaj7",
+          "Em7"
+        ],
+        [
+          "Cmaj7",
+          "Am7",
+          "Gmaj7"
+        ]
+      ],
+      "alternatives": [
+        "Cm",
+        "Em",
+        "Am"
+      ]
+    },
+    {
+      "id": 100,
+      "split": "holdout",
+      "group": "phrase",
+      "source": "Bm G D A",
+      "mood": "oscuridad",
+      "tonal": "suggestive",
+      "centers": [
+        "D mayor",
+        "A mayor",
+        "B menor natural"
+      ],
+      "routes": [
+        [
+          "A#m",
+          "D#",
+          "Dm"
+        ],
+        [
+          "Fm",
+          "G#",
+          "D#"
+        ],
+        [
+          "A#m",
+          "D#",
+          "G#m"
+        ]
+      ],
+      "alternatives": [
+        "Am",
+        "C#m",
+        "F#m"
+      ]
+    }
+  ],
+  "examples": [
+    {
+      "source": "C F Dm G7",
+      "matrix": {
+        "williams": {
+          "calma": [
+            "0/add9/0|7/sus4/7|0//0",
+            "0/maj7/0|0/7/0|5/add9/5",
+            "0/m/0|0//0|0/maj7/0"
+          ],
+          "tension": [
+            "0/sus4/0|5/m/5|5/dim/5",
+            "0/7/0|5/7/5|10/sus4/10",
+            "0/m7/0|0/7/0|5/sus4/5"
+          ],
+          "outputs": {
+            "calma": [
+              [
+                "Cadd9",
+                "Gsus4",
+                "C"
+              ],
+              [
+                "Cmaj7",
+                "C7",
+                "Fadd9"
+              ],
+              [
+                "Cm",
+                "C",
+                "Cmaj7"
+              ]
+            ],
+            "tension": [
+              [
+                "Csus4",
+                "Fm",
+                "Fdim"
+              ],
+              [
+                "C7",
+                "F7",
+                "Bbsus4"
+              ],
+              [
+                "Cm7",
+                "C7",
+                "Fsus4"
+              ]
+            ]
+          }
+        },
+        "herrmann": {
+          "calma": [
+            "7//7|7/7/7|0/add9/0",
+            "7/mMaj7/7|7/m/7|7/dim/7",
+            "7/m/7|7//7|11/dim/11"
+          ],
+          "tension": [
+            "7//7|7/7/7|11/dim/11",
+            "7/mMaj7/7|7/m/7|7/dim/7",
+            "7/dim/7|4/dim/4|7/mMaj7/7"
+          ],
+          "outputs": {
+            "calma": [
+              [
+                "G",
+                "G7",
+                "Cadd9"
+              ],
+              [
+                "GmMaj7",
+                "Gm",
+                "Gdim"
+              ],
+              [
+                "Gm",
+                "G",
+                "Bdim"
+              ]
+            ],
+            "tension": [
+              [
+                "G",
+                "G7",
+                "Bdim"
+              ],
+              [
+                "GmMaj7",
+                "Gm",
+                "Gdim"
+              ],
+              [
+                "Gdim",
+                "Edim",
+                "GmMaj7"
+              ]
+            ]
+          }
+        },
+        "zimmer": {
+          "calma": [
+            "7/7/7|0/add9/7|0//7",
+            "7//7|7/7/7|0/add9/7",
+            "0/m/7|0//7|0/maj7/7"
+          ],
+          "tension": [
+            "7/7/7|7//7|7/sus4/7",
+            "7//7|7/m/7|7/7/7",
+            "9/m/7|0//7|7/sus4/7"
+          ],
+          "outputs": {
+            "calma": [
+              [
+                "G7",
+                "Cadd9/G",
+                "C/G"
+              ],
+              [
+                "G",
+                "G7",
+                "Cadd9/G"
+              ],
+              [
+                "Cm/G",
+                "C/G",
+                "Cmaj7/G"
+              ]
+            ],
+            "tension": [
+              [
+                "G7",
+                "G",
+                "Gsus4"
+              ],
+              [
+                "G",
+                "Gm",
+                "G7"
+              ],
+              [
+                "Am/G",
+                "C/G",
+                "Gsus4"
+              ]
+            ]
+          }
+        },
+        "giacchino": {
+          "calma": [
+            "0/add9/0|7/sus4/7|0//0",
+            "0/maj7/0|0/7/0|5/add9/5",
+            "0/madd9/0|7/7/7|0/add9/0"
+          ],
+          "tension": [
+            "0/add9/0|7/sus4/7|0/sus4/0",
+            "0/7/0|5/7/5|10/sus4/10",
+            "0/m7/0|0/7/0|5/sus4/5"
+          ],
+          "outputs": {
+            "calma": [
+              [
+                "Cadd9",
+                "Gsus4",
+                "C"
+              ],
+              [
+                "Cmaj7",
+                "C7",
+                "Fadd9"
+              ],
+              [
+                "Cmadd9",
+                "G7",
+                "Cadd9"
+              ]
+            ],
+            "tension": [
+              [
+                "Cadd9",
+                "Gsus4",
+                "Csus4"
+              ],
+              [
+                "C7",
+                "F7",
+                "Bbsus4"
+              ],
+              [
+                "Cm7",
+                "C7",
+                "Fsus4"
+              ]
+            ]
+          }
+        },
+        "elfman": {
+          "calma": [
+            "11/dim/11|7/7/7|0/add9/0",
+            "8/dim/8|5/dim/5|2/dim/2",
+            "4/dim/4|1/dim/1|0//0"
+          ],
+          "tension": [
+            "11/dim/11|2/dim/2|5/dim/5",
+            "3/7/3|7/dim/7|10/dim/10",
+            "3/mMaj7/3|0/dim/0|3/dim/3"
+          ],
+          "outputs": {
+            "calma": [
+              [
+                "Bdim",
+                "G7",
+                "Cadd9"
+              ],
+              [
+                "Abdim",
+                "Fdim",
+                "Ddim"
+              ],
+              [
+                "Edim",
+                "Dbdim",
+                "C"
+              ]
+            ],
+            "tension": [
+              [
+                "Bdim",
+                "Ddim",
+                "Fdim"
+              ],
+              [
+                "Eb7",
+                "Gdim",
+                "Bbdim"
+              ],
+              [
+                "EbmMaj7",
+                "Cdim",
+                "Ebdim"
+              ]
+            ]
+          }
+        },
+        "silvestri": {
+          "calma": [
+            "0/maj7/0|4/m/4|0//0",
+            "0//0|2/sus4/2|0/add9/0",
+            "1/7/1|7/7/7|0/maj7/0"
+          ],
+          "tension": [
+            "5/dim/5|7/7/7|0/sus4/0",
+            "0/sus4/0|2/7/2|0/dim/0",
+            "1/7/1|11/dim/11|5/dim/5"
+          ],
+          "outputs": {
+            "calma": [
+              [
+                "Cmaj7",
+                "Em",
+                "C"
+              ],
+              [
+                "C",
+                "Dsus4",
+                "Cadd9"
+              ],
+              [
+                "Db7",
+                "G7",
+                "Cmaj7"
+              ]
+            ],
+            "tension": [
+              [
+                "Fdim",
+                "G7",
+                "Csus4"
+              ],
+              [
+                "Csus4",
+                "D7",
+                "Cdim"
+              ],
+              [
+                "Db7",
+                "Bdim",
+                "Fdim"
+              ]
+            ]
+          }
+        },
+        "horner": {
+          "calma": [
+            "7//7|4/m/4|0//0",
+            "11/m/11|7//7|4/m/4",
+            "0//0|9/m/9|5//5"
+          ],
+          "tension": [
+            "7//7|4/m/4|0//0",
+            "10//10|7/m/7|3//3",
+            "11/m/11|7//7|4/m/4"
+          ],
+          "outputs": {
+            "calma": [
+              [
+                "G",
+                "Em",
+                "C"
+              ],
+              [
+                "Bm",
+                "G",
+                "Em"
+              ],
+              [
+                "C",
+                "Am",
+                "F"
+              ]
+            ],
+            "tension": [
+              [
+                "G",
+                "Em",
+                "C"
+              ],
+              [
+                "Bb",
+                "Gm",
+                "Eb"
+              ],
+              [
+                "Bm",
+                "G",
+                "Em"
+              ]
+            ]
+          }
+        },
+        "shore": {
+          "calma": [
+            "11/dim/11|7/7/7|0/add9/0",
+            "7//7|4/m/4|0//0",
+            "0/m/0|0//0|0/maj7/0"
+          ],
+          "tension": [
+            "7//7|11/dim/11|7/7/7",
+            "10/7/10|2/dim/2|5/dim/5",
+            "1/7/1|5/dim/5|2/dim/2"
+          ],
+          "outputs": {
+            "calma": [
+              [
+                "Bdim",
+                "G7",
+                "Cadd9"
+              ],
+              [
+                "G",
+                "Em",
+                "C"
+              ],
+              [
+                "Cm",
+                "C",
+                "Cmaj7"
+              ]
+            ],
+            "tension": [
+              [
+                "G",
+                "Bdim",
+                "G7"
+              ],
+              [
+                "Bb7",
+                "Ddim",
+                "Fdim"
+              ],
+              [
+                "Db7",
+                "Fdim",
+                "Ddim"
+              ]
+            ]
+          }
+        },
+        "morricone": {
+          "calma": [
+            "0//7|0//0|0/maj7/11",
+            "0/maj7/7|4/m/7|0//7",
+            "0/m/7|0//7|0//0"
+          ],
+          "tension": [
+            "7//11|7//2|2/sus4/2",
+            "9/m/9|0//7|7/sus4/7",
+            "9/mMaj7/9|5/add9/7|5/7/5"
+          ],
+          "outputs": {
+            "calma": [
+              [
+                "C/G",
+                "C",
+                "Cmaj7/B"
+              ],
+              [
+                "Cmaj7/G",
+                "Em/G",
+                "C/G"
+              ],
+              [
+                "Cm/G",
+                "C/G",
+                "C"
+              ]
+            ],
+            "tension": [
+              [
+                "G/B",
+                "G/D",
+                "Dsus4"
+              ],
+              [
+                "Am",
+                "C/G",
+                "Gsus4"
+              ],
+              [
+                "AmMaj7",
+                "Fadd9/G",
+                "F7"
+              ]
+            ]
+          }
+        },
+        "newman": {
+          "calma": [
+            "0/add9/7|0/add9/2|0/add9/0",
+            "0/maj7/7|0/maj7/11|0/maj7/0",
+            "0/madd9/7|0/add9/7|0/add9/2"
+          ],
+          "tension": [
+            "7/add9/7|7/add9/2|2/sus4/2",
+            "7/maj7/7|7/add9/7|7/7/7",
+            "7/m7/7|7/7/7|7/sus4/7"
+          ],
+          "outputs": {
+            "calma": [
+              [
+                "Cadd9/G",
+                "Cadd9/D",
+                "Cadd9"
+              ],
+              [
+                "Cmaj7/G",
+                "Cmaj7/B",
+                "Cmaj7"
+              ],
+              [
+                "Cmadd9/G",
+                "Cadd9/G",
+                "Cadd9/D"
+              ]
+            ],
+            "tension": [
+              [
+                "Gadd9",
+                "Gadd9/D",
+                "Dsus4"
+              ],
+              [
+                "Gmaj7",
+                "Gadd9",
+                "G7"
+              ],
+              [
+                "Gm7",
+                "G7",
+                "Gsus4"
+              ]
+            ]
+          }
+        },
+        "goransson": {
+          "calma": [
+            "7/7/7|7//7|0/add9/0",
+            "0//0|0/sus4/0|0/sus4/0",
+            "0/m/0|0//0|0//0"
+          ],
+          "tension": [
+            "7/7/7|7/sus4/7|7/sus4/7",
+            "7//7|7/7/7|7/7/7",
+            "7/m/7|2/sus4/2|2/sus4/2"
+          ],
+          "outputs": {
+            "calma": [
+              [
+                "G7",
+                "G",
+                "Cadd9"
+              ],
+              [
+                "C",
+                "Csus4",
+                "Csus4"
+              ],
+              [
+                "Cm",
+                "C",
+                "C"
+              ]
+            ],
+            "tension": [
+              [
+                "G7",
+                "Gsus4",
+                "Gsus4"
+              ],
+              [
+                "G",
+                "G7",
+                "G7"
+              ],
+              [
+                "Gm",
+                "Dsus4",
+                "Dsus4"
+              ]
+            ]
+          }
+        }
+      }
+    },
+    {
+      "source": "Am F C G",
+      "matrix": {
+        "williams": {
+          "calma": [
+            "7/7/7|0//0|9/m/9",
+            "7/sus4/7|0/sus4/0|5/m/5",
+            "7/maj7/7|7/7/7|0/add9/0"
+          ],
+          "tension": [
+            "7/7/7|0/sus4/0|5/sus4/5",
+            "0/7/0|5/7/5|10/sus4/10",
+            "11/7/11|4/7/4|9/sus4/9"
+          ],
+          "outputs": {
+            "calma": [
+              [
+                "G7",
+                "C",
+                "Am"
+              ],
+              [
+                "Gsus4",
+                "Csus4",
+                "Fm"
+              ],
+              [
+                "Gmaj7",
+                "G7",
+                "Cadd9"
+              ]
+            ],
+            "tension": [
+              [
+                "G7",
+                "Csus4",
+                "Fsus4"
+              ],
+              [
+                "C7",
+                "F7",
+                "A#sus4"
+              ],
+              [
+                "B7",
+                "E7",
+                "Asus4"
+              ]
+            ]
+          }
+        },
+        "herrmann": {
+          "calma": [
+            "7/7/7|7//7|7/sus4/7",
+            "7/m/7|7/dim/7|4/dim/4",
+            "11/m/11|11/dim/11|7/7/7"
+          ],
+          "tension": [
+            "7/7/7|7//7|7/sus4/7",
+            "7/m/7|7/dim/7|7/mMaj7/7",
+            "7/mMaj7/7|7/m/7|7/dim/7"
+          ],
+          "outputs": {
+            "calma": [
+              [
+                "G7",
+                "G",
+                "Gsus4"
+              ],
+              [
+                "Gm",
+                "Gdim",
+                "Edim"
+              ],
+              [
+                "Bm",
+                "Bdim",
+                "G7"
+              ]
+            ],
+            "tension": [
+              [
+                "G7",
+                "G",
+                "Gsus4"
+              ],
+              [
+                "Gm",
+                "Gdim",
+                "GmMaj7"
+              ],
+              [
+                "GmMaj7",
+                "Gm",
+                "Gdim"
+              ]
+            ]
+          }
+        },
+        "zimmer": {
+          "calma": [
+            "7//7|7/7/7|0/add9/7",
+            "7/7/7|0//7|9/m/7",
+            "7/m/7|7//7|9/madd9/7"
+          ],
+          "tension": [
+            "7//7|7/7/7|7/7/7",
+            "7/m/7|7//7|7/sus4/7",
+            "0/m/7|0//7|7/sus4/7"
+          ],
+          "outputs": {
+            "calma": [
+              [
+                "G",
+                "G7",
+                "Cadd9/G"
+              ],
+              [
+                "G7",
+                "C/G",
+                "Am/G"
+              ],
+              [
+                "Gm",
+                "G",
+                "Amadd9/G"
+              ]
+            ],
+            "tension": [
+              [
+                "G",
+                "G7",
+                "G7"
+              ],
+              [
+                "Gm",
+                "G",
+                "Gsus4"
+              ],
+              [
+                "Cm/G",
+                "C/G",
+                "Gsus4"
+              ]
+            ]
+          }
+        },
+        "giacchino": {
+          "calma": [
+            "4/m7/4|7/7/7|0/add9/0",
+            "7/7/7|0/maj7/0|9/m7/9",
+            "0/7/0|5/maj7/5|9/m/9"
+          ],
+          "tension": [
+            "7/7/7|0/add9/0|7/sus4/7",
+            "0/7/0|5/7/5|10/sus4/10",
+            "0/m7/0|0/7/0|5/sus4/5"
+          ],
+          "outputs": {
+            "calma": [
+              [
+                "Em7",
+                "G7",
+                "Cadd9"
+              ],
+              [
+                "G7",
+                "Cmaj7",
+                "Am7"
+              ],
+              [
+                "C7",
+                "Fmaj7",
+                "Am"
+              ]
+            ],
+            "tension": [
+              [
+                "G7",
+                "Cadd9",
+                "Gsus4"
+              ],
+              [
+                "C7",
+                "F7",
+                "A#sus4"
+              ],
+              [
+                "Cm7",
+                "C7",
+                "Fsus4"
+              ]
+            ]
+          }
+        },
+        "elfman": {
+          "calma": [
+            "4/m/4|0//0|9/m7/9",
+            "11//11|0/dim/0|9/dim/9",
+            "8/dim/8|5/dim/5|9/madd9/9"
+          ],
+          "tension": [
+            "8/dim/8|5/dim/5|2/dim/2",
+            "3/7/3|7/dim/7|10/dim/10",
+            "3/mMaj7/3|0/dim/0|3/dim/3"
+          ],
+          "outputs": {
+            "calma": [
+              [
+                "Em",
+                "C",
+                "Am7"
+              ],
+              [
+                "B",
+                "Cdim",
+                "Adim"
+              ],
+              [
+                "G#dim",
+                "Fdim",
+                "Amadd9"
+              ]
+            ],
+            "tension": [
+              [
+                "G#dim",
+                "Fdim",
+                "Ddim"
+              ],
+              [
+                "D#7",
+                "Gdim",
+                "A#dim"
+              ],
+              [
+                "D#mMaj7",
+                "Cdim",
+                "D#dim"
+              ]
+            ]
+          }
+        },
+        "silvestri": {
+          "calma": [
+            "11/dim/11|7/7/7|0/add9/0",
+            "5//5|7/sus4/7|9/m/9",
+            "1/7/1|7/7/7|0/maj7/0"
+          ],
+          "tension": [
+            "5/dim/5|7/7/7|0/sus4/0",
+            "9//9|7/dim/7|9/7/9",
+            "1/7/1|11/dim/11|9/sus4/9"
+          ],
+          "outputs": {
+            "calma": [
+              [
+                "Bdim",
+                "G7",
+                "Cadd9"
+              ],
+              [
+                "F",
+                "Gsus4",
+                "Am"
+              ],
+              [
+                "C#7",
+                "G7",
+                "Cmaj7"
+              ]
+            ],
+            "tension": [
+              [
+                "Fdim",
+                "G7",
+                "Csus4"
+              ],
+              [
+                "A",
+                "Gdim",
+                "A7"
+              ],
+              [
+                "C#7",
+                "Bdim",
+                "Asus4"
+              ]
+            ]
+          }
+        },
+        "horner": {
+          "calma": [
+            "4/m/4|0//0|9/m/9",
+            "11/m/11|7//7|4/m/4",
+            "7/m/7|10//10|2/m/2"
+          ],
+          "tension": [
+            "11/m/11|7//7|4/m/4",
+            "4/m/4|0//0|9/m/9",
+            "8/m/8|4//4|1/m/1"
+          ],
+          "outputs": {
+            "calma": [
+              [
+                "Em",
+                "C",
+                "Am"
+              ],
+              [
+                "Bm",
+                "G",
+                "Em"
+              ],
+              [
+                "Gm",
+                "A#",
+                "Dm"
+              ]
+            ],
+            "tension": [
+              [
+                "Bm",
+                "G",
+                "Em"
+              ],
+              [
+                "Em",
+                "C",
+                "Am"
+              ],
+              [
+                "G#m",
+                "E",
+                "C#m"
+              ]
+            ]
+          }
+        },
+        "shore": {
+          "calma": [
+            "4/m/4|0//0|9/m7/9",
+            "11/m/11|7//7|11/dim/11",
+            "11/dim/11|7/7/7|0/add9/0"
+          ],
+          "tension": [
+            "4/m/4|7//7|7/7/7",
+            "11/m/11|8/dim/8|5/dim/5",
+            "3//3|4/dim/4|0/7/0"
+          ],
+          "outputs": {
+            "calma": [
+              [
+                "Em",
+                "C",
+                "Am7"
+              ],
+              [
+                "Bm",
+                "G",
+                "Bdim"
+              ],
+              [
+                "Bdim",
+                "G7",
+                "Cadd9"
+              ]
+            ],
+            "tension": [
+              [
+                "Em",
+                "G",
+                "G7"
+              ],
+              [
+                "Bm",
+                "G#dim",
+                "Fdim"
+              ],
+              [
+                "D#",
+                "Edim",
+                "C7"
+              ]
+            ]
+          }
+        },
+        "morricone": {
+          "calma": [
+            "7//11|4/m/11|9/madd9/0",
+            "7/7/7|0//7|9/m/9",
+            "7//2|0//0|9/m/0"
+          ],
+          "tension": [
+            "7//11|7//7|7/7/7",
+            "9/dim/9|0/m/7|5/7/5",
+            "9/7/9|0//7|7/sus4/7"
+          ],
+          "outputs": {
+            "calma": [
+              [
+                "G/B",
+                "Em/B",
+                "Amadd9/C"
+              ],
+              [
+                "G7",
+                "C/G",
+                "Am"
+              ],
+              [
+                "G/D",
+                "C",
+                "Am/C"
+              ]
+            ],
+            "tension": [
+              [
+                "G/B",
+                "G",
+                "G7"
+              ],
+              [
+                "Adim",
+                "Cm/G",
+                "F7"
+              ],
+              [
+                "A7",
+                "C/G",
+                "Gsus4"
+              ]
+            ]
+          }
+        },
+        "newman": {
+          "calma": [
+            "7//11|7/add9/11|7/add9/7",
+            "7/7/7|0/add9/7|0/add9/0",
+            "7/maj7/7|7/7/7|0/add9/7"
+          ],
+          "tension": [
+            "7//2|7/add9/2|2/sus4/2",
+            "7/maj7/11|7/maj7/7|7/7/7",
+            "7/maj7/7|7//7|7/sus4/7"
+          ],
+          "outputs": {
+            "calma": [
+              [
+                "G/B",
+                "Gadd9/B",
+                "Gadd9"
+              ],
+              [
+                "G7",
+                "Cadd9/G",
+                "Cadd9"
+              ],
+              [
+                "Gmaj7",
+                "G7",
+                "Cadd9/G"
+              ]
+            ],
+            "tension": [
+              [
+                "G/D",
+                "Gadd9/D",
+                "Dsus4"
+              ],
+              [
+                "Gmaj7/B",
+                "Gmaj7",
+                "G7"
+              ],
+              [
+                "Gmaj7",
+                "G",
+                "Gsus4"
+              ]
+            ]
+          }
+        },
+        "goransson": {
+          "calma": [
+            "7//7|7/7/7|7/7/7",
+            "7/m/7|7//7|7//7",
+            "7/sus4/7|7/sus4/7|9/m7/9"
+          ],
+          "tension": [
+            "7//7|7/7/7|7/7/7",
+            "7/m/7|7/sus4/7|7/sus4/7",
+            "7/sus4/7|0/sus4/0|0/sus4/0"
+          ],
+          "outputs": {
+            "calma": [
+              [
+                "G",
+                "G7",
+                "G7"
+              ],
+              [
+                "Gm",
+                "G",
+                "G"
+              ],
+              [
+                "Gsus4",
+                "Gsus4",
+                "Am7"
+              ]
+            ],
+            "tension": [
+              [
+                "G",
+                "G7",
+                "G7"
+              ],
+              [
+                "Gm",
+                "Gsus4",
+                "Gsus4"
+              ],
+              [
+                "Gsus4",
+                "Csus4",
+                "Csus4"
+              ]
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

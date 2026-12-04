@@ -1,0 +1,177 @@
+{
+  "base": "4ca3d16",
+  "candidate": "style bundle (not approved)",
+  "selection": "first changed same-length route per affected profile, preferring unused materials; exploratory, not representative",
+  "records": [
+    {
+      "id": "p01",
+      "composer": "goransson",
+      "source": "F# Bm/D E7 Amaj7",
+      "mood": "nostalgia",
+      "ending": "auto",
+      "route": 1,
+      "before": [
+        "F#",
+        "Bm/D",
+        "E7",
+        "Amaj7",
+        "Amaj7",
+        "A",
+        "A"
+      ],
+      "after": [
+        "F#",
+        "Bm/D",
+        "E7",
+        "Amaj7",
+        "A7",
+        "A",
+        "Aadd9"
+      ]
+    },
+    {
+      "id": "p02",
+      "composer": "newman",
+      "source": "Gm Ab/G Cm/G D7",
+      "mood": "tension",
+      "ending": "open",
+      "route": 1,
+      "before": [
+        "Gm",
+        "Ab/G",
+        "Cm/G",
+        "D7",
+        "Dmaj7",
+        "D",
+        "D7"
+      ],
+      "after": [
+        "Gm",
+        "Ab/G",
+        "Cm/G",
+        "D7",
+        "Dmaj7",
+        "D",
+        "Dsus4"
+      ]
+    },
+    {
+      "id": "p03",
+      "composer": "giacchino",
+      "source": "Bbmaj7 D7 Gm9 Ebm",
+      "mood": "asombro",
+      "ending": "auto",
+      "route": 2,
+      "before": [
+        "Bbmaj7",
+        "D7",
+        "Gm9",
+        "Ebm",
+        "Ab7",
+        "Db7",
+        "Gbadd9"
+      ],
+      "after": [
+        "Bbmaj7",
+        "D7",
+        "Gm9",
+        "Ebm",
+        "Ab7",
+        "Dbsus4",
+        "Gbsus4"
+      ]
+    },
+    {
+      "id": "p04",
+      "composer": "herrmann",
+      "source": "Ebm Ab Ebm Gb",
+      "mood": "calma",
+      "ending": "auto",
+      "route": 1,
+      "before": [
+        "Ebm",
+        "Ab",
+        "Ebm",
+        "Gb",
+        "Ebm",
+        "Ebdim",
+        "Cdim"
+      ],
+      "after": [
+        "Ebm",
+        "Ab",
+        "Ebm",
+        "Gb",
+        "Gb7",
+        "Gb",
+        "Gbadd9"
+      ]
+    },
+    {
+      "id": "p05",
+      "composer": "elfman",
+      "source": "Dmaj7#11 E/D Dmaj7#11 E/D",
+      "mood": "contraste",
+      "ending": "open",
+      "route": 1,
+      "before": [
+        "Dmaj7#11",
+        "E/D",
+        "Dmaj7#11",
+        "E/D",
+        "Fdim",
+        "Ddim",
+        "A#7"
+      ],
+      "after": [
+        "Dmaj7#11",
+        "E/D",
+        "Dmaj7#11",
+        "E/D",
+        "G#m",
+        "E",
+        "Fdim"
+      ]
+    },
+    {
+      "id": "p06",
+      "composer": "horner",
+      "source": "F/A Bb Bbm F/C C7",
+      "mood": "esperanza",
+      "ending": "closed",
+      "route": 3,
+      "before": [
+        "F/A",
+        "Bb",
+        "Bbm",
+        "F/C",
+        "C7",
+        "F/C",
+        "Dm",
+        "F"
+      ],
+      "after": [
+        "F/A",
+        "Bb",
+        "Bbm",
+        "F/C",
+        "C7",
+        "Em",
+        "C",
+        "F"
+      ]
+    },
+    {
+      "id": "control",
+      "source": "C G",
+      "before": [
+        "C",
+        "G"
+      ],
+      "after": [
+        "C",
+        "G"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,173 @@
+{
+  "cases": 240,
+  "solutions": 180,
+  "abstentions": 60,
+  "operations": {
+    "append": 96,
+    "hold": 36,
+    "replayVariant": 36,
+    "replayReduced": 12
+  },
+  "baselineArrivalEvents": 108,
+  "candidateArrivalEvents": 36,
+  "arrivalCases": 36,
+  "examples": [
+    {
+      "family": "major arrival",
+      "source": "C F Dm G7",
+      "task": "arrival",
+      "operation": "append",
+      "chords": [
+        "C"
+      ],
+      "action": "Prueba terminar en C. El acorde anterior ya prepara esa llegada."
+    },
+    {
+      "family": "minor arrival",
+      "source": "Am Dm E7",
+      "task": "arrival",
+      "operation": "append",
+      "chords": [
+        "Am"
+      ],
+      "action": "Prueba terminar en Am. El acorde anterior ya prepara esa llegada."
+    },
+    {
+      "family": "inverted dominant",
+      "source": "C F G7/B",
+      "task": "arrival",
+      "operation": "append",
+      "chords": [
+        "C"
+      ],
+      "action": "Prueba terminar en C. El acorde anterior ya prepara esa llegada."
+    },
+    {
+      "family": "delay dominant",
+      "source": "Am Dm E7",
+      "task": "continue",
+      "operation": "hold",
+      "chords": [],
+      "action": "Prueba mantener E7 antes de resolver."
+    },
+    {
+      "family": "suspended ending",
+      "source": "C F Gsus4",
+      "task": "open",
+      "operation": "hold",
+      "chords": [],
+      "action": "Prueba mantener Gsus4 un poco más antes de decidir el siguiente acorde."
+    },
+    {
+      "family": "single chord",
+      "source": "Am",
+      "task": "continue",
+      "operation": "hold",
+      "chords": [],
+      "action": "Prueba cambiar la duración o el registro de Am sin añadir otra armonía."
+    },
+    {
+      "family": "prepared continuation",
+      "source": "C F G7",
+      "task": "continue",
+      "operation": "append",
+      "chords": [
+        "C"
+      ],
+      "action": "Prueba llegar a C antes de añadir más acordes."
+    },
+    {
+      "family": "minor color",
+      "source": "C G Am",
+      "task": "vary",
+      "operation": "replayVariant",
+      "chords": [
+        "C",
+        "G",
+        "Amadd9"
+      ],
+      "action": "Repite tu idea y cambia solo Am por Amadd9."
+    },
+    {
+      "family": "inverted color",
+      "source": "C F C/E",
+      "task": "vary",
+      "operation": "replayVariant",
+      "chords": [
+        "C",
+        "F",
+        "Cadd9/E"
+      ],
+      "action": "Repite tu idea y cambia solo C/E por Cadd9/E."
+    },
+    {
+      "family": "modal color",
+      "source": "Dm G Dm G",
+      "task": "vary",
+      "operation": "replayVariant",
+      "chords": [
+        "Dm",
+        "G",
+        "Dm",
+        "Gadd9"
+      ],
+      "action": "Repite tu idea y cambia solo G por Gadd9."
+    },
+    {
+      "family": "written pedal",
+      "source": "Gm C/G Gm C/G",
+      "task": "pedal",
+      "operation": "append",
+      "chords": [
+        "Gm"
+      ],
+      "action": "Mantén el bajo de G y recupera Gm encima."
+    },
+    {
+      "family": "recall original",
+      "source": "Am F C G",
+      "task": "recover",
+      "operation": "append",
+      "chords": [
+        "Am"
+      ],
+      "action": "Recupera Am, el primer acorde de tu idea."
+    },
+    {
+      "family": "repeat reduction",
+      "source": "Am Am F F C",
+      "task": "simplify",
+      "operation": "replayReduced",
+      "chords": [
+        "Am",
+        "F",
+        "C"
+      ],
+      "action": "Prueba unir los acordes iguales en una sola armonía, conservando su duración total."
+    },
+    {
+      "family": "recurrent cell",
+      "source": "C G C G",
+      "task": "develop",
+      "operation": "append",
+      "chords": [
+        "C",
+        "G"
+      ],
+      "action": "Recupera este pequeño grupo de acordes. Prueba variar cuánto dura cada uno."
+    },
+    {
+      "family": "chromatic contrast",
+      "source": "Am F C G",
+      "task": "contrast",
+      "operation": "append",
+      "chords": [
+        "E",
+        "Am"
+      ],
+      "action": "Prueba el giro a E y recupera después Am."
+    }
+  ],
+  "failures": [],
+  "scope": "Task-directed symbolic checks. Related transpositions, not independent repertoire. Baseline first route is not optimized for the arrival task. No perceptual or timing validation."
+}
