@@ -22,5 +22,12 @@ El registro de Android mostró un fallo del proceso de renderizado de WebView 12
 ## Publicación y restauración
 
 - La etiqueta `pre-sendaharmonic-2026-12-04` apunta al último `main` de Cinemático Studio. La entrega oficial `v0.2.0` apunta a la revisión aprobada de SendaHarmonic y contiene APK, checksum y metadata de compilación.
-- Para volver atrás, restaura el contenido Web/PWA de esa etiqueta en un commit nuevo con un identificador de caché superior a v98. Conserva el mismo ámbito y almacenamiento. En Android se necesita recompilar el árbol restaurado con el mismo identificador y certificado y un código superior a 11 para permitir actualizar en sitio.
+- Para volver atrás, restaura el contenido Web/PWA de esa etiqueta en un commit nuevo con un identificador de caché superior a v99. Conserva el mismo ámbito y almacenamiento. En Android se necesita recompilar el árbol restaurado con el mismo identificador y certificado y un código superior a 11 para permitir actualizar en sitio.
 - `live/build_amxd.py --check` verifica el empaquetado y que el núcleo de Max proviene de `engine.js`. La compatibilidad comprobada es estructural y de simulación. La prueba interactiva en Ableton Live 12 y la escucha en un teléfono físico requieren a sus respectivos equipos.
+
+
+## Ajustes de aceptación
+
+Se corrige el entorno de la prueba Android que falló por ausencia de `adb` en PATH y ausencia del AVD `senda-ci`: se exportan las rutas del SDK, se define un directorio de AVD explícito, se selecciona un perfil de dispositivo no interactivo y se verifica su creación antes de arrancar. La prueba de arranque, audio y recuperación sigue siendo obligatoria; no se considera aprobada hasta un resultado verde.
+
+Crear conserva las tres rutas, escucha completa y breve, ritmo, acceso al análisis y piano interpretado. Se eliminan las justificaciones genéricas, los bloques de gestos y desarrollo de frase y la explicación estilística de cada propuesta. Permanecen solo los hechos contextuales de memoria/modalidad y la atribución breve de fuentes. En Mis acordes se eliminan párrafos redundantes sin perder las notas, coincidencias, hipótesis tonales y detalles técnicos. La caché se incrementa a v99. El motor y los archivos Max no se modifican.
