@@ -29,9 +29,9 @@ public final class MainActivity extends Activity {
         super.onCreate(savedInstanceState);
 
         FrameLayout viewport = new FrameLayout(this);
-        viewport.setBackgroundColor(0xFF18191B);
+        viewport.setBackgroundColor(0xFF151D18);
         webView = new WebView(this);
-        webView.setBackgroundColor(0xFF18191B);
+        webView.setBackgroundColor(0xFF151D18);
         viewport.addView(webView, new FrameLayout.LayoutParams(
                 FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT));
 
