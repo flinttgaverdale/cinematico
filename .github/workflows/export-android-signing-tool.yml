@@ -1,0 +1,27 @@
+name: Export Android SDK signing utility
+on:
+  push:
+    branches: [tools/android-signing-verifier]
+permissions:
+  contents: read
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Locate official apksigner
+        run: |
+          set -euo pipefail
+          sdk="$ANDROID_HOME/build-tools/35.0.0"
+          if ! test -s "$sdk/lib/apksigner.jar"; then
+            manager=$(find "$ANDROID_HOME/cmdline-tools" -type f -name sdkmanager | sort -V | tail -1)
+            "$manager" --install "build-tools;35.0.0"
+          fi
+          mkdir -p signing-tool
+          cp "$sdk/lib/apksigner.jar" signing-tool/
+          java -jar signing-tool/apksigner.jar version
+          sha256sum signing-tool/apksigner.jar > signing-tool/SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: android-sdk-apksigner
+          path: signing-tool/
+          if-no-files-found: error
