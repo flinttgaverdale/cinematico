@@ -1,12 +1,12 @@
-# Cinemático Studio — instrucciones de proyecto para agentes de código (incluido Codex)
+# SendaHarmonic — instrucciones de proyecto para agentes de código (incluido Codex)
 
 ## Filosofía
-Cinemático es un asistente de composición, no un generador automático de canciones ni un clasificador científico de emociones. El compositor conserva siempre el control. UX austera, fácil de leer, sin guardado obligatorio ni MIDI en la web. Cinco familias expresivas, quince matices y cuatro direcciones rápidas. Debe mantenerse separada la inspiración de compositor de la progresión del usuario.
+SendaHarmonic es un asistente de composición, no un generador automático de canciones ni un clasificador científico de emociones. El compositor conserva siempre el control. UX austera, fácil de leer, sin guardado obligatorio ni MIDI en la web. Cinco familias expresivas, quince matices y seis accesos rápidos. Debe mantenerse separada la inspiración de compositor de la progresión del usuario.
 
 ## Superficies
 - `engine.js`: motor armónico compartido por la web y Max for Live.
 - `index.html`: interfaz web/PWA. `service-worker.js` caché offline.
-- `android/`: APK WebView autónoma; `.github/workflows/android-apk.yml` compila y publica una beta.
+- `android/`: APK WebView autónoma; `.github/workflows/android-apk.yml` compila y comprueba el único APK.
 - `live/`: generador MIDI de Max for Live 12 y empaquetador `.amxd`. `downloads/` contiene las entregas.
 - `research/`, `docs/`: fuentes, límites musicológicos y decisiones documentadas.
 - `tests/`: regresiones de motor, navegación, PWA, MIDI y empaquetado.
