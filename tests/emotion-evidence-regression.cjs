@@ -79,8 +79,9 @@ assert.equal(E.emotionalContinuations(basic,'suspense')[0].direction,'mantener t
 assert.equal(E.emotionalContinuations(basic,'asombro')[0].direction,'cambiar dirección');
 assert.ok(E.emotionalContinuations(basic,'esperanza').some(x=>x.chords.at(-1).includes('add9')));
 const html=fs.readFileSync(path.join(root,'index.html'),'utf8');
-assert.ok(html.includes('q.arcSummary||q.gestureSummary'),'Show the harmonic arc directly in Create');
-assert.ok(html.includes('Gesto armónico: '),'Keep the detailed harmonic gesture behind optional explanation');
+const create=html.slice(html.indexOf('function simpleExplore()'),html.indexOf('function clearSimpleSuggestions()'));
+assert.ok(!create.includes('q.arcSummary')&&!create.includes('q.gestureSummary'),'Keep musical arc evidence in the engine, not generic prose in Create');
+assert.ok(create.includes('q.chords.map')&&create.includes("audition('Escuchar'")&&create.includes('data-harmonic-memory')&&create.includes('data-modal-continuity'),'Keep chord proposals, listening and factual contextual clues');
 assert.ok(html.includes('id="simpleMood"'),'Keep all 15 intentions opt-in');
 assert.ok(!html.includes('id="save"'),'Do not reintroduce an unwanted notebook');
 console.log('PASS evidence-aware emotions: '+cases+' contexts, '+paths+' tested suggestions, '+changedEndings+' different-destination contexts, '+suspended+' suspended endings.');
