@@ -50,23 +50,42 @@ async function main() {
   assert.equal(await page.evaluate(() => localStorage.getItem('cinematico-workspace-v2')), 'advanced');
   console.log('PASS Android WebView: portada, teclado, propuestas, datos del usuario y piano offline');
 
-  // Intentionally terminate this test renderer to exercise WebViewClient recovery.
-  const renderer = await page.context().newCDPSession(page);
-  void renderer.send('Page.crash').catch(() => {});
+  // Page.crash is not a reliable renderer termination command in Android WebView.
+  // Ask the debug-only Activity hook to terminate the actual renderer via Android's API.
+  const beforeTargets = await (await fetch(endpoint + '/json/list')).json();
+  const oldIds = new Set(beforeTargets.map(target => target.id));
+  shell('logcat', '-c');
+  shell('am', 'start', '-W', '-n', activity, '-f', '0x20000000', '--ez', 'senda_test_terminate_renderer', 'true');
+  await waitFor(() => shell('logcat', '-d', '-s', 'SendaHarmonic:V', '*:S').includes('WebView renderer ended.'), 'The native WebViewClient did not receive renderer termination');
+  assert.equal(shell('pidof', app), pid, 'The activity process survives the renderer termination');
+  let lastXml = '';
   const retryBounds = await waitFor(() => {
    const xmlFile = '/data/local/tmp/senda-webview-test.xml';
    shell('uiautomator', 'dump', xmlFile);
-   return shell('cat', xmlFile).match(/text="Volver a intentar"[^>]+bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"/);
-  }, 'The native retry prompt never appeared');
-  assert.equal(shell('pidof', app), pid, 'The activity process survives the renderer crash');
+   lastXml = shell('cat', xmlFile);
+   const node = lastXml.match(/<node\b[^>]*text="Volver a intentar"[^>]*>/i)?.[0];
+   return node?.match(/bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"/);
+  }, 'The native retry prompt never appeared').catch(error => {
+   console.error('Last native UI dump:', lastXml.slice(0, 8000));
+   throw error;
+  });
   const [,left,top,right,bottom] = retryBounds.map(Number);
   shell('input', 'tap', String((left+right)>>1), String((top+bottom)>>1));
-  const recovered = await waitFor(() => browser.contexts().flatMap(context => context.pages()).find(item => item !== page && item.url() === studioUrl), 'The retry did not open a new WebView');
+  await waitFor(async () => {
+   try {
+    const targets = await (await fetch(endpoint + '/json/list')).json();
+    return targets.find(target => !oldIds.has(target.id) && target.url === studioUrl);
+   } catch { return false; }
+  }, 'The retry did not open a new WebView target');
+  if (browser.isConnected()) await browser.close().catch(() => {});
+  browser = await chromium.connectOverCDP(endpoint, {noDefaults:true});
+  const recovered = await waitFor(() => browser.contexts().flatMap(context => context.pages()).find(item => item.url() === studioUrl), 'The recovered WebView could not be inspected');
   await recovered.locator('#welcomeEnter').click();
   assert.equal(await recovered.locator('body').getAttribute('data-study'), 'chords', 'Renderer recovery preserves the saved workspace');
+  assert.equal(await recovered.evaluate(() => localStorage.getItem('cinematico-workspace-v2')), 'advanced');
   console.log('PASS Android WebView: la aplicación sobrevive a la caída, reintenta y conserva el espacio');
  } finally {
-  if(browser) await browser.close();
+  if(browser?.isConnected()) await browser.close().catch(() => {});
   adb('forward', '--remove', 'tcp:' + port);
  }
 }

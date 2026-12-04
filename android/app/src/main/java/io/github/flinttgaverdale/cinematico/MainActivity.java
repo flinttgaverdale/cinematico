@@ -2,6 +2,7 @@ package io.github.flinttgaverdale.cinematico;
 
 import android.app.Activity;
 import android.content.pm.ApplicationInfo;
+import android.content.Intent;
 import android.graphics.Insets;
 import android.util.Log;
 import android.net.Uri;
@@ -17,6 +18,7 @@ import android.webkit.WebResourceResponse;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
+import android.webkit.WebViewRenderProcess;
 import android.widget.Button;
 import android.widget.FrameLayout;
 import android.widget.LinearLayout;
@@ -54,6 +56,19 @@ public final class MainActivity extends Activity {
         }
         setContentView(viewport);
         openStudio();
+    }
+
+    @Override
+    protected void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        // CI fault injection only: release builds never honor this intent extra.
+        if ((getApplicationInfo().flags & ApplicationInfo.FLAG_DEBUGGABLE) == 0
+                || Build.VERSION.SDK_INT < Build.VERSION_CODES.Q || webView == null
+                || !intent.getBooleanExtra("senda_test_terminate_renderer", false)) return;
+        WebViewRenderProcess renderer = webView.getWebViewRenderProcess();
+        if (renderer != null) {
+            Log.i(TAG, "Debug renderer termination requested: " + renderer.terminate());
+        }
     }
 
     private void openStudio() {
