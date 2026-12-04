@@ -35,18 +35,27 @@ for(const size of [192,512]){
  const decoded=zlib.inflateSync(Buffer.concat(rawIDAT));
  const stride=1+size*3;
  assert.equal(decoded.length,size*stride);
+ const background=Buffer.from(manifest.background_color.slice(1),"hex");
  let nonZero=0;
+ let maxRadius=0;
  for(let y=0;y<size;y++){
   assert.equal(decoded[y*stride],0,'Scanline uses filter 0');
   for(let x=0;x<size;x++){
    const offset=y*stride+1+x*3;
-   nonZero+=decoded[offset]!==23||decoded[offset+1]!==26||decoded[offset+2]!==28?1:0;
+   if(!decoded.subarray(offset,offset+3).equals(background)){
+    nonZero++;
+    maxRadius=Math.max(maxRadius,Math.hypot(x+.5-size/2,y+.5-size/2));
+   }
   }
  }
- assert.ok(nonZero>size*size*.15&&nonZero<size*size*.3,'The symbol fits within the central maskable area');
+ assert.ok(nonZero>size*size*.06&&nonZero<size*size*.3,'The mark is clearly visible');
+ assert.ok(maxRadius<=size*.4,'The entire mark fits inside the maskable safe circle');
  assert.ok(manifest.icons.some(icon=>icon.src===src&&icon.sizes===size+'x'+size&&icon.type==='image/png'));
  assert.ok(sw.includes('./'+src),'PWA should cache installed icon '+src);
 }
+assert.equal(manifest.short_name,'SendaHarmonic');
+assert.equal(manifest.start_url,'./index.html','PWA installation URL keeps its identity');
+assert.equal(manifest.scope,'./');
 assert.ok(html.includes('href="icon-192.png"'));
 assert.ok(html.includes('href="studio.css"'));
 assert.ok(sw.includes('"./studio.css"'),'PWA must cache the stylesheet');
