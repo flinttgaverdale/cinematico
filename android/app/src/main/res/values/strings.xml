@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="webview_retry">Volver a intentar</string>
+    <string name="webview_unavailable">No se pudo iniciar Android System WebView. Comprueba que esté habilitado y actualizado.</string>
+    <string name="webview_interrupted">Se interrumpió la carga de SendaHarmonic. Puedes volver a abrir el estudio.</string>
+</resources>

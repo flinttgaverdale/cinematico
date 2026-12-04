@@ -1,75 +1,87 @@
-<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#151416"><meta name="description" content="Estudio de exploración armónica cinematográfica"><title>Cinemático — Estudio de composición</title><meta name="cinematico-release" content="0.2.0-beta.7"><meta name="cinematico-design" content="v94"><link rel="manifest" href="manifest.json"><link rel="icon" type="image/png" sizes="192x192" href="icon-192.png"><link rel="stylesheet" href="studio.css"></head><body><div class="shell"><header class="top">
-  <div class="brand">
-    <svg class="mark" viewBox="0 0 40 40" width="40" height="40" aria-hidden="true">
-      <path d="M13 5H23L9 35H0Z M29 5H39L25 35H15Z" fill="currentColor"/>
-    </svg>
-    <div><h1>cinemático<span class="brand-studio"> studio</span></h1><small>Estudio de composición</small></div>
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#151D18"><meta name="description" content="Explora tus acordes, escucha alternativas y encuentra nuevas ideas para componer."><meta name="application-name" content="SendaHarmonic"><title>SendaHarmonic · Exploración armónica</title><meta name="cinematico-release" content="0.2.0"><meta name="cinematico-design" content="senda.1"><link rel="manifest" href="manifest.json"><link rel="icon" type="image/png" sizes="192x192" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><link rel="stylesheet" href="studio.css"></head><body>
+<main class="welcome-cover" id="welcomeCover" aria-labelledby="welcomeTitle">
+  <div class="welcome-content">
+    <svg class="mark welcome-mark" viewBox="0 0 42 36" width="124" height="106" aria-hidden="true"><path d="M3 16c7-8 12-10 19-5s11 5 17-2M3 27c7-8 12-10 19-5s11 5 17-2"/></svg>
+    <h1 id="welcomeTitle"><b>Senda</b>Harmonic</h1>
+    <p class="welcome-subtitle">Exploración armónica</p>
+    <p class="welcome-line">Ideas, relaciones y caminos<br>para tu música.</p>
+    <button class="primary" id="welcomeEnter" type="button">Entrar al estudio <span aria-hidden="true">→</span></button>
+    <div class="welcome-palette" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
   </div>
-  <nav class="workspace-switch" aria-label="Modo de trabajo"><div hidden><strong id="workspaceTitle">Crear</strong><p id="workspaceDesc">Tus acordes, nuevas posibilidades. Sin necesidad de teoría musical.</p></div><div class="workspace-tabs advanced-tabs" role="group" aria-label="Áreas de Cinemático"><button id="workspaceExplore" type="button" aria-pressed="true"><svg class="module-icon" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 16 9 4m2 12 5-12"/></svg><span class="module-title">Crear</span></button><button type="button" data-study-open="chords" aria-pressed="false"><svg class="module-icon" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M3 12h3v5H3zm6-5h3v10H9zm6-4h3v14h-3z"/></svg><span class="module-title">Mis acordes<small>Analizar tu progresión</small></span></button>
- <button type="button" data-study-open="inspire" aria-pressed="false"><svg class="module-icon" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 2 12 8 18 10 12 12 10 18 8 12 2 10 8 8Z"/></svg><span class="module-title">Inspiración<small>Tonalidad y compositores</small></span></button>
- <button type="button" data-study-open="tools" aria-pressed="false"><svg class="module-icon" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 5h12M4 10h12M4 15h12M8 3v4m5 1v4m-4 1v4"/></svg><span class="module-title">Herramientas<small>Voces y transformaciones</small></span></button></div></nav>
+</main>
+<div class="shell" id="studioShell" hidden><header class="top">
+  <div class="brand">
+    <svg class="mark" viewBox="0 0 42 36" width="42" height="36" aria-hidden="true"><path d="M3 16c7-8 12-10 19-5s11 5 17-2M3 27c7-8 12-10 19-5s11 5 17-2"/></svg>
+    <div><h1><b>Senda</b>Harmonic</h1><small>Exploración armónica</small></div>
+  </div>
+  <nav class="workspace-switch" aria-label="Áreas de SendaHarmonic">
+    <div class="workspace-tabs" role="group" aria-label="Modo de trabajo">
+      <button id="workspaceExplore" type="button" aria-pressed="true"><svg class="module-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 14c3 0 5-7 8-7s3 3 6 3M5 17c3 0 5-6 8-6"/></svg><span class="module-title">Crear</span></button>
+      <button type="button" data-study-open="chords" aria-pressed="false" aria-label="Mis acordes"><svg class="module-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5.5h14v9H3zM7.7 6v8.5M12.3 6v8.5"/></svg><span class="module-title module-full">Mis acordes</span><span class="module-title module-short" aria-hidden="true">Acordes</span></button>
+      <button type="button" data-study-open="inspire" aria-pressed="false" aria-label="Inspiración"><svg class="module-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.5 12 8l5.5 2-5.5 2-2 5.5L8 12l-5.5-2L8 8Z"/></svg><span class="module-title module-full">Inspiración</span><span class="module-title module-short" aria-hidden="true">Inspira</span></button>
+      <button type="button" data-study-open="tools" aria-pressed="false" aria-label="Herramientas"><svg class="module-icon" viewBox="0 0 20 20" aria-hidden="true"><circle cx="4" cy="13.5" r="1.5"/><circle cx="10" cy="6.5" r="1.5"/><circle cx="16" cy="10.5" r="1.5"/><path d="m5 12.4 4-4.8m2.4-.2 3.2 2.2"/></svg><span class="module-title module-full">Herramientas</span><span class="module-title module-short" aria-hidden="true">Herr.</span></button>
+      <button type="button" id="workspaceAdvanced" aria-pressed="false" aria-label="Avanzado"><svg class="module-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 5h12M4 10h12M4 15h12M8 3v4m5 1v4m-4 1v4"/></svg><span class="module-title module-full">Avanzado</span><span class="module-title module-short" aria-hidden="true">Avanz.</span></button>
+    </div>
+  </nav>
 </header>
-<svg class="studio-symbols" xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" focusable="false">
-  <symbol id="art-continuity" viewBox="0 0 360 156">
-    <linearGradient id="continuity-fill" x2=".87" y2="1">
-      <stop stop-color="#642f54"/><stop offset=".48" stop-color="#d96351"/><stop offset="1" stop-color="#ffbc70"/>
-    </linearGradient>
-    <linearGradient id="continuity-ridge" x1=".1" y1="1" x2=".8" y2="0">
-      <stop stop-color="#c35b76" stop-opacity=".23"/><stop offset="1" stop-color="#ffe2a8" stop-opacity=".95"/>
-    </linearGradient>
-    <path d="M-30 87C34 148 104 151 158 89S263-39 388 32V180H-30Z" fill="url(#continuity-fill)"/>
-    <path d="M-16 132C62 176 119 169 178 99S289-5 383 66V175H-16Z" fill="#6d334f" opacity=".62"/>
-    <path d="M-30 87C34 148 104 151 158 89S263-39 388 32M-16 132C62 176 119 169 178 99S289-5 383 66"
-      fill="none" stroke="url(#continuity-ridge)" stroke-width="2"/>
-    <g fill="none" stroke="#ffd297" opacity=".69" stroke-width=".65">
-      <path d="M-24 98C45 155 111 155 163 92S272-29 388 40M-28 104C41 161 115 159 166 96S274-21 388 46M-30 112C42 167 118 163 171 102S278-15 388 53M-28 120C48 175 123 169 175 107S282-7 388 60"/>
-      <path d="M79 146C130 138 155 110 192 72S291 4 346 42M84 152C134 144 160 117 197 79S294 11 353 48M88 158C140 151 166 124 203 86S297 18 359 52"/>
-    </g>
-    <circle cx="274" cy="20" r="2.1" fill="#ffe4b1"/>
-  </symbol>
-  <symbol id="art-transformation" viewBox="0 0 360 156">
-    <linearGradient id="transformation-fill" x1="0" y1="1" x2="1" y2="0">
-      <stop stop-color="#266e82"/><stop offset=".6" stop-color="#48a8a7"/><stop offset="1" stop-color="#b9efd6"/>
-    </linearGradient>
-    <linearGradient id="transformation-shadow" x2=".86" y2="1">
-      <stop stop-color="#87dace"/><stop offset=".58" stop-color="#3f858e"/><stop offset="1" stop-color="#24335a"/>
-    </linearGradient>
-    <path d="M-32 104Q40 75 103 81T224 57Q288-8 389 10V141Q317 111 250 132T112 145Q44 128-32 161Z" fill="url(#transformation-fill)"/>
-    <path d="M-22 148Q66 91 148 117T279 97Q329 63 389 89V173H-22Z" fill="url(#transformation-shadow)"/>
-    <g fill="none" stroke="#c9f5e4" opacity=".71" stroke-width=".7">
-      <path d="M-24 107Q40 83 103 89T226 64Q289-1 389 17M-24 114Q40 90 103 96T227 71Q291 6 389 24M-24 121Q40 97 103 103T230 78Q294 13 389 30M-24 129Q44 104 105 110T234 85Q297 21 389 37M-22 137Q49 110 111 116T240 92Q302 28 389 44"/>
-      <path d="M103 149Q201 170 280 113T389 104M107 155Q205 176 283 120T389 111M110 161Q210 183 286 126T389 118"/>
-    </g>
-    <path d="M-32 104Q40 75 103 81T224 57Q288-8 389 10M-22 148Q66 91 148 117T279 97Q329 63 389 89" fill="none" stroke="#dcffeb" stroke-width="1.6" opacity=".85"/>
-  </symbol>
-  <symbol id="art-contrast" viewBox="0 0 360 156">
-    <linearGradient id="contrast-fill" x2="1" y2=".78">
-      <stop stop-color="#f89191"/><stop offset=".58" stop-color="#ba587e"/><stop offset="1" stop-color="#743d91"/>
-    </linearGradient>
-    <linearGradient id="contrast-fold" x1=".8" y1="0" x2=".2" y2="1">
-      <stop stop-color="#d5a4f5"/><stop offset=".52" stop-color="#8664bb"/><stop offset="1" stop-color="#34264a"/>
-    </linearGradient>
-    <path d="M-40 137Q78 160 155 107Q222 57 221-21H-40Z" fill="url(#contrast-fill)"/>
-    <path d="M110 169Q171 139 189 105T244 38Q298-10 393 11V169Z" fill="url(#contrast-fold)"/>
-    <path d="M151 175Q250 151 274 94Q301 35 391 43V175Z" fill="#583777" opacity=".82"/>
-    <g fill="none" stroke="#f4bedc" stroke-width=".72" opacity=".65">
-      <path d="M-12 133Q79 147 151 100T211-22M-12 126Q77 140 146 94T202-22M-12 117Q71 133 140 88T193-22"/>
-      <path d="M121 172Q181 141 200 108T255 41Q307-4 393 18M131 172Q189 145 209 111T263 45Q313 1 393 25M141 173Q195 150 217 115T272 49Q321 6 393 32M154 175Q203 153 225 119T283 54Q328 11 393 39"/>
-      <path d="M167 176Q255 153 283 95T393 49M179 178Q266 156 291 97T393 55M193 180Q273 160 299 100T393 62M208 180Q281 163 308 103T393 70"/>
-    </g>
-    <path d="M110 169Q171 139 189 105T244 38Q298-10 393 11" fill="none" stroke="#f5d3ff" stroke-width="1.7" opacity=".84"/>
-  </symbol>
-</svg>
-<main><section class="simple-create" aria-labelledby="compositionHeading"><div class="create-grid"><div class="simple-fields"><div><h2 id="compositionHeading"><label for="simpleChords">Tu progresión</label></h2><textarea id="simpleChords" placeholder="Am F C G" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" aria-describedby="simpleChordsHelp" rows="1"></textarea><p id="simpleChordsHelp">Separa los acordes con espacios.</p></div></div>
-<div class="simple-settings"><div class="simple-intention"><p class="simple-section-title" id="simpleIntentTitle">Intención musical</p><div class="simple-intent-pills" role="group" aria-labelledby="simpleIntentTitle">
-<button type="button" data-quick-intent="esperanza" aria-pressed="true" aria-label="Esperanza / apertura musical" aria-describedby="simpleIntentHelp"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10L17 3M2 10L17 17"/></svg><span>Esperanza</span></button>
-<button type="button" data-quick-intent="suspense" aria-pressed="false" aria-describedby="simpleIntentHelp"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 7H18M2 13H18"/></svg><span>Tensión</span></button>
-<button type="button" data-quick-intent="asombro" aria-pressed="false" aria-describedby="simpleIntentHelp"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 13H6L9 4L12 16L15 9H18"/></svg><span>Asombro</span></button>
-<button type="button" data-quick-intent="contraste" aria-pressed="false" aria-describedby="simpleIntentHelp"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 14H7V6H18"/></svg><span>Contraste</span></button>
-</div>
-<p class="simple-intent-help" id="simpleIntentHelp" aria-live="polite">Busca más luz y apertura armónica.</p>
-<details class="simple-nuances" id="simpleNuances"><summary>Más matices</summary><div class="simple-nuance-content"><label for="simpleMood">Matiz</label><select id="simpleMood"><optgroup label="Luz y expansión"><option value="esperanza" selected>Esperanza / apertura</option><option value="alegria">Alegría</option><option value="epica">Épica</option></optgroup><optgroup label="Calma y cercanía"><option value="calma">Calma</option><option value="ternura">Ternura</option><option value="nostalgia">Nostalgia</option></optgroup><optgroup label="Melancolía y sombra"><option value="melancolia">Melancolía</option><option value="tristeza">Tristeza</option><option value="oscuridad">Oscuridad</option></optgroup><optgroup label="Tensión e incertidumbre"><option value="tension">Tensión</option><option value="suspense">Suspense</option><option value="inquietud">Inquietud</option><option value="misterio">Misterio</option></optgroup><optgroup label="Cambio y asombro"><option value="contraste">Contraste inesperado</option><option value="asombro">Asombro / magia</option></optgroup></select><p>La intención orienta las propuestas; la emoción depende también de cómo suenan.</p></div></details></div><div class="simple-setup"><div class="simple-reference-fields"><div><label class="simple-reference-label" for="simpleReference">Compositor</label><select id="simpleReference"><option value="">Sin referencia</option></select></div><div id="simpleEndingGroup" hidden><label class="simple-reference-label" for="simpleEnding">Final de frase</label><select id="simpleEnding"><option value="auto">Libre</option><option value="closed">Buscar una llegada</option><option value="open">Dejarla abierta</option></select></div></div>
-<div class="simple-actions"><button class="primary" id="simpleExplore" type="button">Ver propuestas <span aria-hidden="true">→</span></button></div></div></div></div><p class="simple-feedback" id="simpleFeedback" role="status" aria-live="polite"></p><div id="simpleResults" class="simple-results" aria-live="polite"></div><p id="simpleListenStatus" class="simple-listen-status" role="status" aria-live="polite"></p><p class="simple-depth-note"><button type="button" id="workspaceAdvanced" class="simple-deep-link">Abrir estudio avanzado</button></p></section><section class="advanced-navigation" id="advancedNavigation" tabindex="-1" aria-label="Estudio avanzado"><h2 id="areaHeading">Estudio avanzado</h2><p class="area-intro" id="areaIntro">Elige Mis acordes, Inspiración o Herramientas.</p></section><div class="layout"><section class="panel reference-flow" data-study-panel="inspire"><div class="head"><b>Círculo de quintas</b><span class="kicker">Selecciona una tónica</span></div><div class="circlewrap"><svg id="circle" class="circle" viewBox="0 0 420 420" role="group" aria-label="Círculo de quintas interactivo"></svg></div><div class="reference-controls"><div class="caption">Referencia · <strong id="keyCaption">C</strong></div><div class="field"><label for="quickKey">Tonalidad</label><select id="quickKey" aria-label="Seleccionar tonalidad"></select></div><div class="field"><label for="emotion">Intención</label><select id="emotion"></select></div><div class="field full"><label for="mode">Modo</label><select id="mode"><option value="">Modo automático</option></select><div class="note" id="modeNote"></div></div><div class="field"><label for="composer">Compositor</label><select id="composer" aria-describedby="composerContextNote"></select><p class="reference-style-note" id="composerContextNote">Referencia elegida por ti.</p></div><div class="buttons"><span class="auto-update" role="status">Actualización automática</span><button class="secondary" id="reset" aria-label="Restablecer">↺</button></div></div><article class="panel heroresult"><div class="kicker" id="eyebrow">Ideas de referencia</div><h2 id="title">Do · Mayor</h2><details class="help-details"><summary aria-label="Más sobre la referencia">Más</summary><p class="tech-caption" id="referenceScopeNote">Ejemplo de referencia independiente de tus acordes.</p><p id="description"></p><div class="scale" id="scale"></div></details></article><article class="panel card"><div class="cardhead"><b>Acordes para tocar</b></div><div class="chords" id="chords"></div><details class="help-details"><summary aria-label="Más sobre los acordes del modo">Más</summary><p id="chordNote"></p></details></article><article class="panel card"><div class="cardhead"><b>Idea emocional</b><span id="emotionName"></span></div><div class="progress" id="emotionProgress"></div><div class="insight" id="emotionNote"></div></article><article class="reference-language-panel"><div class="cardhead"><b>Lenguaje del compositor</b><span id="composerName"></span></div><p class="reference-style-note">Ejemplos independientes de tu progresión.</p><div class="field" style="margin:10px 0 14px"><label for="composerHere">Compositor de referencia</label><select id="composerHere" aria-label="Elegir compositor desde lenguaje de referencia"></select></div><div class="progress" id="signature"></div><details class="help-details"><summary aria-label="Más sobre el lenguaje del compositor">Más</summary><p id="signatureNote"></p><p class="copy" id="devices"></p></details><div class="composer-explorations" id="composerExplorations" aria-live="polite"></div></article></section><section class="results"><div class="grid"><details class="study-tool" data-study-panel="tools"><summary>Cómo enlazar los acordes</summary><article class="panel card full"><div class="vl-controls"><div class="field full"><label for="vlStyle">Estilo</label><select id="vlStyle" aria-label="Estilo de conducción de voces"><option value="cinematic">Cinematográfica</option><option value="classical">Clásica</option><option value="minimal">Minimalista</option></select></div><div class="field full"><label for="vlSource">Material</label><select id="vlSource"><option value="emotion">Idea emocional</option><option value="signature">Referencia del compositor</option></select></div></div><p class="vl-summary voiceleading-hint" id="voiceLeadingHint">Desliza para ver todo el gráfico.</p><div id="voiceLeading" class="voiceleading" aria-live="polite"></div><details class="help-details voice-edit" id="vlEditDetails"><summary>Fijar o liberar notas</summary><div class="vl-controls"><div class="field full"><label for="vlChord">Acorde</label><select id="vlChord"></select></div><div class="field"><label for="vlVoice">Voz</label><select id="vlVoice"><option value="0">Bajo</option><option value="1">Tenor</option><option value="2">Alto</option><option value="3">Soprano</option></select></div><div class="field"><label for="vlPitch">Nota</label><select id="vlPitch"></select></div><button class="secondary" id="vlLock" type="button">Fijar nota</button><button class="secondary" id="vlClear" type="button">Liberar todas</button></div><div id="vlLocks" class="vl-summary"></div></details><details class="help-details"><summary>Sobre el estilo elegido</summary><p class="vl-style-note" id="vlStyleNote" aria-live="polite"></p></details><details class="help-details"><summary>Cómo usar el gráfico</summary><p>Cada línea representa una voz. Para conservar una nota al recalcular, selecciona acorde, voz y nota y pulsa «Fijar nota». «Liberar todas» retira las restricciones.</p></details></article></details><details class="study-tool" data-study-panel="tools"><summary>Cambiar un acorde</summary><article class="panel card full"><div class="vl-controls"><div class="field"><label for="neoRoot">Nota base</label><select id="neoRoot"></select></div><div class="field"><label for="neoQuality">Tipo de acorde</label><select id="neoQuality"><option value="major">Mayor</option><option value="minor">Menor</option></select></div><div class="field full"><label for="neoOperation">Giro</label><select id="neoOperation"><option value="P">Mayor ↔ menor</option><option value="L">Conservar dos notas</option><option value="R">Probar el relativo</option><option value="S">Mover dos notas</option></select></div></div><div id="neoResult" aria-live="polite"></div><details class="help-details"><summary aria-label="Más sobre los cambios de acorde">Más</summary><ul><li><strong>P · Paralela:</strong> Do mayor → Do menor. La tercera Mi baja a Mi♭.</li><li><strong>L · Leittonwechsel:</strong> Do mayor → Mi menor. Do baja a Si.</li><li><strong>R · Relativa:</strong> Do mayor → La menor. Sol sube a La.</li><li><strong>S · SLIDE:</strong> Do mayor → Do♯ menor. Mi queda fijo; Do y Sol suben un semitono.</li></ul></details></article></details><article class="panel card full" data-study-panel="chords"><div class="cardhead"><b>Tu progresión</b></div><label for="userChords">Acordes</label><div class="vl-controls"><textarea id="userChords" placeholder="Cm Abmaj7 Fm7 G7" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="userChordsHelp" rows="2"></textarea><button class="secondary" id="userAnalyze" type="button">Ver alternativas</button><button class="secondary" id="userClear" type="button">Volver al ejemplo</button></div><div class="notation-help"><p id="userChordsHelp" class="tech-caption">Hasta 8 acordes · letras A–G, # o b.</p><details><summary>Notación</summary><p class="tech-caption">Admite tríadas, séptimas, novenas, sextas, sus2/sus4, 7sus4, madd9 y maj7#11. Ejemplos: Cmadd9, G(sus4) G (resolución escrita con dos acordes), C/Bb (bajo independiente), G7/B (inversión).</p></details></div><div id="userFeedback" class="insight" role="status" aria-live="polite"></div><div id="userProgress" class="progress"></div><div id="userAlternatives"></div><details class="study-inspect" id="studyVoicesDetails"><summary>Cómo repartir las notas</summary><div class="tech-card" id="labVoicesPanel"><p class="tech-caption">Propuesta de disposición de voces.</p><div class="vl-controls"><div class="field full"><label for="labVoiceCount">Plantilla</label><select id="labVoiceCount"><option value="4">4 voces (SATB)</option><option value="3">Tres voces</option></select></div><div class="field full"><label for="labVoiceStyle">Criterio</label><select id="labVoiceStyle"><option value="cinematic">Cinematográfico</option><option value="classical">Clásico</option><option value="sustained">Notas comunes</option><option value="contrary">Contrario al bajo</option></select></div></div><details id="labLockDetails" style="margin:12px 0"><summary>Fijar una nota de melodía o bajo</summary><p class="tech-caption">Elige la nota que quieres conservar.</p><div class="vl-controls"><div class="field full"><label for="labLockChord">Acorde</label><select id="labLockChord"></select></div><div class="field"><label for="labLockVoice">Voz</label><select id="labLockVoice"><option value="3">Soprano</option><option value="0">Bajo</option></select></div><div class="field"><label for="labLockPitch">Nota</label><select id="labLockPitch"></select></div><button type="button" class="secondary" id="labLockApply">Fijar</button><button type="button" class="secondary" id="labLockReset">Liberar todas</button></div><p class="tech-caption" id="labLockStatus">Sin notas fijadas</p></details><div id="labVoiceOutput" aria-live="polite"></div></div></details><details class="study-inspect" id="studyMore"><summary aria-label="Más sobre tus acordes">Más</summary><details class="study-inspect" id="studyTonalDetails"><summary>Posibles tonalidades</summary><div class="tonal-reading" id="userTonalReading" role="status" aria-live="polite"></div></details><details class="study-inspect" id="studyAnalysisDetails"><summary>Cómo encajan tus acordes</summary><div id="userAnalysis"></div></details></details><details class="study-inspect" id="studyProcedureDetails" hidden><summary>Probar ideas del compositor</summary><div id="studyProcedure"></div></details></article><article class="panel card full" data-study-panel="inspire"><div class="cardhead"><b>Recursos del compositor</b></div><p class="tech-caption" id="techIntro">Técnicas para probar en tu música.</p><div class="tech-grid" id="techCards"></div><details class="help-details"><summary>Cómo probar estos recursos</summary><p>Las ideas se basan en los acordes mostrados, no en una grabación o clip MIDI. Tú decides qué aplicar.</p></details></article><details class="study-tool" data-study-panel="tools"><summary>Explorar tonalidades</summary><article class="panel card full"><div class="mods" id="mods"></div><details class="help-details"><summary aria-label="Más sobre las rutas hacia otras tonalidades">Más</summary><p>Confirma la nueva tonalidad con una cadencia. Se priorizan la intención, la progresión y las relaciones armónicas. El compositor ajusta el orden. La napolitana se muestra como color, no como cambio de tonalidad.</p></details></article></details></div></section></div></main><footer class="foot"><span>Cinemático Studio</span><span>0.2.0-beta.7 · Diseño v94</span></footer></div><div class="toast" id="toast" role="status"></div>
+<main>
+<section class="simple-create" aria-labelledby="createHeading">
+  <h2 class="page-title" id="createHeading" tabindex="-1">Crear</h2>
+  <div class="create-grid">
+    <div class="simple-settings">
+      <div class="simple-intention">
+        <p class="simple-section-title" id="simpleIntentTitle">Emoción</p>
+        <div class="simple-intent-pills" role="group" aria-labelledby="simpleIntentTitle">
+          <button type="button" data-quick-intent="esperanza" aria-pressed="true" aria-label="Esperanza / apertura musical" aria-describedby="simpleIntentHelp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19c0-6-4-10-9-11 0 6 3 10 9 10 6 0 9-5 9-11-5 1-8 4-9 12Z"/></svg><span>Esperanza</span></button>
+          <button type="button" data-quick-intent="melancolia" aria-pressed="false" aria-describedby="simpleIntentHelp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 15A8 8 0 0 1 9 5a8 8 0 1 0 10 10Z"/></svg><span>Melancolía</span></button>
+          <button type="button" data-quick-intent="tension" aria-pressed="false" aria-describedby="simpleIntentHelp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 3-9 11h6l-1 7 9-11h-7Z"/></svg><span>Tensión</span></button>
+          <button type="button" data-quick-intent="epica" aria-pressed="false" aria-describedby="simpleIntentHelp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 18 5-6 2 2 5-8 6 12M12 11l3 2 2-2"/></svg><span>Épica</span></button>
+          <button type="button" data-quick-intent="misterio" aria-pressed="false" aria-describedby="simpleIntentHelp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.7-5 9.5-5 9.5 5 9.5 5-3.7 5-9.5 5-9.5-5-9.5-5Z"/><circle cx="12" cy="12" r="2"/></svg><span>Misterio</span></button>
+          <button type="button" data-quick-intent="calma" aria-pressed="false" aria-describedby="simpleIntentHelp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9c3-4 5-4 9-1s6 3 9-1M3 16c3-4 5-4 9-1s6 3 9-1"/></svg><span>Calma</span></button>
+        </div>
+        <p class="simple-intent-help sr-only" id="simpleIntentHelp" aria-live="polite">Busca más luz y apertura armónica.</p>
+        <details class="simple-nuances" id="simpleNuances"><summary aria-label="Ver todos los matices">Ver todas</summary><div class="simple-nuance-content">
+          <label for="simpleMood">Matiz</label><select id="simpleMood"><optgroup label="Luz y expansión"><option value="esperanza" selected>Esperanza / apertura</option><option value="alegria">Alegría</option><option value="epica">Épica</option></optgroup><optgroup label="Calma y cercanía"><option value="calma">Calma</option><option value="ternura">Ternura</option><option value="nostalgia">Nostalgia</option></optgroup><optgroup label="Melancolía y sombra"><option value="melancolia">Melancolía</option><option value="tristeza">Tristeza</option><option value="oscuridad">Oscuridad</option></optgroup><optgroup label="Tensión e incertidumbre"><option value="tension">Tensión</option><option value="suspense">Suspense</option><option value="inquietud">Inquietud</option><option value="misterio">Misterio</option></optgroup><optgroup label="Cambio y asombro"><option value="contraste">Contraste inesperado</option><option value="asombro">Asombro / magia</option></optgroup></select>
+        </div></details>
+      </div>
+      <div class="reference-setup">
+      <div class="simple-reference-fields create-reference">
+        <div class="field"><label for="simpleKey">Tonalidad</label><select id="simpleKey" aria-label="Tonalidad de referencia" aria-describedby="referenceBoundary"></select></div>
+        <div class="field"><label for="simpleReference">Compositor</label><select id="simpleReference"><option value="">Sin referencia</option></select></div>
+      </div>
+      <details class="simple-context">
+        <summary>Modo y contexto</summary>
+        <div class="simple-reference-fields">
+          <div class="field"><label for="simpleMode">Modo de referencia</label><select id="simpleMode" aria-describedby="referenceBoundary"></select></div>
+          <div class="field" id="simpleEndingGroup" hidden><label for="simpleEnding">Final de frase</label><select id="simpleEnding"><option value="auto">Libre</option><option value="closed">Buscar una llegada</option><option value="open">Dejarla abierta</option></select></div>
+        </div>
+        <p class="section-lead" id="referenceBoundary">La tonalidad y el modo se aplican a Inspiración.</p>
+      </details>
+      </div>
+    </div>
+    <div class="simple-fields">
+      <h3 id="compositionHeading"><label for="simpleChords">Tu progresión</label></h3>
+      <textarea id="simpleChords" placeholder="C Am F G" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" aria-describedby="simpleChordsHelp" rows="1"></textarea>
+      <p class="section-lead" id="simpleChordsHelp">Separa los acordes con espacios.</p>
+      <div class="progress create-chords simple-start-chips" id="createChords" role="group" aria-label="Vista previa de tus acordes" hidden></div>
+      <p class="grade-note" id="createGrades" hidden></p>
+      <div class="simple-actions"><button class="primary" id="simpleExplore" type="button"><svg viewBox="0 0 20 20" class="module-icon" aria-hidden="true"><path d="M8 3.5 9.5 7 13 8.5 9.5 10 8 13.5 6.5 10 3 8.5 6.5 7Z M14.5 12l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7Z"/></svg>Explorar propuestas</button><span id="simpleOriginal"></span></div>
+    </div>
+  </div>
+  <p class="simple-feedback" id="simpleFeedback" role="status" aria-live="polite"></p>
+  <div id="simpleResults" class="simple-results" aria-live="polite"></div>
+  <p id="simpleListenStatus" class="simple-listen-status" role="status" aria-live="polite"></p>
+</section><section class="advanced-navigation" id="advancedNavigation" tabindex="-1" aria-labelledby="areaHeading">
+  <div class="section-heading"><svg class="area-mark" viewBox="0 0 20 20" aria-hidden="true"><path id="areaGlyph"/></svg><h2 class="page-title" id="areaHeading">Avanzado</h2></div>
+  <div class="advanced-index" id="areaIntro">
+    <button class="advanced-entry" type="button" data-advanced-area="chords" data-disclosure="studyVoicesDetails" data-tint="notes"><svg class="module-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 15 7 11 11 13 17 6M3 9l4-3 4 2 6-4"/></svg><span>Disposición de voces</span></button>
+    <button class="advanced-entry" type="button" data-advanced-area="chords" data-disclosure="studyTonalDetails" data-tint="modal"><svg class="module-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3a7 7 0 1 0 7 7M10 3v7h7"/></svg><span>Lectura tonal</span></button>
+    <button class="advanced-entry" type="button" data-advanced-area="tools" data-disclosure="toolRoutes" data-tint="motion"><svg class="module-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 15 15 4M9 4h6v6"/></svg><span>Cambios de tonalidad</span></button>
+    <button class="advanced-entry" type="button" data-advanced-area="chords" data-disclosure="studyAnalysisDetails" data-tint="modal"><svg class="module-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10a5 5 0 1 1 10 0 5 5 0 1 1-10 0M6 10a5 5 0 1 1 10 0 5 5 0 1 1-10 0"/></svg><span>Notas comunes</span></button>
+    <button class="advanced-entry" type="button" data-advanced-area="tools" data-disclosure="toolNeo" data-tint="shift"><svg class="module-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h13m-4-3 4 3-4 3M17 14H4m4-3-4 3 4 3"/></svg><span>Giros armónicos</span></button>
+    <button class="advanced-entry" type="button" data-advanced-area="inspire" data-disclosure="composerResources" data-tint="notes"><svg class="module-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 7c3-3 5-4 8-1s4 3 6 1M3 14c3-3 5-4 8-1s4 3 6 1"/></svg><span>Recursos del compositor</span></button>
+  </div>
+</section><div class="layout"><section class="panel reference-flow" data-study-panel="inspire"><h3 class="wheel-heading">Círculo de quintas</h3><div class="circlewrap"><svg id="circle" class="circle" viewBox="0 0 420 420" role="group" aria-label="Círculo de quintas interactivo"></svg></div><div class="reference-controls"><div class="caption">Referencia · <strong id="keyCaption">C</strong></div><div class="field"><label for="quickKey">Tonalidad</label><select id="quickKey" aria-label="Seleccionar tonalidad"></select></div><div class="field"><label for="emotion">Intención</label><select id="emotion"></select></div><div class="field full"><label for="mode">Modo</label><select id="mode"><option value="">Modo automático</option></select><div class="note" id="modeNote"></div></div><div class="field"><label for="composer">Compositor</label><select id="composer" aria-describedby="composerContextNote"></select><p class="reference-style-note" id="composerContextNote">Referencia elegida por ti.</p></div><div class="buttons"><span class="auto-update" role="status">Actualización automática</span><button class="secondary" id="reset" aria-label="Restablecer">↺</button></div></div><article class="panel heroresult"><div class="kicker" id="eyebrow">Ideas de referencia</div><h2 id="title">Do · Mayor</h2><details class="help-details"><summary aria-label="Más sobre la referencia">Más</summary><p class="tech-caption" id="referenceScopeNote">Ejemplo de referencia independiente de tus acordes.</p><p id="description"></p><div class="scale" id="scale"></div></details></article><article class="panel card"><div class="cardhead"><b>Acordes para tocar</b></div><div class="chords" id="chords"></div><details class="help-details"><summary aria-label="Más sobre los acordes del modo">Más</summary><p id="chordNote"></p></details></article><article class="panel card"><div class="cardhead"><b>Idea emocional</b><span id="emotionName"></span></div><div class="progress" id="emotionProgress"></div><div class="insight" id="emotionNote"></div></article><article class="reference-language-panel"><div class="cardhead"><b>Lenguaje del compositor</b><span id="composerName"></span></div><p class="reference-style-note">Ejemplos independientes de tu progresión.</p><div class="field" style="margin:10px 0 14px"><label for="composerHere">Compositor de referencia</label><select id="composerHere" aria-label="Elegir compositor desde lenguaje de referencia"></select></div><div class="progress" id="signature"></div><details class="help-details"><summary aria-label="Más sobre el lenguaje del compositor">Más</summary><p id="signatureNote"></p><p class="copy" id="devices"></p></details><div class="composer-explorations" id="composerExplorations" aria-live="polite"></div></article></section><section class="results"><div class="grid"><details class="study-tool" data-study-panel="tools" data-tool="voices"><summary><span class="tool-heading"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 15 7 11 11 13 17 6M3 9l4-3 4 2 6-4"/></svg>Cómo enlazar los acordes</span><svg class="tool-preview" id="voicePreview" viewBox="0 0 128 34" aria-hidden="true"></svg></summary><article class="panel card full"><div class="vl-controls"><div class="field full"><label for="vlStyle">Estilo</label><select id="vlStyle" aria-label="Estilo de conducción de voces"><option value="cinematic">Cinematográfica</option><option value="classical">Clásica</option><option value="minimal">Minimalista</option></select></div><div class="field full"><label for="vlSource">Material</label><select id="vlSource"><option value="emotion">Idea emocional</option><option value="signature">Referencia del compositor</option></select></div></div><p class="vl-summary voiceleading-hint" id="voiceLeadingHint">Desliza para ver todo el gráfico.</p><div id="voiceLeading" class="voiceleading" aria-live="polite"></div><details class="help-details voice-edit" id="vlEditDetails"><summary>Fijar o liberar notas</summary><div class="vl-controls"><div class="field full"><label for="vlChord">Acorde</label><select id="vlChord"></select></div><div class="field"><label for="vlVoice">Voz</label><select id="vlVoice"><option value="0">Bajo</option><option value="1">Tenor</option><option value="2">Alto</option><option value="3">Soprano</option></select></div><div class="field"><label for="vlPitch">Nota</label><select id="vlPitch"></select></div><button class="secondary" id="vlLock" type="button">Fijar nota</button><button class="secondary" id="vlClear" type="button">Liberar todas</button></div><div id="vlLocks" class="vl-summary"></div></details><details class="help-details"><summary>Sobre el estilo elegido</summary><p class="vl-style-note" id="vlStyleNote" aria-live="polite"></p></details><details class="help-details"><summary>Cómo usar el gráfico</summary><p>Cada línea representa una voz. Para conservar una nota al recalcular, selecciona acorde, voz y nota y pulsa «Fijar nota». «Liberar todas» retira las restricciones.</p></details></article></details><details class="study-tool" data-study-panel="tools" data-tool="shift" id="toolNeo"><summary><span class="tool-heading"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h13m-4-3 4 3-4 3M17 14H4m4-3-4 3 4 3"/></svg>Cambiar un acorde</span><span class="tool-preview neo-preview" id="neoPreview" aria-hidden="true"></span></summary><article class="panel card full"><div class="vl-controls"><div class="field"><label for="neoRoot">Nota base</label><select id="neoRoot"></select></div><div class="field"><label for="neoQuality">Tipo de acorde</label><select id="neoQuality"><option value="major">Mayor</option><option value="minor">Menor</option></select></div><div class="field full"><label for="neoOperation">Giro</label><select id="neoOperation"><option value="P">Mayor ↔ menor</option><option value="L">Conservar dos notas</option><option value="R">Probar el relativo</option><option value="S">Mover dos notas</option></select></div></div><div id="neoResult" aria-live="polite"></div><details class="help-details"><summary aria-label="Más sobre los cambios de acorde">Más</summary><ul><li><strong>P · Paralela:</strong> Do mayor → Do menor. La tercera Mi baja a Mi♭.</li><li><strong>L · Leittonwechsel:</strong> Do mayor → Mi menor. Do baja a Si.</li><li><strong>R · Relativa:</strong> Do mayor → La menor. Sol sube a La.</li><li><strong>S · SLIDE:</strong> Do mayor → Do♯ menor. Mi queda fijo; Do y Sol suben un semitono.</li></ul></details></article></details><article class="panel card full" data-study-panel="chords"><div id="userProgress" class="progress" aria-label="Seleccionar acorde"></div><p class="grade-note" id="userGrades" hidden></p><p class="chord-connection" id="userLink" hidden></p><details class="chord-editor" id="chordEditor" open><summary>Editar progresión</summary><label for="userChords">Acordes</label><div class="vl-controls"><textarea id="userChords" placeholder="Cm Abmaj7 Fm7 G7" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="userChordsHelp" rows="2"></textarea><button class="secondary" id="userAnalyze" type="button">Ver alternativas</button><button class="secondary" id="userClear" type="button">Volver al ejemplo</button></div><div class="notation-help"><p id="userChordsHelp" class="tech-caption">Hasta 8 acordes · letras A–G, # o b.</p><details><summary>Notación</summary><p class="tech-caption">Admite tríadas, séptimas, novenas, sextas, sus2/sus4, 7sus4, madd9 y maj7#11. Ejemplos: Cmadd9, G(sus4) G (resolución escrita con dos acordes), C/Bb (bajo independiente), G7/B (inversión).</p></details></div></details><div id="userFeedback" class="insight" role="status" aria-live="polite"></div><div id="userAlternatives"></div><details class="study-inspect" id="studyVoicesDetails"><summary>Cómo repartir las notas</summary><div class="tech-card" id="labVoicesPanel"><p class="tech-caption">Propuesta de disposición de voces.</p><div class="vl-controls"><div class="field full"><label for="labVoiceCount">Plantilla</label><select id="labVoiceCount"><option value="4">4 voces (SATB)</option><option value="3">Tres voces</option></select></div><div class="field full"><label for="labVoiceStyle">Criterio</label><select id="labVoiceStyle"><option value="cinematic">Cinematográfico</option><option value="classical">Clásico</option><option value="sustained">Notas comunes</option><option value="contrary">Contrario al bajo</option></select></div></div><details id="labLockDetails" style="margin:12px 0"><summary>Fijar una nota de melodía o bajo</summary><p class="tech-caption">Elige la nota que quieres conservar.</p><div class="vl-controls"><div class="field full"><label for="labLockChord">Acorde</label><select id="labLockChord"></select></div><div class="field"><label for="labLockVoice">Voz</label><select id="labLockVoice"><option value="3">Soprano</option><option value="0">Bajo</option></select></div><div class="field"><label for="labLockPitch">Nota</label><select id="labLockPitch"></select></div><button type="button" class="secondary" id="labLockApply">Fijar</button><button type="button" class="secondary" id="labLockReset">Liberar todas</button></div><p class="tech-caption" id="labLockStatus">Sin notas fijadas</p></details><div id="labVoiceOutput" aria-live="polite"></div></div></details><details class="study-inspect" id="studyMore"><summary aria-label="Más sobre tus acordes">Más</summary><details class="study-inspect" id="studyTonalDetails"><summary>Posibles tonalidades</summary><div class="tonal-reading" id="userTonalReading" role="status" aria-live="polite"></div></details><details class="study-inspect" id="studyAnalysisDetails"><summary>Cómo encajan tus acordes</summary><div id="userAnalysis"></div></details></details><details class="study-inspect" id="studyProcedureDetails" hidden><summary>Probar ideas del compositor</summary><div id="studyProcedure"></div></details></article><article class="panel card full" data-study-panel="inspire" id="composerResources" tabindex="-1"><div class="cardhead"><b>Recursos del compositor</b></div><p class="tech-caption" id="techIntro">Técnicas para probar en tu música.</p><div class="tech-grid" id="techCards"></div><details class="help-details"><summary>Cómo probar estos recursos</summary><p>Las ideas se basan en los acordes mostrados, no en una grabación o clip MIDI. Tú decides qué aplicar.</p></details></article><details class="study-tool" data-study-panel="tools" data-tool="routes" id="toolRoutes"><summary><span class="tool-heading"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 10l5-3m-5 3-2 5"/></svg>Explorar tonalidades</span><span class="tool-preview route-preview" id="tonalPreview" aria-hidden="true"></span></summary><article class="panel card full"><div class="mods" id="mods"></div><details class="help-details"><summary aria-label="Más sobre las rutas hacia otras tonalidades">Más</summary><p>Confirma la nueva tonalidad con una cadencia. Se priorizan la intención, la progresión y las relaciones armónicas. El compositor ajusta el orden. La napolitana se muestra como color, no como cambio de tonalidad.</p></details></article></details></div></section></div></main><footer class="foot"><span>SendaHarmonic</span><span>0.2.0</span></footer></div><div class="toast" id="toast" role="status"></div>
 <script src="engine.js"></script><script>
 const NOTE_SHARP=["C","C#","D","D#","E","F","F#","G","G#","A","A#","B"];
 const NOTE_FLAT =["C","Db","D","Eb","E","F","Gb","G","Ab","A","Bb","B"];
@@ -233,32 +245,41 @@ KEYS.forEach(k=>$("quickKey").add(new Option(k,k)));$("quickKey").onchange=()=>{
 Object.entries(EMOTIONS).forEach(([k,v])=>$("emotion").add(new Option(v.name,k)));
 Object.entries(COMPOSERS).forEach(([k,v])=>{ $("composer").add(new Option(v.name,k)); $("composerHere").add(new Option(v.name,k)); $("simpleReference").add(new Option(v.name,k)); });
 Object.entries(MODES).forEach(([k,v])=>$("mode").add(new Option(v.name,k)));
+// Both surfaces expose the same reference settings. Continuations still use only
+// the written progression, selected intention, composer and phrase ending.
+for(const [mirror,source] of [["simpleKey","quickKey"],["simpleMode","mode"]]){
+ $(mirror).replaceChildren(...Array.from($(source).options,option=>option.cloneNode(true)));
+ $(mirror).onchange=()=>{
+  $(source).value=$(mirror).value;
+  $(source).dispatchEvent(new Event("change"));
+ };
+}
 function draw(){
  const wheel=$("circle");
- $("quickKey").value=S.keyName;
+ $("quickKey").value=$("simpleKey").value=S.keyName;
  if(!wheel.querySelector(".node")){
   // Hue advances with position in the circle.
-  const palette=['#ffc17a','#ffab82','#f19aa3','#eb92b7','#dda2d6','#bd9df2','#acaef8','#94bcea','#77cedd','#6ed9c8','#9de2b1','#d6db9f'];
+  const palette=['#45634b','#59633d','#675e3f','#6c623b','#646344','#4a665a','#415e63','#42556c','#554a6e','#5c4767','#504b68','#465767'];
   const polar=(r,a)=>[210+r*Math.cos(a),210+r*Math.sin(a)].map(n=>n.toFixed(2)).join(' ');
   let markup=`<defs>
    <radialGradient id="wheel-sheen" gradientUnits="userSpaceOnUse" cx="210" cy="210" r="204">
-    <stop offset=".49" stop-color="#1c102c" stop-opacity=".52"/>
-    <stop offset=".74" stop-color="#25132c" stop-opacity=".16"/>
-    <stop offset="1" stop-color="#fff6e1" stop-opacity=".13"/>
+    <stop offset=".49" stop-color="#101d15" stop-opacity=".2"/>
+    <stop offset=".78" stop-color="#f3edc8" stop-opacity=".06"/>
+    <stop offset="1" stop-color="#f3edc8" stop-opacity=".2"/>
    </radialGradient>
    <radialGradient id="wheel-core" cx=".36" cy=".22" r=".85">
-    <stop stop-color="#382b44"/><stop offset="1" stop-color="#1a1621"/>
+    <stop stop-color="#344339"/><stop offset="1" stop-color="#1b241e"/>
    </radialGradient>
   </defs>
   <circle class="fifths-track" cx="210" cy="210" r="207" fill="none" aria-hidden="true"/>
-  <circle class="fifths-inner-track" cx="210" cy="210" r="95" fill="none" aria-hidden="true"/>`;
+  <circle class="fifths-inner-track" cx="210" cy="210" r="100" fill="none" aria-hidden="true"/>`;
   KEYS.forEach((key,index)=>{
    const angle=-Math.PI/2+index*Math.PI/6, start=angle-Math.PI/12, end=angle+Math.PI/12;
    const x=210+Math.cos(angle)*163,y=210+Math.sin(angle)*163;
-   const sector='M'+polar(201,start)+' A201 201 0 0 1 '+polar(201,end)+' L'+polar(108,end)+' A108 108 0 0 0 '+polar(108,start)+' Z';
+   const sector='M'+polar(201,start)+' A201 201 0 0 1 '+polar(201,end)+' L'+polar(100,end)+' A100 100 0 0 0 '+polar(100,start)+' Z';
    markup+=`<g class="node" data-key="${key}" tabindex="0" role="button" aria-label="Seleccionar ${key}" style="--sector-tone:${palette[index]}"><path class="wheel-sector" d="${sector}"/><path class="wheel-sheen" d="${sector}" fill="url(#wheel-sheen)" aria-hidden="true"/><circle class="node-hit" cx="${x}" cy="${y}" r="38"/><circle class="node-disc" cx="${x}" cy="${y}" r="24" aria-hidden="true"/><text x="${x}" y="${y}">${key}</text></g>`;
   });
-  markup+='<circle class="core" cx="210" cy="210" r="83"/><text class="corelabel" x="210" y="163">TONALIDAD</text><text class="corekey" x="210" y="244"></text>';
+  markup+='<circle class="core" cx="210" cy="210" r="99"/><path class="wheel-mark" d="M173 207c14-16 24-20 38-10s22 10 34-4m-72 35c14-16 24-20 38-10s22 10 34-4" aria-hidden="true"/><text class="corelabel" x="210" y="166">TONALIDAD</text><text class="corekey" x="210" y="257"></text>';
   wheel.innerHTML=markup;
   wheel.querySelectorAll("[data-key]").forEach(node=>{
    const pick=()=>{
@@ -289,12 +310,26 @@ function progMarkup(a,sharp){
   const tones=(c.notes||[]).map(pc=>CinematicoEngine.spell(pc,sharp)).join(" · ");
   const bass=CinematicoEngine.spell(c.bass??c.root,sharp);
   const common=(c.commonWithNext||[]).map(pc=>CinematicoEngine.spell(pc,sharp)).join(" · ");
-  return (i?'<span class="arrow">→</span>':'')+'<div class="chord"><strong>'+esc(c.label)+'</strong><small>'+esc(c.roman||'')+role+'</small><small class="tones">'+esc(tones)+'</small><small class="bassline">Bajo base: '+esc(bass)+'</small>'+(common?'<small class="common">Notas comunes con el siguiente: '+esc(common)+'</small>':'')+'</div>';
+  return (i?'<span class="arrow" aria-hidden="true">→</span>':'')+'<div class="chord">'+chordFace(c.label,(c.roman||'')+role)+'<small class="tones">'+esc(tones)+'</small><small class="bassline">Bajo base: '+esc(bass)+'</small>'+(common?'<small class="common">Notas comunes con el siguiente: '+esc(common)+'</small>':'')+'</div>';
  }).join('');
+}
+function chordDegrees(chords){
+ const reading=CinematicoEngine.tonalHypotheses(chords);
+ const center=reading.status==="suggestive"?reading.candidates[0]:null;
+ const scale=center?.mode==="mayor"?MODES.ionian.int:MODES.aeolian.int;
+ const positions=chords.map(chord=>center?scale.indexOf((chord.root-center.tonic+12)%12):-1);
+ return {center,positions};
+}
+function chordTint(degree){
+ return ["home","","","departure","arrival","relative",""][degree]||"";
+}
+function chordFace(label,degree=""){
+ return '<strong>'+esc(label)+'</strong>'+(degree?'<small>'+esc(degree)+'</small>':"");
 }
 function typeName(t){return ({"":"Mayor",m:"Menor",dim:"Disminuido",aug:"Aumentado",maj7:"Maj7",7:"Dominante 7",m7:"Menor 7",m7b5:"Semidisminuido",dim7:"Disminuido 7",mMaj7:"Menor maj7",custom:"Color / extensión"})[t]||t||"Mayor";}
 function render(){
  stopComposerPreview();
+ $("simpleMode").value=S.mode;
  $("composerHere").value=S.composer;
  $("composer").value=S.composer;
  let e=EMOTIONS[S.emotion],c=COMPOSERS[S.composer],m=MODES[S.mode||e.mode];
@@ -303,7 +338,7 @@ function render(){
  $("title").textContent=S.keyName+" · "+m.name;
  $("description").textContent="Intención: "+e.desc.toLowerCase()+".";
  $("scale").innerHTML=d.scale.map(x=>'<span class="pill">'+esc(x)+'</span>').join("");
- $("chords").innerHTML=d.chords.map(x=>'<div class="tile"><small>'+esc(x.roman)+'</small><strong>'+esc(x.label)+'</strong><em>'+typeName(x.type)+'</em></div>').join("");
+ $("chords").innerHTML=d.chords.map(x=>'<div class="tile chord">'+chordFace(x.label,x.roman)+'<em>'+typeName(x.type)+'</em></div>').join("");
  $("chordNote").textContent="Acordes por terceras del modo elegido. Su función depende del contexto.";
  renderVoiceLeading(d);
  renderNeo();
@@ -316,6 +351,7 @@ function render(){
  $("signatureNote").textContent="Giro armónico de referencia en "+MODES[c.signatureMode||"ionian"].name+". Ejercicio original, no transcripción ni firma exclusiva. "+c.sigLabel+".";
  $("devices").textContent="Decisiones expresivas: "+c.devices+".";
  renderComposerExplorations();
+ $("tonalPreview").innerHTML=d.mods.slice(0,3).map(route=>'<span>'+esc(route.target)+'</span>').join("");
  $("mods").innerHTML=d.mods.map(x=>{
   const target=esc(x.target)+(x.targetMode?" · "+esc(x.targetMode):"");
   const source=esc(S.keyName)+" · "+esc(d.mode.name);
@@ -334,7 +370,7 @@ function render(){
 const voiceLocks={emotion:{},signature:{}};
 let userMaterial=null;
 let alternativeIntention="neutral";
-$("userAnalyze").addEventListener("click",()=>{const result=CinematicoEngine.parseUserProgression($("userChords").value);if(result.errors.length||!result.chords.length){$("userFeedback").textContent=result.errors.join(" · ")||"Escribe al menos un acorde.";return;}userMaterial=result.chords;$("simpleChords").value=$("userChords").value.trim();$("simpleResults").innerHTML="";$("simpleFeedback").textContent="Tus acordes están actualizados. Busca nuevos acordes para continuar.";for(const k of Object.keys(labLocks))delete labLocks[k];selectedUserChord=0;renderUserMaterial();renderTechniques(CinematicoEngine.analyze(S.key,EMOTIONS[S.emotion],COMPOSERS[S.composer],S.mode||null,{MODES,KEYS_SHARP,keyNameForPc,MODULATIONS}),COMPOSERS[S.composer]);});$("userClear").addEventListener("click",()=>{userMaterial=null;$("userChords").value="";$("simpleChords").value="";$("simpleResults").innerHTML="";$("simpleFeedback").textContent="Escribe nuevos acordes para empezar.";renderUserMaterial();render();});renderUserMaterial();
+$("userAnalyze").addEventListener("click",()=>{const result=CinematicoEngine.parseUserProgression($("userChords").value);if(result.errors.length||!result.chords.length){$("userFeedback").textContent=result.errors.join(" · ")||"Escribe al menos un acorde.";return;}userMaterial=result.chords;$("simpleChords").value=$("userChords").value.trim();renderCreateChords();$("simpleResults").innerHTML="";$("simpleOriginal").replaceChildren();$("simpleFeedback").textContent="Tus acordes están actualizados. Busca nuevos acordes para continuar.";for(const k of Object.keys(labLocks))delete labLocks[k];selectedUserChord=0;renderUserMaterial();renderTechniques(CinematicoEngine.analyze(S.key,EMOTIONS[S.emotion],COMPOSERS[S.composer],S.mode||null,{MODES,KEYS_SHARP,keyNameForPc,MODULATIONS}),COMPOSERS[S.composer]);});$("userClear").addEventListener("click",()=>{userMaterial=null;$("userChords").value="";$("simpleChords").value="";$("simpleResults").innerHTML="";$("simpleOriginal").replaceChildren();$("simpleFeedback").textContent="Escribe nuevos acordes para empezar.";renderUserMaterial();render();});renderUserMaterial();
 let selectedUserChord=0;
 const labLocks={};
 function labLockOptions(){
@@ -390,9 +426,10 @@ function renderTensionDestinations(){
   '<div><h4>Desplazar</h4>'+(idea.displace.length?idea.displace.map(path=>'<p>'+pathText(idea.note,path)+' '+(path.chordTone?'Tensión incluida en el acorde.':'Color añadido al acorde indicado.')+'</p>').join(''):'<p>Sin otra tensión cercana.</p>')+'</div></div><p class="tech-caption">'+esc(idea.caveat)+'</p></details>'
  ).join('');
 }
-function renderUserMaterial(){renderMaterialExperiment();const scope=$("referenceScopeNote");if(scope)scope.textContent=userMaterial&&userMaterial.length?"Referencia independiente de tus "+userMaterial.length+" acordes.":"Ejemplo de referencia, no análisis de tus acordes.";renderLabVoices();const tonal=$("userTonalReading");if(tonal){if(!userMaterial){tonal.innerHTML="";}else{const reading=CinematicoEngine.tonalHypotheses(userMaterial);const context=CinematicoEngine.harmonicContextSummary(userMaterial);tonal.innerHTML='<strong>Centros candidatos</strong><p>'+esc(reading.explanation)+'</p><div class="tonal-options">'+reading.candidates.map(x=>'<span class="pill">'+esc(x.displayLabel||x.label)+(x.cadences.length?' · '+x.cadences.length+' indicios de cadencia':'')+'</span>').join("")+'</div>'+(reading.candidates[0]?.cadences.length?'<p class="tech-caption">Indicios: '+reading.candidates[0].cadences.map(c=>esc(c.kind)+' ('+esc(c.description)+')').join(' · ')+'.</p>':'')+'<p class="tech-caption">Hipótesis a partir de acordes, sin analizar melodía ni ritmo.</p>'+'<details class="composer-proof"><summary>Lectura de contexto</summary><p>'+
+function renderUserMaterial(){renderMaterialExperiment();const scope=$("referenceScopeNote");if(scope)scope.textContent=userMaterial&&userMaterial.length?"Referencia independiente de tus "+userMaterial.length+" acordes.":"Ejemplo de referencia, no análisis de tus acordes.";renderLabVoices();const tonal=$("userTonalReading");if(tonal){if(!userMaterial){tonal.innerHTML="";}else{const reading=CinematicoEngine.tonalHypotheses(userMaterial);const context=CinematicoEngine.harmonicContextSummary(userMaterial);tonal.innerHTML='<strong>Centros posibles</strong><div class="tonal-options">'+reading.candidates.map(x=>'<span class="pill">'+esc(x.displayLabel||x.label)+(x.cadences.length?' · '+x.cadences.length+' indicios de cadencia':'')+'</span>').join("")+'</div>'+(reading.candidates[0]?.cadences.length?'<p class="tech-caption">Indicios: '+reading.candidates[0].cadences.map(c=>esc(c.kind)+' ('+esc(c.description)+')').join(' · ')+'.</p>':'')+'<p class="tech-caption">Hipótesis armónica, sin melodía ni ritmo.</p>'+'<details class="composer-proof"><summary>Lectura de contexto</summary><p>'+
    esc(context.observations.join(" · ")+
-   " "+context.caveat)+'</p></details>';}}const el=$("userProgress");if(!userMaterial){el.innerHTML="";$("userAnalysis").innerHTML="";$("userAlternatives").innerHTML="";$("userFeedback").textContent="Escribe tus acordes y pulsa «Ver alternativas».";return;}$("userFeedback").textContent="Selecciona un acorde para ver alternativas.";el.innerHTML=userMaterial.map((ch,i)=>'<button type="button" class="secondary" data-chord-index="'+i+'" aria-pressed="'+(i===selectedUserChord)+'">'+esc(ch.label)+'</button>').join("");el.querySelectorAll("[data-chord-index]").forEach(btn=>btn.onclick=()=>{selectedUserChord=Number(btn.dataset.chordIndex);renderUserMaterial();el.querySelector('[data-chord-index="'+selectedUserChord+'"]')?.focus({preventScroll:true});});const insights=CinematicoEngine.progressionInsights(userMaterial);const selected=insights[selectedUserChord];const tritonePairs=CinematicoEngine.tritoneTriadRelations(userMaterial);const tritoneSection=tritonePairs.length?'<h3 style="margin:18px 0 8px">Relaciones de tritono</h3><p class="tech-caption">Fundamentales separadas por seis semitonos.</p><div class="tech-grid">'+tritonePairs.map(x=>'<div class="tech-card"><small>ACORDES '+(x.fromIndex+1)+'–'+(x.toIndex+1)+'</small><h3>'+esc(x.from)+' → '+esc(x.to)+'</h3><p>'+esc(x.observation)+'</p><p class="tech-caption">Notas comunes: '+esc(x.sharedPitchClasses.length?x.sharedPitchClasses.join(" · "):"ninguna")+'</p></div>').join("")+'</div>':'';$("userAnalysis").innerHTML='<h3 style="margin:18px 0 8px">Notas y enlaces</h3><p class="tech-caption">Lectura de los acordes sin asumir una tonalidad.</p><div class="tech-grid">'+insights.map(x=>'<div class="tech-card"><small>ACORDE '+(x.index+1)+'</small><h3>'+esc(x.label)+'</h3><p>Notas: '+esc(x.notes.join(" · "))+'</p><p>'+esc(x.description)+'</p></div>').join("")+'</div>'+tritoneSection+'<details class="help-details"><summary>¿Y si…? Explora otros caminos</summary>'+(()=>{const trajectories=CinematicoEngine.harmonicTrajectories(userMaterial,Math.max(0,Math.min(selectedUserChord,userMaterial.length-3)));const continuations=CinematicoEngine.harmonicContinuations(userMaterial);const ideas=[];if(trajectories.length){const t=trajectories[0];ideas.push({question:"¿Y si cambiamos un acorde sin perder tu idea?",chords:t.chords.join(" → "),detail:t.explain+(t.why?" "+t.why:""),caveat:t.caveat});}for(const id of ["shadow","mystery","parallel"]){if(ideas.length>=3)break;const t=continuations.find(x=>x.id===id);if(t)ideas.push({question:id==="shadow"?"¿Y si la siguiente sección fuera más melancólica?":id==="mystery"?"¿Y si abrimos una región inesperada?":"¿Y si reinterpretamos el color del final?",chords:t.source+" → "+t.chords.join(" → "),detail:t.intent+" "+t.explain,caveat:t.caveat});}return ideas.map(idea=>'<details class="help-details" name="whatif-path"><summary>'+esc(idea.question)+'</summary><p><strong>'+esc(idea.chords)+'</strong></p><p>'+esc(idea.detail)+'</p><p class="tech-caption">'+esc(idea.caveat)+'</p></details>').join("");})()+'</details><h3 style="margin:18px 0 8px">Acorde seleccionado: '+esc(selected.label)+'</h3><p class="section-lead">'+esc(selected.description)+'</p>';$("userAlternatives").innerHTML='<h3>Prueba en lugar de '+esc(selected.label)+'</h3><div class="field alternative-filter"><label for="contrastLens">Qué probar</label><select id="contrastLens"><option value="neutral"'+(alternativeIntention==='neutral'?' selected':'')+'>Exploración libre</option><option value="contrast"'+(alternativeIntention==='contrast'?' selected':'')+'>Buscar contraste</option></select></div><div class="tech-grid">'+CinematicoEngine.compareHarmonicAlternatives(userMaterial,selectedUserChord,CinematicoEngine.chordAlternatives(userMaterial,selectedUserChord),alternativeIntention).map(p=>'<div class="tech-card"><h3>'+esc(p.label)+'</h3><p class="alternative-notes">'+esc(p.notes.map(n=>CinematicoEngine.spell(n)).join(" · "))+'</p><p class="alternative-common">Comunes con el original: '+esc(p.common.join(", ")||"ninguna")+'</p>'+(selected.next?'<p class="alternative-common">Comunes con el siguiente: '+esc(p.nextCommon.join(", ")||"ninguna")+'</p>':"")+'<details class="help-details alternative-details"><summary aria-label="Más sobre '+esc(p.label)+'">Más</summary><p>'+esc(p.why)+'</p><p class="tech-caption">'+esc(p.comparison.sharedOriginal)+' notas conservadas · '+esc(p.comparison.changed)+' cambios de altura · '+esc(p.comparison.continuity)+' coincidencias con vecinos</p>'+(alternativeIntention==='contrast'?'<p class="tech-caption">Cambios respecto al acorde original: '+esc(p.comparison.contrastReasons.join(' · '))+'</p><p class="tech-caption">'+esc(p.comparison.context.reasons.join(' · '))+'</p><p class="tech-caption">Lecturas armónicas: '+esc(p.comparison.character.hypotheses.map(h=>h.kind==='tonal'?'Tonal: '+h.evidence:h.kind==='modal'?'Modal: '+h.evidence:'Color cromático: '+h.evidence).join(' · ')||'Sin lectura adicional concluyente')+'</p><p class="tech-caption">Estimación sin registro ni voces reales; no se presupone tonalidad.</p>':'')+'</details></div>').join("")+'</div>';$('contrastLens').addEventListener('change',e=>{alternativeIntention=e.target.value==='contrast'?'contrast':'neutral';renderUserMaterial();$('contrastLens').focus({preventScroll:true});});const pedals=CinematicoEngine.sustainedToneAnalysis(userMaterial).slice(0,3);const motions=CinematicoEngine.adjacentVoiceMotion(userMaterial);const continuity=CinematicoEngine.harmonicContinuityIdeas(userMaterial);$("userAnalysis").innerHTML+='<h3 style="margin:18px 0 8px">Posibles notas pedal</h3><p class="tech-caption">Notas candidatas a mantenerse. Sin ritmo ni registro no se confirma un pedal o suspensión.</p><div class="tech-grid">'+pedals.map(p=>'<div class="tech-card"><small>NOTA CANDIDATA · '+p.chordToneCount+'/'+userMaterial.length+' ACORDES</small><h3>'+esc(p.note)+'</h3><p>'+p.steps.map(x=>esc(x.chord)+': '+esc(x.role)+' · '+esc(x.classification)).join('<br>')+'</p></div>').join('')+'</div><h3 style="margin:18px 0 8px">Enlaces entre acordes</h3><div class="tech-grid">'+motions.map((m,i)=>'<div class="tech-card"><small>'+esc(m.from)+' → '+esc(m.to)+'</small><p>Notas comunes: '+esc(m.common.join(', ')||'ninguna')+'</p><p>Notas que salen: '+esc(m.leaving.join(', ')||'ninguna')+'</p><p>Notas que entran: '+esc(m.arriving.join(', ')||'ninguna')+'</p>'+(continuity[i]?.ideas.length?'<p class="tech-caption">Idea contextual: '+esc(continuity[i].ideas[0].description)+'</p>':'')+'</div>').join('')+'</div><p class="tech-caption">Para ver una disposición de voces, abre «Cómo repartir las notas».</p>';$("userAnalysis").innerHTML+=renderTensionDestinations();}
+   " "+context.caveat)+'</p></details>';}}const el=$("userProgress");if(!userMaterial){el.innerHTML="";$("userGrades").hidden=true;$("userLink").hidden=true;$("chordEditor").open=true;$("userAnalysis").innerHTML="";$("userAlternatives").innerHTML="";$("userFeedback").textContent="Escribe tus acordes y pulsa «Ver alternativas».";return;}$("userFeedback").textContent="Selecciona un acorde para ver alternativas.";const {center,positions}=chordDegrees(userMaterial);const grades=$("userGrades");grades.hidden=!center;if(center)grades.textContent="Lectura posible · "+center.displayLabel;
+ el.innerHTML=userMaterial.map((ch,i)=>{const degree=positions[i];const symbol=degree<0?"":CinematicoEngine.romanFor(degree,0,ch.type);return '<button type="button" class="chord secondary" data-tone="'+chordTint(degree)+'" data-chord-index="'+i+'" aria-pressed="'+(i===selectedUserChord)+'">'+chordFace(ch.label,symbol)+'</button>';}).join("");el.querySelectorAll("[data-chord-index]").forEach(btn=>btn.onclick=()=>{selectedUserChord=Number(btn.dataset.chordIndex);renderUserMaterial();el.querySelector('[data-chord-index="'+selectedUserChord+'"]')?.focus({preventScroll:true});});const insights=CinematicoEngine.progressionInsights(userMaterial);const selected=insights[selectedUserChord];const link=$("userLink");link.hidden=!selected.next;if(selected.next)link.innerHTML="<strong>"+esc(selected.label+" → "+selected.next)+"</strong><span>"+esc(selected.shared.length?"En común: "+selected.shared.join(" · "):"Sin notas comunes")+"</span>";const tritonePairs=CinematicoEngine.tritoneTriadRelations(userMaterial);const tritoneSection=tritonePairs.length?'<h3 style="margin:18px 0 8px">Relaciones de tritono</h3><p class="tech-caption">Fundamentales separadas por seis semitonos.</p><div class="tech-grid">'+tritonePairs.map(x=>'<div class="tech-card"><small>ACORDES '+(x.fromIndex+1)+'–'+(x.toIndex+1)+'</small><h3>'+esc(x.from)+' → '+esc(x.to)+'</h3><p>'+esc(x.observation)+'</p><p class="tech-caption">Notas comunes: '+esc(x.sharedPitchClasses.length?x.sharedPitchClasses.join(" · "):"ninguna")+'</p></div>').join("")+'</div>':'';$("userAnalysis").innerHTML='<h3 style="margin:18px 0 8px">Notas y enlaces</h3><p class="tech-caption">Lectura de los acordes sin asumir una tonalidad.</p><div class="tech-grid">'+insights.map(x=>'<div class="tech-card"><small>ACORDE '+(x.index+1)+'</small><h3>'+esc(x.label)+'</h3><p>Notas: '+esc(x.notes.join(" · "))+'</p></div>').join("")+'</div>'+tritoneSection+'<details class="help-details"><summary>¿Y si…? Explora otros caminos</summary>'+(()=>{const trajectories=CinematicoEngine.harmonicTrajectories(userMaterial,Math.max(0,Math.min(selectedUserChord,userMaterial.length-3)));const continuations=CinematicoEngine.harmonicContinuations(userMaterial);const ideas=[];if(trajectories.length){const t=trajectories[0];ideas.push({question:"¿Y si cambiamos un acorde sin perder tu idea?",chords:t.chords.join(" → "),detail:t.explain+(t.why?" "+t.why:""),caveat:t.caveat});}for(const id of ["shadow","mystery","parallel"]){if(ideas.length>=3)break;const t=continuations.find(x=>x.id===id);if(t)ideas.push({question:id==="shadow"?"¿Y si la siguiente sección fuera más melancólica?":id==="mystery"?"¿Y si abrimos una región inesperada?":"¿Y si reinterpretamos el color del final?",chords:t.source+" → "+t.chords.join(" → "),detail:t.intent+" "+t.explain,caveat:t.caveat});}return ideas.map(idea=>'<details class="help-details" name="whatif-path"><summary>'+esc(idea.question)+'</summary><p><strong>'+esc(idea.chords)+'</strong></p></details>').join("");})()+'</details><h3 style="margin:18px 0 8px">Acorde seleccionado: '+esc(selected.label)+'</h3>';$("userAlternatives").innerHTML='<h3>Prueba en lugar de '+esc(selected.label)+'</h3><div class="field alternative-filter"><label for="contrastLens">Qué probar</label><select id="contrastLens"><option value="neutral"'+(alternativeIntention==='neutral'?' selected':'')+'>Exploración libre</option><option value="contrast"'+(alternativeIntention==='contrast'?' selected':'')+'>Buscar contraste</option></select></div><div class="tech-grid">'+CinematicoEngine.compareHarmonicAlternatives(userMaterial,selectedUserChord,CinematicoEngine.chordAlternatives(userMaterial,selectedUserChord),alternativeIntention).map(p=>'<div class="tech-card"><h3>'+esc(p.label)+'</h3><p class="alternative-notes">'+esc(p.notes.map(n=>CinematicoEngine.spell(n)).join(" · "))+'</p><p class="alternative-common">Comunes con el original: '+esc(p.common.join(", ")||"ninguna")+'</p>'+(selected.next?'<p class="alternative-common">Comunes con el siguiente: '+esc(p.nextCommon.join(", ")||"ninguna")+'</p>':"")+'<details class="help-details alternative-details"><summary aria-label="Más sobre '+esc(p.label)+'">Más</summary><p class="tech-caption">'+esc(p.comparison.sharedOriginal)+' notas conservadas · '+esc(p.comparison.changed)+' cambios de altura · '+esc(p.comparison.continuity)+' coincidencias con vecinos</p>'+(alternativeIntention==='contrast'?'<p class="tech-caption">Cambios respecto al acorde original: '+esc(p.comparison.contrastReasons.join(' · '))+'</p><p class="tech-caption">Lecturas armónicas: '+esc(p.comparison.character.hypotheses.map(h=>h.kind==='tonal'?'Tonal: '+h.evidence:h.kind==='modal'?'Modal: '+h.evidence:'Color cromático: '+h.evidence).join(' · ')||'Sin lectura adicional concluyente')+'</p><p class="tech-caption">Estimación sin registro ni voces reales; no se presupone tonalidad.</p>':'')+'</details></div>').join("")+'</div>';$('contrastLens').addEventListener('change',e=>{alternativeIntention=e.target.value==='contrast'?'contrast':'neutral';renderUserMaterial();$('contrastLens').focus({preventScroll:true});});const pedals=CinematicoEngine.sustainedToneAnalysis(userMaterial).slice(0,3);const motions=CinematicoEngine.adjacentVoiceMotion(userMaterial);const continuity=CinematicoEngine.harmonicContinuityIdeas(userMaterial);$("userAnalysis").innerHTML+='<h3 style="margin:18px 0 8px">Posibles notas pedal</h3><p class="tech-caption">Notas candidatas a mantenerse. Sin ritmo ni registro no se confirma un pedal o suspensión.</p><div class="tech-grid">'+pedals.map(p=>'<div class="tech-card"><small>NOTA CANDIDATA · '+p.chordToneCount+'/'+userMaterial.length+' ACORDES</small><h3>'+esc(p.note)+'</h3><p>'+p.steps.map(x=>esc(x.chord)+': '+esc(x.role)+' · '+esc(x.classification)).join('<br>')+'</p></div>').join('')+'</div><h3 style="margin:18px 0 8px">Enlaces entre acordes</h3><div class="tech-grid">'+motions.map((m,i)=>'<div class="tech-card"><small>'+esc(m.from)+' → '+esc(m.to)+'</small><p>Notas comunes: '+esc(m.common.join(', ')||'ninguna')+'</p><p>Notas que salen: '+esc(m.leaving.join(', ')||'ninguna')+'</p><p>Notas que entran: '+esc(m.arriving.join(', ')||'ninguna')+'</p>'+(continuity[i]?.ideas.length?'<p class="tech-caption">Idea contextual: '+esc(continuity[i].ideas[0].description)+'</p>':'')+'</div>').join('')+'</div><p class="tech-caption">Para ver una disposición de voces, abre «Cómo repartir las notas».</p>';$("userAnalysis").innerHTML+=renderTensionDestinations();}
 let composerPreviewSession=null;
 let composerEqualChordDuration=false;
 function stopComposerPreview(){
@@ -525,7 +562,7 @@ function renderComposerExplorations(){
  // Chord symbols are not actual voice leading. Display only pitch-class relationships.
  const chordRoute=route=>route.chords.map((ch,i)=>
   (i?'<span class="composer-path-arrow" aria-hidden="true">→</span>':'')+
-  '<span class="composer-path-chord">'+esc(ch.label)+'</span>'
+  '<span class="chord composer-path-chord">'+chordFace(ch.label)+'</span>'
  ).join("");
  const compactInsights=route=>{
   const data=route.insights,links=data.transitions.length;
@@ -565,13 +602,15 @@ function renderTechniques(d,c){const suggestions=CinematicoEngine.composerAssist
 function renderNeo(){
  const root=Number($("neoRoot").value),quality=$("neoQuality").value,operation=$("neoOperation").value;
  const result=CinematicoEngine.neoTransform(root,quality,operation);
+ $("neoPreview").replaceChildren();
  if(!result){$("neoResult").textContent="Selecciona una tríada mayor o menor.";return;}
  const note=p=>CinematicoEngine.spell(p,![1,3,5,6,8,10].includes(p));
  const label=c=>note(c.root)+(c.quality==="minor"?"m":"");
  const tiles=pcs=>pcs.map(pc=>'<span class="pill'+(result.common.includes(pc)?' neo-common':'')+'">'+esc(note(pc))+'</span>').join("");
  const moving=(result.movements||[result.movement].filter(Boolean)).map(m=>
   note(m.from)+" → "+note(m.to)+" ("+(m.semitones>0?"+":"")+m.semitones+" semitonos)").join(" · ");
- $("neoResult").innerHTML='<div class="neo-route"><div class="chord"><strong>'+esc(label(result.source))+'</strong><small>'+tiles(result.source.notes)+'</small></div><span class="neo-link" aria-hidden="true">→</span><div class="chord"><strong>'+esc(label(result.target))+'</strong><small>'+tiles(result.target.notes)+'</small></div></div><p class="neo-kept">Se conserva: '+esc(result.common.map(note).join(" · "))+'</p><details class="help-details"><summary aria-label="Más sobre este giro">Más</summary><p><strong>'+esc(operation==="S"?"SLIDE":operation)+'</strong> · '+esc(moving)+'</p><p>'+esc(result.description)+'</p></details>';
+ $("neoPreview").innerHTML=chordFace(label(result.source))+'<span>→</span>'+chordFace(label(result.target));
+ $("neoResult").innerHTML='<div class="neo-route"><div class="chord">'+chordFace(label(result.source))+'<small>'+tiles(result.source.notes)+'</small></div><span class="neo-link" aria-hidden="true">→</span><div class="chord">'+chordFace(label(result.target))+'<small>'+tiles(result.target.notes)+'</small></div></div><p class="neo-kept">Se conserva: '+esc(result.common.map(note).join(" · "))+'</p><details class="help-details"><summary aria-label="Más sobre este giro">Más</summary><p><strong>'+esc(operation==="S"?"SLIDE":operation)+'</strong> · '+esc(moving)+'</p><p>'+esc(result.description)+'</p></details>';
 }
 
 const voiceMarks=["M-4-4H4V4H-4Z","M0-5L5 0L0 5L-5 0Z","M-4 0a4 4 0 1 0 8 0a4 4 0 1 0-8 0Z","M0-5L5 4H-5Z"];
@@ -598,12 +637,17 @@ function renderVoiceLeading(d){
  pitchSelect.value=pitches.includes(Number(previous))&&previous!==""?previous:String(chosen??pitches[0]);
  $("vlLocks").textContent=Object.entries(locks).flatMap(([i,voices])=>Object.entries(voices).map(([v,n])=>`${chords[i]?.label||"Acorde"} · ${["Bajo","Tenor","Alto","Soprano"][v]}: ${CinematicoEngine.spell(n%12)}${Math.floor(n/12)-1}`)).join(" · ")||"Sin notas fijadas";
  const el=$("voiceLeading");
- if(!result.voicings.length){el.textContent=result.warning||"No hay realización disponible.";return;}
+ const preview=$("voicePreview");
+ if(!result.voicings.length){preview.replaceChildren();el.textContent=result.warning||"No hay realización disponible.";return;}
  const names=result.voiceOrder;
  const width=Math.max(365,64+chords.length*76),height=220,left=42,top=22;
  const all=result.voicings.flat(),lo=Math.min(...all)-2,hi=Math.max(...all)+2;
  const x=i=>chords.length===1?width/2:left+i*(width-left-46)/(chords.length-1);
  const y=n=>top+(hi-n)*(height-top-55)/(hi-lo);
+ preview.innerHTML=result.voiceOrder.map((_,voice)=>{
+  const points=result.voicings.map((notes,i)=>((x(i)-left)/(width-left-46)*116+6)+","+(y(notes[voice])/height*36+1)).join(" ");
+  return '<polyline class="vl-track vl-voice-'+voice+'" points="'+points+'"/>';
+ }).join("");
  let svg='<svg class="vl-chart" style="--chart-width:'+(width/16)+'rem" viewBox="0 0 '+width+' '+height+'" role="img" aria-label="Trayectorias de cuatro voces entre acordes">';
  for(let n=Math.ceil(lo/12)*12;n<=hi;n+=12)svg+='<line class="vl-register" x1="40" y1="'+y(n)+'" x2="'+(width-30)+'" y2="'+y(n)+'"/>';
  chords.forEach((_,i)=>{svg+='<line class="vl-column" x1="'+x(i)+'" y1="12" x2="'+x(i)+'" y2="'+(height-32)+'"/>';});
@@ -629,7 +673,7 @@ function renderVoiceLeading(d){
  el.innerHTML=legend+'<div class="vl-scroll" role="region" aria-label="Gráfico de conducción de voces" aria-describedby="voiceLeadingHint" tabindex="0">'+svg+'</div><details class="help-details"><summary class="vl-summary">Ver movimientos por voz</summary><div class="vl-movements">'+details+'</div>'+expression+'</details><p class="vl-warning">Realización orientativa.</p>'+(strict.length?'<p class="vl-warning">Revisa la resolución clásica en los detalles.</p>':'');
 }
 function toast(t){$("toast").textContent=t;$("toast").classList.add("show");setTimeout(()=>$("toast").classList.remove("show"),1700);}
-function simpleOpenAdvanced(area="home"){stopSimplePreview();const input=$("simpleChords").value.trim();const parsed=CinematicoEngine.parseUserProgression(input);const current=$("userChords").value.trim();if(current!==input){userMaterial=parsed.errors.length?null:(parsed.chords.length?parsed.chords:null);$("userChords").value=input;selectedUserChord=0;for(const k of Object.keys(labLocks))delete labLocks[k];renderUserMaterial();if(parsed.errors.length)$("userFeedback").textContent="Revisa tu progresión: "+parsed.errors.join(" · ");}setWorkspace("advanced");setStudyTab(area);$("advancedNavigation").focus({preventScroll:true})}let simplePreviewSession=null;
+function simpleOpenAdvanced(area="home"){stopSimplePreview();const input=$("simpleChords").value.trim();const parsed=CinematicoEngine.parseUserProgression(input);const current=$("userChords").value.trim();if(current!==input){userMaterial=parsed.errors.length?null:(parsed.chords.length?parsed.chords:null);$("userChords").value=input;selectedUserChord=0;for(const k of Object.keys(labLocks))delete labLocks[k];renderUserMaterial();if(parsed.errors.length)$("userFeedback").textContent="Revisa tu progresión: "+parsed.errors.join(" · ");}setWorkspace("advanced");setStudyTab(area);if(area==="chords"&&userMaterial)$("chordEditor").open=false;$("advancedNavigation").focus({preventScroll:true})}let simplePreviewSession=null;
 function stopSimplePreview(){
  if(!simplePreviewSession)return;
  const session=simplePreviewSession;simplePreviewSession=null;
@@ -752,7 +796,7 @@ function renderMaterialExperiment(){
  const trial=CinematicoEngine.contextualComposerExperiment($("simpleReference").value,userMaterial,$("simpleMood").value);
  $("studyProcedureDetails").hidden=!trial;
  $("studyProcedure").innerHTML=trial
-  ?'<h3>'+esc(trial.title)+'</h3><p>'+esc(trial.action)+'</p><p>'+esc(trial.change)+'</p>'+experimentDetails(trial)
+  ?'<h3>'+esc(trial.title)+'</h3><p>'+esc(trial.action)+'</p>'+experimentDetails(trial)
   :"";
 }
 function experimentCard(experiment,listening){
@@ -779,9 +823,6 @@ function harmonicGestureDetails(q){
  if(m.cycle)lines.push("Paso repetido de "+m.cycle.step+" semitonos (clases de altura)"+(m.cycle.closed?"; vuelve a la fundamental inicial.":"."));
  if(m.mirrors.length)lines.push("Ida y vuelta de fundamentales: "+m.mirrors[0].labels.join(" → ")+".");
  if(m.parallelChanges.length)lines.push("Cambio de color mayor/menor: "+m.parallelChanges[0].from+" → "+m.parallelChanges[0].to+".");
- const modeNames={dorian:"dórico",phrygian:"frigio",lydian:"lidio",mixolydian:"mixolidio"};
- const modal=q.modalIdentity?.candidates.find(c=>c.compatible&&c.characterRetained);
- if(modal)lines.push("Colección compatible: "+CinematicoEngine.spell(modal.tonic)+" "+modeNames[modal.mode]+"; se conserva "+CinematicoEngine.spell(modal.character)+". No confirma centro modal.");
  const chrom=q.internalChromatic?.[0];
  if(chrom)lines.push("Fricción interna sobre el mismo bajo: "+chrom.from+" → "+chrom.to+".");
  const layers=q.layerExercise;
@@ -815,10 +856,31 @@ function continuationLinkFacts(original,route){
  });
  return '<details class="simple-link-facts"><summary>Notas comunes por enlace</summary><ul>'+links.join('')+'</ul><p class="tech-caption">Clases de altura de los acordes, sin suponer octavas ni voces.</p></details>';
 }
+// Read the route selected by the shared engine. These hints never re-rank it.
+function continuationClues(original, route) {
+ const {chords,errors}=CinematicoEngine.parseUserProgression(route.chords.join(" "));
+ if(errors.length||!chords.length)return {memory:"",modal:"",firstStep:false};
+ const sameHarmony=(a,b)=>a.root===b.root&&a.bass===b.bass&&a.notes.length===b.notes.length&&a.notes.every(note=>b.notes.includes(note));
+ const earlier=original.slice(0,-1).find(chord=>chords.some(next=>sameHarmony(chord,next)));
+ const first=chords[0];
+ const returnsEarly=!sameHarmony(original.at(-1),first)&&original.slice(0,-1).some(chord=>sameHarmony(chord,first));
+ const resolves=route.expectations?.[0];
+ const firstStep=chords.length>1&&(returnsEarly||Boolean(resolves?.kind==="resolution"&&resolves.contextual&&resolves.rootBass));
+ const evidence=CinematicoEngine.modalIdentityEvidence(original,chords);
+ const modes=evidence.candidates.filter(candidate=>original.filter(chord=>chord.root===candidate.tonic&&chord.bass===candidate.tonic).length>=2);
+ const reading=modes.length===1&&modes[0].compatible&&modes[0].characterRetained?modes[0]:null;
+ const names={dorian:"dórico",phrygian:"frigio",lydian:"lidio",mixolydian:"mixolidio"};
+ return {
+  memory:earlier?"Recupera "+earlier.label+" con el mismo bajo.":"",
+  modal:reading?"Mantiene el color compatible con "+CinematicoEngine.spell(reading.tonic)+" "+names[reading.mode]+".":"",
+  firstStep
+ };
+}
 const routeMarks={continuity:"M2 10H18",transformation:"M2 10H6L10 5L14 10H18",contrast:"M2 14H7L13 6H18"};
 function simpleExplore(){
  stopSimplePreview();
  $("simpleListenStatus").textContent="";
+ $("simpleOriginal").replaceChildren();
  const p=CinematicoEngine.parseUserProgression($("simpleChords").value.trim());
  const out=$("simpleResults");
  out.innerHTML="";
@@ -836,8 +898,9 @@ function simpleExplore(){
  const paths=CinematicoEngine.composerContinuations(userMaterial,mood,reference,{ending:$("simpleEnding").value});
  const listening=[];
  const original=p.chords.map(c=>c.label);
+ const clues=paths.map(path=>continuationClues(p.chords,path));
+ const shortIdea=clues.findIndex(clue=>clue.firstStep);
  const audition=(label,preview,composerPerformance=null)=>{const i=listening.length;listening.push({preview,fullPreview:true,composerPerformance,listenAs:label==="Escuchar"?"Escuchando la propuesta":"Escuchando "+label});return '<button class="secondary simple-play-button" type="button" data-simple-preview="'+i+'" data-listen-label="'+esc(label)+'" aria-pressed="false">'+esc(label)+'</button>';};
- const chosenDirection={resolver:"Posible regreso al centro","mantener tensión":"Una llegada que queda abierta",tonicizar:"Otra región tonal posible","cambiar dirección":"Un cambio de color armónico"};
  const titlesByDirection={resolver:"Buscar una llegada","mantener tensión":"Dejar el final abierto",tonicizar:"Explorar otra tonalidad","cambiar dirección":"Cambiar de color"};
  const composerTitles={continuity:"Sigue tu idea",transformation:"Dale otro color",contrast:"Prueba un contraste"};
  const cardTitles=paths.map(q=>q.composerId?
@@ -848,22 +911,27 @@ function simpleExplore(){
  if(paths.some(q=>!canAnalyze(q)))$("simpleFeedback").textContent="Puedes escucharlos todos. Para analizar, usa hasta 8 acordes.";
  if(!paths.length)return;
  const connector=' <svg class="simple-arrow" viewBox="0 0 25 12" aria-hidden="true"><path d="M1 6H22M18 2L22 6L18 10"/></svg> ';
+ $("simpleOriginal").innerHTML=audition("Original",original);
  out.innerHTML='<div class="simple-results-intro"><h3>'+ (reference&&COMPOSERS[reference]?"Ideas · "+esc(COMPOSERS[reference].name):"Ideas para continuar")+
-  '</h3><div class="simple-start-chips" role="group" aria-label="Tu progresión original"><span class="simple-start-label">Tu idea</span>'+
-  userMaterial.map((c,i)=>'<span class="chord-step">'+(i?connector:'')+'<span class="original-chord">'+esc(c.label)+'</span></span>').join('')+'</div>'+audition('Original',original)+'</div>'+
+  '</h3></div>'+
   paths.map((q,i)=>{
+   const clue=clues[i];
    const artType=Object.hasOwn(composerTitles,q.id)?q.id:['continuity','transformation','contrast'][i%3];
    return '<article class="simple-path" data-route-type="'+esc(q.id||'')+'" data-route-art="'+artType+'">'+
-   '<div class="route-art" aria-hidden="true"><svg viewBox="0 0 360 156" preserveAspectRatio="xMaxYMid slice" focusable="false"><use href="#art-'+
-   artType+'"/></svg></div><div class="simple-path-heading"><span class="route-index" aria-hidden="true">0'+(i+1)+'</span><h3>'+esc(cardTitles[i])+'</h3>'+
+   '<div class="simple-path-heading"><h3>'+esc(cardTitles[i])+'</h3>'+
    (q.composerId&&routeMarks[q.id]?'<svg class="route-mark" viewBox="0 0 20 20" aria-hidden="true"><path d="'+routeMarks[q.id]+'"/></svg>':'')+
-   '</div><div class="simple-chips" role="group" aria-label="Acordes sugeridos">'+q.chords.map((c,i)=>'<span class="chord-step">'+(i?connector:'')+'<span class="new" title="Acorde propuesto">'+esc(c)+'</span></span>').join('')+
+   '</div><div class="simple-chips" role="group" aria-label="Acordes sugeridos">'+q.chords.map((c,i)=>'<span class="chord-step">'+(i?connector:'')+'<span class="chord new">'+chordFace(c)+'</span></span>').join('')+
    '</div><div class="simple-audio-row">'+audition('Escuchar',[...original,...q.chords])+'</div>'+
    '<details><summary aria-label="Más opciones de esta propuesta">Más</summary><div class="simple-extra-actions">'+audition('Continuación',q.chords)+'<button class="secondary" type="button" data-open-advanced="'+i+'" '+(canAnalyze(q)?"":"disabled title=\"El estudio admite 8 acordes como máximo\"")+
-   '>Abrir en avanzado</button></div>'+harmonicRhythmMarkup(i,q.chords.length,audition('Escuchar ritmo',q.chords))+(q.composerId?'<p class="simple-source">'+esc(q.title)+'</p>':'')+'<p class="simple-direction">'+esc(q.arcSummary||q.gestureSummary||chosenDirection[q.direction]||"Explorar una alternativa")+'</p>'+(q.gestureSummary&&q.gestureSummary!==q.arcSummary&&q.arcSummary?'<p>Gesto armónico: '+esc(q.gestureSummary)+'</p>':'')+
-   (!q.composerId&&i>0&&q.variantDescription?'<p>'+esc(q.variantDescription)+'</p>':'')+(q.suggestedCenter?'<p>Centro de referencia: '+esc(q.suggestedCenter)+' (hipótesis).</p>':'')+continuationLinkFacts(p.chords,q)+(q.composerId&&q.explanation?'<details><summary>Contexto musical</summary><p>'+esc(q.explanation)+'</p></details>':'')+(q.evidence?'<p class="simple-source">Ejercicio original · <a href="'+esc(q.evidence.source)+'" target="_blank" rel="noopener noreferrer">'+esc(q.evidence.work)+'</a></p>':'')+(q.candidateCenters?.length?'<p>Centros de referencia posibles: '+esc(q.candidateCenters.join(' / '))+'.</p>':'')+(q.phrase?'<details><summary>Desarrollo de la frase</summary><p><strong>Presentación:</strong> '+esc(q.phrase.presentation)+'</p><p><strong>Desarrollo:</strong> '+esc(q.phrase.development)+'</p><p><strong>Culminación:</strong> '+esc(q.phrase.culmination)+'</p><p><strong>Resolución:</strong> '+esc(q.phrase.resolution)+'</p><p>'+esc(q.phrase.scope)+'</p></details>':'') +harmonicGestureDetails(q)+structuralDetails(q,i)+(q.composerId?'<p>Mismos acordes y piano; varían la disposición, el ritmo y la articulación.</p>'+audition('Piano interpretado',[...original,...q.chords],q.composerId):'')+'</details></article>';
+   '>Abrir en avanzado</button></div>'+
+   (clue.memory?'<p class="simple-direction" data-harmonic-memory>'+esc(clue.memory)+'</p>':'')+
+   (clue.modal?'<p class="simple-direction" data-modal-continuity>'+esc(clue.modal)+'</p>':'')+
+   (i===shortIdea?'<p>Prueba solo '+esc(q.chords[0])+' después de tu progresión.</p>'+audition('Escuchar primer paso',[...original,q.chords[0]]):'')+
+   harmonicRhythmMarkup(i,q.chords.length,audition('Escuchar ritmo',q.chords))+
+   (q.evidence&&q.composerId?'<p class="simple-source">Ejercicio original · <a href="'+esc(q.evidence.source)+'" target="_blank" rel="noopener noreferrer">'+esc(q.evidence.work)+'</a></p>':'')+
+   (q.composerId?audition('Piano interpretado',[...original,...q.chords],q.composerId):'')+'</details></article>';
   }).join("");
- out.querySelectorAll("[data-simple-preview]").forEach(button=>button.onclick=()=>playSimplePreview(Number(button.dataset.simplePreview),p.chords,listening));
+ document.querySelectorAll("[data-simple-preview]").forEach(button=>button.onclick=()=>playSimplePreview(Number(button.dataset.simplePreview),p.chords,listening));
  out.querySelectorAll(".harmonic-rhythm").forEach(tool=>{
   const index=Number(tool.querySelector("[data-simple-preview]").dataset.simplePreview);
   renderHarmonicRhythm(tool,listening[index],"regular");
@@ -910,15 +978,33 @@ function clearSimpleSuggestions(){
  stopSimplePreview();
  $("simpleListenStatus").textContent="";
  $("simpleResults").textContent="";
+ $("simpleOriginal").replaceChildren();
  $("simpleFeedback").textContent="";
 }
-function syncQuickIntents(){const selected=$("simpleMood").value;document.querySelectorAll("[data-quick-intent]").forEach(btn=>btn.setAttribute("aria-pressed",String(btn.dataset.quickIntent===selected)));
+function syncQuickIntents(){const selected=$("simpleMood").value;
+ $("simpleNuances").dataset.mood=selected;
+ document.querySelectorAll("[data-quick-intent]").forEach(btn=>btn.setAttribute("aria-pressed",String(btn.dataset.quickIntent===selected)));
  const help={esperanza:"Busca más luz y apertura armónica.",
  suspense:"Aplaza una posible resolución.",
+ tension:"Explora un final menos estable.",
  asombro:"Explora un giro armónico inesperado.",
  contraste:"Cambia de región, modo o color."};
  $("simpleIntentHelp").textContent=help[selected]||"Explora este matiz como punto de partida."}
-$("simpleChords").addEventListener("input",()=>clearSimpleSuggestions());
+function renderCreateChords(){
+ const {chords,errors}=CinematicoEngine.parseUserProgression($("simpleChords").value);
+ const strip=$("createChords"), note=$("createGrades");
+ strip.hidden=errors.length>0||!chords.length;
+ note.hidden=true;
+ if(strip.hidden){strip.replaceChildren();return;}
+ const {center,positions}=chordDegrees(chords);
+ strip.innerHTML=chords.map((chord,i)=>{
+  const degree=positions[i];
+  const symbol=degree<0?"":CinematicoEngine.romanFor(degree,0,chord.type);
+  return '<span class="chord original-chord" data-tone="'+chordTint(degree)+'">'+chordFace(chord.label,symbol)+'</span>';
+ }).join("");
+ if(center){note.textContent="Lectura posible · "+center.displayLabel;note.hidden=false;}
+}
+$("simpleChords").addEventListener("input",()=>{clearSimpleSuggestions();renderCreateChords();});
 document.querySelectorAll("[data-quick-intent]").forEach(btn=>btn.addEventListener("click",()=>{
  if($("simpleMood").value!==btn.dataset.quickIntent){$("simpleMood").value=btn.dataset.quickIntent;clearSimpleSuggestions();renderMaterialExperiment();}
  syncQuickIntents();
@@ -934,23 +1020,49 @@ $("simpleExplore").onclick=simpleExplore;$("simpleChords").onkeydown=e=>{if(e.ke
  if(target!=="inspire"||document.body.dataset.workspace!=="advanced")stopComposerPreview();
  document.body.dataset.study=target;
  document.querySelectorAll("[data-study-open]").forEach(btn=>btn.setAttribute("aria-pressed",String(document.body.dataset.workspace==="advanced"&&btn.dataset.studyOpen===target)));
- $("areaHeading").textContent=({home:"Estudio avanzado",chords:"Mis acordes",inspire:"Inspiración",tools:"Herramientas"})[target];
+ $("workspaceAdvanced").setAttribute("aria-pressed",String(document.body.dataset.workspace==="advanced"&&target==="home"));
+ $("areaHeading").textContent=({home:"Avanzado",chords:"Mis acordes",inspire:"Inspiración",tools:"Herramientas"})[target];
+ const navIcon=target==="home"?$("workspaceAdvanced"):document.querySelector('[data-study-open='+target+']');
+ $("areaGlyph").setAttribute("d",navIcon.querySelector("path").getAttribute("d"));
  $("areaIntro").hidden=target!=="home";
 }
 document.querySelectorAll("[data-study-open]").forEach(btn=>btn.addEventListener("click",()=>{if(document.body.dataset.workspace==="explore")simpleOpenAdvanced(btn.dataset.studyOpen);else setStudyTab(btn.dataset.studyOpen);}));
 setStudyTab("home");
-function setWorkspace(mode){const advanced=mode==="advanced";if(advanced)stopSimplePreview();document.body.dataset.workspace=advanced?"advanced":"explore";$("workspaceExplore").setAttribute("aria-pressed",String(!advanced));setStudyTab(document.body.dataset.study||"home");$("workspaceTitle").textContent=advanced?"Estudio avanzado":"Crear";$("workspaceDesc").textContent=advanced?"Más ideas para explorar tu música.":"Tu progresión, nuevas ideas.";try{localStorage.setItem("cinematico-workspace-v2",advanced?"advanced":"explore")}catch{}}
+function setWorkspace(mode){const advanced=mode==="advanced";if(advanced)stopSimplePreview();document.body.dataset.workspace=advanced?"advanced":"explore";$("workspaceExplore").setAttribute("aria-pressed",String(!advanced));setStudyTab(document.body.dataset.study||"home");try{localStorage.setItem("cinematico-workspace-v2",advanced?"advanced":"explore")}catch{}}
 function openCreate(){if(document.body.dataset.workspace==="explore")return;const advancedInput=$("userChords").value.trim();const prior=$("simpleChords").value.trim();
  if(advancedInput!==prior){
   const parsed=CinematicoEngine.parseUserProgression(advancedInput);
   if(!parsed.errors.length){$("simpleChords").value=advancedInput;clearSimpleSuggestions();}
  }
  setWorkspace("explore");
+ renderCreateChords();
 }
 $("workspaceExplore").onclick=openCreate;
-$("workspaceAdvanced").onclick=()=>simpleOpenAdvanced("home");
+$("workspaceAdvanced").onclick=()=>{
+ if(document.body.dataset.workspace==="explore")simpleOpenAdvanced("home");
+ else setStudyTab("home");
+};
+document.querySelectorAll("[data-advanced-area]").forEach(button=>button.onclick=()=>{
+ setStudyTab(button.dataset.advancedArea);
+ const panel=$(button.dataset.disclosure);
+ if(panel instanceof HTMLDetailsElement){
+  const parent=panel.parentElement.closest("details");
+  if(parent)parent.open=true;
+  panel.open=true;
+ }
+ (panel.querySelector("summary")||panel).focus();
+});
+document.querySelector(".workspace-tabs").addEventListener("click",()=>window.scrollTo(0,0));
+renderCreateChords();
 let openingWorkspace="explore";
 try{if(localStorage.getItem("cinematico-workspace-v2")==="advanced")openingWorkspace="advanced";}catch{}
 setWorkspace(openingWorkspace);if(openingWorkspace==="advanced")setStudyTab("chords");
-for(let pc=0;pc<12;pc++)$("neoRoot").add(new Option(CinematicoEngine.spell(pc),String(pc)));$("neoRoot").value="0";$("neoRoot").onchange=renderNeo;$("neoQuality").onchange=renderNeo;$("neoOperation").onchange=renderNeo;$("vlStyle").onchange=()=>render();$("vlSource").onchange=()=>render();$("vlChord").onchange=()=>render();$("vlVoice").onchange=()=>render();$("vlLock").onclick=()=>{const src=$("vlSource").value,i=Number($("vlChord").value),v=Number($("vlVoice").value),n=Number($("vlPitch").value);if(!Number.isInteger(n))return;voiceLocks[src][i]??={};voiceLocks[src][i][v]=n;render();};$("vlClear").onclick=()=>{voiceLocks[$("vlSource").value]={};render();};$("emotion").onchange=e=>{S.emotion=e.target.value;render();};$("composer").onchange=$("composerHere").onchange=e=>{S.composer=e.target.value;render();};$("mode").onchange=e=>{S.mode=e.target.value;render();};$("reset").onclick=()=>{Object.assign(S,{key:0,keyName:"C",emotion:"alegria",composer:"giacchino",mode:""});$("emotion").value=S.emotion;$("composer").value=S.composer;$("mode").value="";draw();render();toast("Selección restablecida");};$("emotion").value=S.emotion;$("composer").value=S.composer;draw();render();if("serviceWorker"in navigator)addEventListener("load",()=>navigator.serviceWorker.register("service-worker.js?v=96",{updateViaCache:"none"}).then(reg=>reg.update()).catch(()=>{}));
+$("welcomeEnter").onclick=()=>{
+ $("studioShell").hidden=false;
+ $("welcomeCover").hidden=true;
+ const heading=document.body.dataset.workspace==="advanced"?$("advancedNavigation"):$("createHeading");
+ window.scrollTo(0,0);
+ heading.focus({preventScroll:true});
+};
+for(let pc=0;pc<12;pc++)$("neoRoot").add(new Option(CinematicoEngine.spell(pc),String(pc)));$("neoRoot").value="0";$("neoRoot").onchange=renderNeo;$("neoQuality").onchange=renderNeo;$("neoOperation").onchange=renderNeo;$("vlStyle").onchange=()=>render();$("vlSource").onchange=()=>render();$("vlChord").onchange=()=>render();$("vlVoice").onchange=()=>render();$("vlLock").onclick=()=>{const src=$("vlSource").value,i=Number($("vlChord").value),v=Number($("vlVoice").value),n=Number($("vlPitch").value);if(!Number.isInteger(n))return;voiceLocks[src][i]??={};voiceLocks[src][i][v]=n;render();};$("vlClear").onclick=()=>{voiceLocks[$("vlSource").value]={};render();};$("emotion").onchange=e=>{S.emotion=e.target.value;render();};$("composer").onchange=$("composerHere").onchange=e=>{S.composer=e.target.value;render();};$("mode").onchange=e=>{S.mode=e.target.value;render();};$("reset").onclick=()=>{Object.assign(S,{key:0,keyName:"C",emotion:"alegria",composer:"giacchino",mode:""});$("emotion").value=S.emotion;$("composer").value=S.composer;$("mode").value="";draw();render();toast("Selección restablecida");};$("emotion").value=S.emotion;$("composer").value=S.composer;draw();render();if("serviceWorker"in navigator&&location.hostname!=="appassets.androidplatform.net")addEventListener("load",()=>navigator.serviceWorker.register("service-worker.js?v=99",{updateViaCache:"none"}).then(reg=>reg.update()).catch(()=>{}));
 </script></body></html>

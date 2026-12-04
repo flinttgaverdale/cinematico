@@ -25,6 +25,6 @@ for(const item of doc.cases){
  assert.ok(item.question.length>20);
 }
 const html=fs.readFileSync(path.join(root,'index.html'),'utf8');
-assert.equal((html.match(/data-quick-intent="/g)||[]).length,4);
+assert.equal((html.match(/data-quick-intent="/g)||[]).length,6);
 assert.equal((html.match(/data-study-open="/g)||[]).length,3);
 console.log('PASS: 15 evidence-aware listening probes, correct neighborhoods, 30 playable paths, no new UI or false affect claims');

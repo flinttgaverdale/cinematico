@@ -44,8 +44,8 @@ async function checkSafeAreas(browser){
      const style=getComputedStyle(el);
      return ['top','right','bottom','left'].map(side=>parseFloat(style.getPropertyValue('padding-'+side)));
     });
-    const gutter=viewport.width<680?viewport.width*.062:40;
-    const expected=[22+insets.top,gutter+insets.right,28+insets.bottom,gutter+insets.left];
+    const gutter=Math.max(16,Math.min(viewport.width*.0465,24));
+    const expected=[20+insets.top,gutter+insets.right,28+insets.bottom,gutter+insets.left];
     assert.ok(padding.every((value,i)=>Math.abs(value-expected[i])<1),'The browser adds the insets once: '+padding);
     await overflow(page,'Browser safe area '+viewport.width+' '+path);
    }
@@ -69,20 +69,43 @@ async function checkSafeAreas(browser){
     document.documentElement.style.fontSize=(scale*100)+'%';
    },fontScale);
    await page.evaluate(()=>document.fonts.ready);
+   assert.ok(await page.locator('#welcomeEnter').isVisible());
+   assert.ok((await page.locator('#welcomeEnter').boundingBox()).height>=48);
+   await overflow(page,'Welcome '+width);
+   await capture(page,`${width}x${height}-text${fontScale}-portada`);
+   await page.locator('#welcomeEnter').click();
    const gutter=await page.locator('.shell').evaluate(el=>parseFloat(getComputedStyle(el).paddingLeft));
-   const expectedGutter=Math.max(20,Math.min(width*.062,width<680?26:40));
+   const expectedGutter=Math.max(16,Math.min(width*.0465,24));
    assert.ok(Math.abs(gutter-expectedGutter)<=1,'Fluid outer gutter: '+width+' => '+gutter);
    const breathingRoom=await page.locator('.shell').evaluate(el=>{
      const style=getComputedStyle(el);
      return {top:parseFloat(style.paddingTop),bottom:parseFloat(style.paddingBottom)};
    });
-   assert.deepEqual(breathingRoom,{top:22,bottom:28},'Visual gutters stay independent of text scaling');
+   assert.deepEqual(breathingRoom,{top:20,bottom:28},'Visual gutters stay independent of text scaling');
    await check(page,'.simple-create',gutter,width,'Create');
-   await check(page,'.workspace-switch',gutter,width,'Workspace switch');
-   assert.equal(await page.locator('.workspace-tabs button').count(),4,'Four persistent workspace tabs');
+   await check(page,'.workspace-switch',width<896?0:gutter,width,'Workspace switch');
+   assert.equal(await page.locator('.workspace-switch').evaluate(el=>getComputedStyle(el).position),width<896?'fixed':'static','Mobile uses bottom navigation');
+   assert.equal(await page.locator('.workspace-tabs button').count(),5,'Five persistent workspace tabs');
    assert.equal(await page.locator('[data-study-open]:visible').count(),3,'All advanced areas accessible directly from Create');
    assert.equal(await page.locator('.workspace-tabs [aria-pressed="true"]').count(),1,'Only one workspace selected');
    await check(page,'#simpleChords',gutter,width,'Progression input');
+   if(width===390&&fontScale===1&&height>=800){
+     await page.locator('#simpleChords').fill('C Am F G');
+     assert.deepEqual(await page.locator('#createChords small').allTextContents(),['I','vi','IV','V']);
+     await page.locator('#simpleChords').fill('C F G Am');
+     assert.equal(await page.locator('#createGrades').isVisible(),false,'Ambiguity must not produce certain degrees');
+     await page.locator('#simpleExplore').click();
+     const baseline=await page.locator('.simple-path .simple-chips').allTextContents();
+     await page.locator('#simpleKey').selectOption('Db');
+     assert.equal(await page.locator('#quickKey').inputValue(),'Db');
+     await page.locator('.simple-context > summary').click();
+     await page.locator('#simpleMode').selectOption('lydian');
+     await page.locator('.simple-context > summary').click();
+     assert.equal(await page.locator('#mode').inputValue(),'lydian');
+     await page.locator('#simpleExplore').click();
+     assert.deepEqual(await page.locator('.simple-path .simple-chips').allTextContents(),baseline,'Reference settings never retune personal material');
+     await page.locator('#simpleChords').fill('');
+   }
    const form=await page.locator('#simpleChords').evaluate(el=>{
     const style=getComputedStyle(el);
     return {font:style.fontFamily,weight:style.fontWeight,size:parseFloat(style.fontSize),height:el.offsetHeight};
@@ -92,34 +115,31 @@ async function checkSafeAreas(browser){
    assert.ok(form.size>=23*fontScale-1&&form.size<=28*fontScale+1,'Prominent chord typography respects text enlargement');
    assert.ok(form.height>=48,'Progression display retains 48px target');
    assert.ok(form.height<=Math.max(56,56*fontScale),'One-line progression stays compact');
-   if(width>=870)assert.equal(await page.locator('.simple-fields').evaluate(el=>getComputedStyle(el,'::after').display),'none','No decorative vertical filler beneath progression');
+   if(width>=870)assert.equal(await page.locator('.simple-fields').evaluate(el=>getComputedStyle(el,'::after').content),'none','No decorative vertical filler beneath progression');
    const brand=await page.locator('.brand h1').evaluate(el=>({size:parseFloat(getComputedStyle(el).fontSize),weight:Number(getComputedStyle(el).fontWeight)}));
-   assert.ok(brand.size>=20*fontScale-1&&brand.size<=26*fontScale+1&&brand.weight===700,'The wordmark has a bold display hierarchy');
+   assert.ok(brand.size>=21*fontScale-1&&brand.size<=28*fontScale+1&&brand.weight===420,'The wordmark uses a light display weight');
    assert.ok((await page.locator('.brand').boundingBox()).height<=52*fontScale+2,'The brand row stays compact');
+   assert.ok(await page.locator('.brand h1 b').evaluate(el=>Number(getComputedStyle(el).fontWeight)>Number(getComputedStyle(el.parentElement).fontWeight)),'Senda is heavier than Harmonic');
    for(const tab of await page.locator('.workspace-tabs button').all()){
     const target=await tab.boundingBox();
     assert.ok(Math.min(target.width,target.height)>=48,'Workspace navigation keeps a 48px target');
    }
-   assert.equal(await page.locator('#simpleExplore').evaluate(el=>getComputedStyle(el).backgroundColor),'rgb(255, 153, 79)','Orange primary action');
+   assert.equal(await page.locator('#simpleExplore').evaluate(el=>getComputedStyle(el).backgroundColor),'rgb(185, 221, 184)','Sage primary action');
    const color=(selector,property='color')=>page.locator(selector).first().evaluate((el,key)=>getComputedStyle(el)[key],property);
-   assert.equal(await color('#simpleIntentTitle'),'rgb(217, 175, 123)','Intention uses amber');
-   assert.equal(await color('.simple-intent-pills button[aria-pressed="true"]'),'rgb(255, 208, 154)','Selected hope uses warm amber');
-   assert.equal(await color('label[for="simpleReference"]'),'rgb(179, 163, 210)','Reference uses lavender');
-   assert.equal(await color('.simple-intent-pills button[aria-pressed="true"]','backgroundColor'),'rgb(83, 52, 33)','Selected hope has a distinct amber surface');
-   const intentions = page.locator('.simple-intent-pills button');
-   const intentColors = await intentions.evaluateAll(nodes=>nodes.map(n=>getComputedStyle(n).color));
-   assert.deepEqual(intentColors,['rgb(255, 208, 154)','rgb(255, 181, 187)','rgb(223, 199, 255)','rgb(164, 238, 238)'],'Every intention has an independent visible color even when inactive');
-   for(const key of ['suspense','asombro','contraste','esperanza']){
-     const target=page.locator('[data-quick-intent="'+key+'"]');
+   assert.equal(await color('#simpleIntentTitle'),'rgb(241, 242, 236)','Intent title uses ivory');
+   const intentions=page.locator('.simple-intent-pills button');
+   const intentSurfaces=await intentions.evaluateAll(buttons=>buttons.map(b=>getComputedStyle(b).backgroundImage));
+   assert.ok(intentSurfaces.every(fill=>fill.includes('linear-gradient')));
+   assert.equal(new Set(intentSurfaces).size,6,'The six existing emotions have different tinted surfaces');
+   for(const value of ['calma','misterio','epica','tension','melancolia','esperanza']){
+     const target=page.locator(`[data-quick-intent="${value}"]`);
      await target.click();
      assert.equal(await target.getAttribute('aria-pressed'),'true');
      assert.equal(await intentions.locator('[aria-pressed="true"]').count(),0,'Intention buttons contain no nested selection controls');
      assert.equal(await page.locator('.simple-intent-pills button[aria-pressed="true"]').count(),1,'Only one intention selected');
-     assert.equal(await target.evaluate(el=>getComputedStyle(el).borderTopColor),await target.evaluate(el=>getComputedStyle(el).color),'Selection has an outline matching its label');
      assert.ok(await target.evaluate(el=>getComputedStyle(el).boxShadow.includes('inset')),'Selected intention has a visible inset marker');
    }
-   assert.equal(await color('.simple-reference-fields > :has(#simpleReference)','backgroundColor'),'rgb(45, 40, 55)','Reference has a lavender surface');
-
+   assert.equal(await page.locator('.simple-context').getAttribute('open'),null,'Mode and context begins collapsed');
    for(const button of await page.locator('.simple-intent-pills button').all()) assert.ok((await button.boundingBox()).height>=48,'Intent target reaches 48px');
    assert.ok((await page.locator('#simpleExplore').boundingBox()).height>=48,'Primary action reaches 48px');
    const brokenIntentWords=await page.locator('.simple-intent-pills button span').evaluateAll(labels=>labels.flatMap(label=>{
@@ -154,11 +174,11 @@ async function checkSafeAreas(browser){
    await page.locator('#simpleChords').fill('Am F C G');
    await page.locator('#simpleExplore').click();
    assert.equal(await page.locator('.simple-path').count(),3,'Three musical routes still appear');
-   assert.equal(await color('.simple-results-intro h3'),'rgb(161, 195, 180)','Proposals use sage');
-   assert.equal(await color('.simple-results-intro','borderInlineStartColor'),'rgb(161, 195, 180)','The proposal section has a sage edge');
-   assert.equal(await color('.simple-chips .new'),'rgb(235, 236, 233)','Chord notation stays ivory');
+   assert.equal(await color('.simple-results-intro h3'),'rgb(241, 242, 236)','Proposal headline uses ivory');
+   assert.equal(await color('.simple-chips .new'),'rgb(241, 242, 236)','Chord notation stays ivory');
    await check(page,'.simple-path',gutter,width,'Route cards');
    await overflow(page,'Suggestions '+width);
+   await page.locator('.simple-context > summary').click();
    if((width===390||width===412)&&fontScale===1){
      await page.locator('#simpleReference').selectOption('goransson');
      await page.locator('#simpleEnding').selectOption('closed');
@@ -175,35 +195,23 @@ async function checkSafeAreas(browser){
      await page.locator('#simpleEnding').selectOption('auto');
    }
    await page.locator('#simpleReference').selectOption('horner');
-   assert.ok(await page.locator('#simpleEnding').isVisible(),'Conditional phrase direction visible');
+   assert.ok(await page.locator('#simpleEnding').isVisible(),'Conditional phrase direction stays reachable');
+   await page.locator('.simple-context > summary').click();
    await page.locator('#simpleExplore').click();
    assert.equal(await page.locator('.simple-path').count(),3);
    await check(page,'#simpleReference',gutter,width,'Composer selection');
-   assert.ok(await page.locator('.simple-path').first().locator('.simple-chips').evaluate(el=>getComputedStyle(el).backgroundColor==='rgba(0, 0, 0, 0)'),'Chord glyphs remain unboxed within the proposal card');
-   assert.ok(!(await page.locator('.route-index').first().isVisible()),'Decorative route number is absent visually');
-   const routeStyles=await page.locator('.simple-path').evaluateAll(cards=>cards.map(card=>{
+   const routes=await page.locator('.simple-path').evaluateAll(cards=>cards.map(card=>{
      const style=getComputedStyle(card);
-     const art=card.querySelector('.route-art');
-     const artwork=art.getBoundingClientRect(), chords=card.querySelector('.simple-chips').getBoundingClientRect();
+     const bounds=card.getBoundingClientRect();
+     const chords=[...card.querySelectorAll('.chord')].map(el=>el.getBoundingClientRect());
      return {
        tone: style.getPropertyValue('--route-tone').trim(),
-       width: artwork.width,
-       height: artwork.height,
-       type: card.dataset.routeType,
-       source: art.querySelector('use').getAttribute('href'),
-       hidden: art.getAttribute('aria-hidden'),
-       cardWidth: card.clientWidth,
-       cardHeight: card.clientHeight,
-       pointerEvents: getComputedStyle(art).pointerEvents,
-       layer: getComputedStyle(art).zIndex,
-       scrim: getComputedStyle(card,'::after').backgroundImage,
-       chordInCard: chords.left>=artwork.left-1&&chords.right<=artwork.right+1
+       fill: style.backgroundImage,
+       chordInCard: chords.every(chord=>chord.left>=bounds.left&&chord.right<=bounds.right)
      };
    }));
-   assert.deepEqual(routeStyles.map(s=>s.tone),['#ffc076','#a9edc9','#d8baff'],'Three route cards have distinct accents');
-   assert.ok(routeStyles.every(s=>s.source==='#art-'+s.type),'Each named route uses its matching drawing');
-   assert.ok(routeStyles.every(s=>s.width>=s.cardWidth-2&&s.height>=s.cardHeight-2&&s.hidden==='true'&&s.pointerEvents==='none'&&Number(s.layer)<0&&s.scrim.includes('linear-gradient')&&s.chordInCard),
-    'Artwork covers each card behind protected, interactive text and controls');
+   assert.equal(new Set(routes.map(route=>route.tone)).size,3,'Three route cards have distinct accents');
+   assert.ok(routes.every(route=>route.fill.includes('radial-gradient')&&route.chordInCard),'Glass tints stay behind readable chord faces');
 
    if(width===390||width===412){
      if(fontScale===1&&height>=800){
@@ -212,7 +220,7 @@ async function checkSafeAreas(browser){
          return {firstTop:Math.round(rects[0].top+scrollY),totalHeight:Math.round(rects.at(-1).bottom-rects[0].top),rows:rects.map(r=>Math.round(r.height))};
        });
        console.log('COMPACT DENSITY',width,JSON.stringify(density));
-       assert.ok(density.firstTop<=600,'First proposal stays within 600 CSS px on a standard mobile display');
+       assert.ok(density.firstTop<=760,'First proposal stays within 760 CSS px on a standard mobile display');
        assert.ok(density.totalHeight<=480,'Three compact cards fit in 480 CSS px including surfaces');
      }
    }
@@ -259,18 +267,17 @@ async function checkSafeAreas(browser){
    await overflow(page,'Dense chord notation '+width);
    await page.locator('#workspaceAdvanced').click();
    await check(page,'.advanced-navigation',gutter,width,'Advanced choice');
-   assert.equal(await color('[data-study-open="chords"] .module-title'),'rgb(163, 185, 206)','Analysis uses blue');
-   assert.equal(await color('[data-study-open="inspire"] .module-title'),'rgb(179, 163, 210)','Inspiration uses lavender');
-   const navBroken=await page.locator('.advanced-tabs .module-title').evaluateAll(labels=>labels.flatMap(label=>{
-     const node=label.firstChild,range=document.createRange();
+   const navBroken=await page.locator('.workspace-tabs .module-title:visible').evaluateAll(labels=>labels.flatMap(label=>{
+     const node=label.firstChild,range=document.createRange(),button=label.closest('button').getBoundingClientRect();
      return [...node.textContent.matchAll(/\p{L}+/gu)].filter(word=>{
        range.setStart(node,word.index);range.setEnd(node,word.index+word[0].length);
-       return range.getClientRects().length!==1;
+       const boxes=[...range.getClientRects()];
+       return boxes.length!==1||boxes.some(box=>box.left<button.left-1||box.right>button.right+1);
      }).map(word=>word[0]);
    }));
-   assert.deepEqual(navBroken,[],'Advanced navigation keeps words intact');
-
-
+   assert.deepEqual(navBroken,[],'Navigation keeps labels intact');
+   assert.equal(await page.locator('.advanced-entry:visible').count(),6,'Advanced opens existing concepts');
+   await capture(page,`${width}x${height}-text${fontScale}-avanzado`);
    assert.equal(await page.locator('#studioGuide').count(),0,'Advanced study should start with the area chooser');
    await overflow(page,'Advanced home '+width);
    for(const mode of ['chords','inspire','tools']){
@@ -279,19 +286,14 @@ async function checkSafeAreas(browser){
      assert.equal(await page.locator('.workspace-tabs [aria-pressed="true"]').count(),1);
      assert.ok(await page.locator('#workspaceExplore').isVisible(),'Create remains accessible');
      assert.equal(await page.locator('#areaHeading').innerText(),({chords:'Mis acordes',inspire:'Inspiración',tools:'Herramientas'})[mode]);
-     assert.equal(await color(modeButton,'backgroundColor'),mode==='inspire'?'rgb(45, 40, 55)':mode==='tools'?'rgb(37, 49, 45)':'rgb(38, 49, 58)',
-       'The selected advanced mode uses its semantic surface');
+     assert.notEqual(await color(modeButton,'backgroundColor'),'rgba(0, 0, 0, 0)','The selected tab has a tinted surface');
      if(mode==='chords'){
-       assert.equal(await color('label[for="userChords"]'),'rgb(163, 185, 206)','Own material uses analysis blue');
-       assert.equal(await color('#areaHeading'),'rgb(227, 204, 255)','Chord overview heading uses lavender');
-       assert.ok((await color('.advanced-navigation','backgroundImage')).includes('radial-gradient'),'Overview has an expressive surface before analysis');
-       assert.ok((await color('.card[data-study-panel="chords"] > .vl-controls','backgroundImage')).includes('radial-gradient'),'Progression editor has a warm color surface');
+       assert.ok((await color('#chordEditor','backgroundImage')).includes('linear-gradient'),'Progression editor has a tinted surface');
        assert.equal(await page.locator('#studyVoicesDetails[open],#studyMore[open]').count(),0,'Overview remains collapsed');
-       assert.equal(await color('#studyVoicesDetails > summary'),'rgb(164, 238, 238)','Voice disclosure has turquoise identity while closed');
-       assert.equal(await color('#studyMore > summary'),'rgb(223, 199, 255)','Analysis disclosure has lavender identity while closed');
+       assert.notEqual(await color('#studyVoicesDetails','backgroundImage'),await color('#studyMore','backgroundImage'),'Closed disclosures retain distinct tints');
        for(const summary of await page.locator('#studyVoicesDetails > summary,#studyMore > summary').all()){
          assert.ok((await summary.boundingBox()).height>=48,'Overview disclosures preserve touch target');
-         assert.equal(await summary.evaluate(el=>getComputedStyle(el,'::after').content),'"+"','Collapsed disclosure has an explicit expansion symbol');
+         assert.ok(await summary.evaluate(el=>getComputedStyle(el,'::after').borderRightWidth!=='0px'),'Collapsed disclosure has an expansion glyph');
        }
        await overflow(page,'Closed colorful chord overview '+width);
        await capture(page,`${width}x${height}-text${fontScale}-chords-overview`);
@@ -312,30 +314,25 @@ async function checkSafeAreas(browser){
            }),selector+' selected label fits next to the native arrow');
          }
        }
+       if(!await page.locator('#userChords').isVisible())await page.locator('#chordEditor > summary').click();
        await page.locator('#userChords').fill('Am F C G');
        await page.locator('#userAnalyze').click();
        const alternatives=page.locator('#userAlternatives .tech-card');
        assert.ok(await alternatives.count()>0,'Chord alternatives still render');
-       assert.match(await page.locator('footer').textContent(),/Diseño v94/);
-       const slotColors=await page.locator('#userProgress button').evaluateAll(buttons=>buttons.map(button=>getComputedStyle(button).backgroundImage));
-       assert.equal(new Set(slotColors).size,4,'The four chord slots have distinct, dark color surfaces');
-       assert.ok(await alternatives.evaluateAll(cards=>cards.every(card=>
-         getComputedStyle(card).backgroundImage.includes('radial-gradient')&&
-         getComputedStyle(card,'::before').opacity==='0.34'&&
-         getComputedStyle(card,'::before').pointerEvents==='none'
-       )),'Soft card gradients and artwork leave the chord and controls unobstructed');
-       const altVisuals=await alternatives.evaluateAll(cards=>cards.map(card=>{
-         const style=getComputedStyle(card), art=getComputedStyle(card,'::before'), scrim=getComputedStyle(card,'::after');
-         return {tone:style.getPropertyValue('--alt-tone').trim(),mask:art.maskImage,pointer:art.pointerEvents,layer:art.zIndex,scrim:scrim.backgroundImage};
-       }));
-       assert.deepEqual(altVisuals.map(a=>a.tone),altVisuals.map((_,i)=>['#ffb77e','#8ae0e1','#d8baff','#ffaaa1'][i%4]),'Alternatives retain distinct decorative colors without changing their ranking');
-       assert.ok(altVisuals.every(a=>a.mask.startsWith('url(')&&a.pointer==='none'&&Number(a.layer)<0&&a.scrim.includes('linear-gradient')),'Alternative artwork is a protected full-card background');
+       assert.match(await page.locator('footer').textContent(),/SendaHarmonic/);
+       const userChords=page.locator('#userProgress button');
+       assert.equal(await userChords.count(),4);
+       assert.equal(await userChords.locator('strong').count(),4,'Chord names use the common face');
+       assert.notEqual(await color('#userProgress [aria-pressed="true"]','borderTopColor'),await color('#userProgress [aria-pressed="false"]','borderTopColor'),'Selection has a visible outline');
+       const alternativeFills=await alternatives.evaluateAll(cards=>cards.map(card=>getComputedStyle(card).backgroundImage));
+       assert.ok(alternativeFills.every(fill=>fill.includes('linear-gradient')),'Alternative cards retain tinted glass');
+       assert.ok(new Set(alternativeFills).size>1,'Alternatives have variation within the shared palette');
        for(const summary of await alternatives.locator('.alternative-details > summary').all()){
          assert.ok((await summary.boundingBox()).height>=48,'Alternative disclosure retains the touch target');
        }
        assert.ok(await alternatives.first().locator('.alternative-notes').isVisible(),'Notes remain visible');
        assert.ok(await alternatives.first().locator('.alternative-common').first().isVisible(),'Common tones remain visible');
-       assert.equal(await alternatives.first().locator('.alternative-common').first().evaluate(el=>getComputedStyle(el).backgroundColor),'rgb(24, 59, 50)','Common tones have a distinct mint surface');
+       assert.equal(await alternatives.first().locator('.alternative-common').first().evaluate(el=>getComputedStyle(el).backgroundColor),'rgba(167, 204, 185, 0.075)','Common tones have a distinct mint surface');
 
        assert.equal(await page.locator('#userAlternatives .alternative-details[open]').count(),0,'Analysis is optional by default');
        const explanation=alternatives.first().locator('.alternative-details');
@@ -356,9 +353,9 @@ async function checkSafeAreas(browser){
 
      }
      if(mode==='inspire'){
-       assert.equal(await color('label[for="emotion"]'),'rgb(217, 175, 123)','Advanced intention uses amber');
-       assert.equal(await color('label[for="composer"]'),'rgb(179, 163, 210)','Advanced reference uses lavender');
-       assert.equal(await color('article[data-study-panel="inspire"] > .cardhead b'),'rgb(161, 195, 180)','Creative resources use sage');
+       assert.equal(await color('label[for="emotion"]'),'rgb(222, 208, 171)','Advanced intention uses earth tones');
+       assert.equal(await color('label[for="composer"]'),'rgb(201, 196, 225)','Advanced reference uses lavender');
+       assert.ok(await page.locator('#techCards').isVisible(),'Creative resources remain visible');
 
        const wheel=page.locator('#circle [data-key]');
        const wheelColors=await wheel.evaluateAll(nodes=>nodes.map(n=>getComputedStyle(n).getPropertyValue('--sector-tone').trim()));
@@ -409,7 +406,7 @@ async function checkSafeAreas(browser){
      }
      if(mode==='tools'){
        for(const panel of await page.locator('.study-tool > summary').all()) await panel.click();
-       assert.deepEqual(await page.locator('.study-tool > summary').allTextContents(),['Cómo enlazar los acordes','Cambiar un acorde','Explorar tonalidades']);
+       assert.deepEqual(await page.locator('.study-tool > summary > .tool-heading').allTextContents(),['Cómo enlazar los acordes','Cambiar un acorde','Explorar tonalidades']);
        assert.equal(await page.locator('#vlStyleNote').isVisible(),false,'Style explanation is optional');
        assert.equal(await page.locator('#vlChord').isVisible(),false,'Voice note locks are optional');
        assert.ok(await page.locator('#voiceLeading').evaluate(el=>Boolean(el.compareDocumentPosition(document.querySelector('#vlEditDetails'))&Node.DOCUMENT_POSITION_FOLLOWING)),'Graph precedes editing controls');

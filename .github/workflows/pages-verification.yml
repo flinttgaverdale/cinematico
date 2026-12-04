@@ -1,0 +1,44 @@
+name: Verify published SendaHarmonic
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  verify-pages:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compare GitHub Pages with the version in main
+        env:
+          PAGES_URL: https://flinttgaverdale.github.io/cinematico/
+        run: |
+          python3 - <<'PY'
+          import os
+          import time
+          from pathlib import Path
+          from urllib.error import URLError
+          from urllib.request import Request, urlopen
+
+          base = os.environ['PAGES_URL']
+          urls = {'': 'index.html', **{name: name for name in (
+              'index.html', 'actualizar.html', 'manifest.json', 'engine.js',
+              'studio.css', 'service-worker.js', 'icon-192.png', 'icon-512.png',
+          )}}
+          pending = set(urls)
+          deadline = time.monotonic() + 390
+          while pending and time.monotonic() < deadline:
+              for path in sorted(pending):
+                  request = Request(f'{base}{path}?verify={os.environ["GITHUB_SHA"]}', headers={'Cache-Control': 'no-cache'})
+                  try:
+                      with urlopen(request, timeout=8) as response:
+                          if response.read() == Path(urls[path]).read_bytes():
+                              pending.remove(path)
+                              print('Verified', response.status, base + path, flush=True)
+                  except URLError as error:
+                      print(path or '/', error.reason, flush=True)
+              if pending:
+                  time.sleep(8)
+          assert not pending, f'GitHub Pages is still serving different assets: {sorted(pending)}'
+          PY

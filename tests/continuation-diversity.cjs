@@ -36,5 +36,6 @@ for(let root=0;root<12;root++){
  }
 }
 const html=fs.readFileSync(path.join(__dirname,'../index.html'),'utf8');
-assert.ok(html.includes('q.variantDescription'),'Simplified writing mode exposes differences');
+assert.ok(html.includes('q.chords.map')&&html.includes('chordFace(c)'),'Create exposes the actual chord differences visually');
+assert.ok(!html.includes('q.variantDescription'),'No generic variant explanation in Create');
 console.log('PASS continuation diversity: 45 creative contexts, structural distinction and non-destructive operation');

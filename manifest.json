@@ -1,12 +1,12 @@
 {
-  "name": "Cinemático — Estudio de composición",
-  "short_name": "Cinemático",
-  "description": "Un espacio de exploración armónica para composición cinematográfica.",
+  "name": "SendaHarmonic · Exploración armónica",
+  "short_name": "SendaHarmonic",
+  "description": "Explora tus acordes, escucha alternativas y encuentra nuevas ideas para componer.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#151416",
-  "theme_color": "#151416",
+  "background_color": "#151D18",
+  "theme_color": "#151D18",
   "lang": "es",
   "icons": [
     {

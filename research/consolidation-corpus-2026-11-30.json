@@ -1,0 +1,872 @@
+{
+  "rows": [
+    {
+      "family": "functional",
+      "input": "C F Dm G7"
+    },
+    {
+      "family": "functional",
+      "input": "C Am Dm G7"
+    },
+    {
+      "family": "functional",
+      "input": "C F G7"
+    },
+    {
+      "family": "functional",
+      "input": "C Em F G7"
+    },
+    {
+      "family": "functional",
+      "input": "C Dm7 G7"
+    },
+    {
+      "family": "functional",
+      "input": "C A7 Dm G7"
+    },
+    {
+      "family": "functional",
+      "input": "C Fm G7"
+    },
+    {
+      "family": "functional",
+      "input": "C G/B Am D7 G7"
+    },
+    {
+      "family": "functional",
+      "input": "Cmaj7 Am7 Dm7 G7"
+    },
+    {
+      "family": "functional",
+      "input": "C F/A G/B C"
+    },
+    {
+      "family": "minor",
+      "input": "Am Dm E7"
+    },
+    {
+      "family": "minor",
+      "input": "Am F E7"
+    },
+    {
+      "family": "minor",
+      "input": "Am Bm7b5 E7"
+    },
+    {
+      "family": "minor",
+      "input": "Am C F E7"
+    },
+    {
+      "family": "minor",
+      "input": "Am G F E7"
+    },
+    {
+      "family": "minor",
+      "input": "Am Dm/F E7"
+    },
+    {
+      "family": "minor",
+      "input": "Am E/G# F E7"
+    },
+    {
+      "family": "minor",
+      "input": "Am F Dm B7 E7"
+    },
+    {
+      "family": "minor",
+      "input": "Am C G Dm E7"
+    },
+    {
+      "family": "minor",
+      "input": "Am AmMaj7 Am7 Dm"
+    },
+    {
+      "family": "dorian",
+      "input": "Dm G Dm G"
+    },
+    {
+      "family": "dorian",
+      "input": "Dm G/D Dm G/D"
+    },
+    {
+      "family": "dorian",
+      "input": "Dm Em F G Dm"
+    },
+    {
+      "family": "dorian",
+      "input": "Dm7 G7 Dm7"
+    },
+    {
+      "family": "dorian",
+      "input": "Dm C G Dm"
+    },
+    {
+      "family": "dorian",
+      "input": "Dm F Em G"
+    },
+    {
+      "family": "dorian",
+      "input": "Dm Am G Dm"
+    },
+    {
+      "family": "dorian",
+      "input": "Dm G C Dm"
+    },
+    {
+      "family": "dorian",
+      "input": "Dm Em7 G7 Dm"
+    },
+    {
+      "family": "dorian",
+      "input": "Dm Bb G Dm"
+    },
+    {
+      "family": "phrygian",
+      "input": "Em F Em F"
+    },
+    {
+      "family": "phrygian",
+      "input": "Em F/E Em F/E"
+    },
+    {
+      "family": "phrygian",
+      "input": "Em G F Em"
+    },
+    {
+      "family": "phrygian",
+      "input": "Em Dm F Em"
+    },
+    {
+      "family": "phrygian",
+      "input": "Em Am F Em"
+    },
+    {
+      "family": "phrygian",
+      "input": "Em F C Dm"
+    },
+    {
+      "family": "phrygian",
+      "input": "Em Fmaj7 Em7"
+    },
+    {
+      "family": "phrygian",
+      "input": "Em G Am F"
+    },
+    {
+      "family": "phrygian",
+      "input": "Em Dm C F"
+    },
+    {
+      "family": "phrygian",
+      "input": "Em Bdim F Em"
+    },
+    {
+      "family": "lydian",
+      "input": "F G F G"
+    },
+    {
+      "family": "lydian",
+      "input": "Fmaj7 G/F Fmaj7 G/F"
+    },
+    {
+      "family": "lydian",
+      "input": "F G Em F"
+    },
+    {
+      "family": "lydian",
+      "input": "F C G F"
+    },
+    {
+      "family": "lydian",
+      "input": "F Am G F"
+    },
+    {
+      "family": "lydian",
+      "input": "Fmaj7#11 G F"
+    },
+    {
+      "family": "lydian",
+      "input": "F G Dm Em"
+    },
+    {
+      "family": "lydian",
+      "input": "F Em Am G"
+    },
+    {
+      "family": "lydian",
+      "input": "F C/E G/D F"
+    },
+    {
+      "family": "lydian",
+      "input": "F G7 Fmaj7"
+    },
+    {
+      "family": "mixolydian",
+      "input": "G F G F"
+    },
+    {
+      "family": "mixolydian",
+      "input": "G C F G"
+    },
+    {
+      "family": "mixolydian",
+      "input": "G Dm F G"
+    },
+    {
+      "family": "mixolydian",
+      "input": "G F/G C/G G"
+    },
+    {
+      "family": "mixolydian",
+      "input": "G Am F C"
+    },
+    {
+      "family": "mixolydian",
+      "input": "G Bdim C F"
+    },
+    {
+      "family": "mixolydian",
+      "input": "G Em F G"
+    },
+    {
+      "family": "mixolydian",
+      "input": "G Fmaj7 C G"
+    },
+    {
+      "family": "mixolydian",
+      "input": "G Dm7 C G"
+    },
+    {
+      "family": "mixolydian",
+      "input": "G C/E F G/D"
+    },
+    {
+      "family": "pedal",
+      "input": "C F/C G/C C"
+    },
+    {
+      "family": "pedal",
+      "input": "Am Dm/A F/A E/A"
+    },
+    {
+      "family": "pedal",
+      "input": "D G/D A/D G/D"
+    },
+    {
+      "family": "pedal",
+      "input": "Em C/E Am/E B7/E"
+    },
+    {
+      "family": "pedal",
+      "input": "F Bb/F C/F Dm/F"
+    },
+    {
+      "family": "pedal",
+      "input": "Gm Eb/G C/G Gm"
+    },
+    {
+      "family": "pedal",
+      "input": "Cmaj7 D/C Em/C D/C"
+    },
+    {
+      "family": "pedal",
+      "input": "A E/A D/A F/A"
+    },
+    {
+      "family": "pedal",
+      "input": "Dm Bb/D C/D G/D"
+    },
+    {
+      "family": "pedal",
+      "input": "G C/G Eb/G D/G"
+    },
+    {
+      "family": "chromatic",
+      "input": "C E Ab C"
+    },
+    {
+      "family": "chromatic",
+      "input": "Am Fm Db Am"
+    },
+    {
+      "family": "chromatic",
+      "input": "C Eb E G"
+    },
+    {
+      "family": "chromatic",
+      "input": "D F Ab B"
+    },
+    {
+      "family": "chromatic",
+      "input": "C Ab Fm E"
+    },
+    {
+      "family": "chromatic",
+      "input": "Am Cm Em Gm"
+    },
+    {
+      "family": "chromatic",
+      "input": "C F# C Eb"
+    },
+    {
+      "family": "chromatic",
+      "input": "F A Db E"
+    },
+    {
+      "family": "chromatic",
+      "input": "C B Bb A"
+    },
+    {
+      "family": "chromatic",
+      "input": "Dm F#m Bbm Dm"
+    },
+    {
+      "family": "mixture",
+      "input": "C F Fm C"
+    },
+    {
+      "family": "mixture",
+      "input": "C Eb Bb F"
+    },
+    {
+      "family": "mixture",
+      "input": "C Am Ab G"
+    },
+    {
+      "family": "mixture",
+      "input": "C Dm Db C"
+    },
+    {
+      "family": "mixture",
+      "input": "C Gm F C"
+    },
+    {
+      "family": "mixture",
+      "input": "C Fm Ab Bb"
+    },
+    {
+      "family": "mixture",
+      "input": "C E7 Am Fm"
+    },
+    {
+      "family": "mixture",
+      "input": "C Bb D7 G"
+    },
+    {
+      "family": "mixture",
+      "input": "C Ab Eb G7"
+    },
+    {
+      "family": "mixture",
+      "input": "C Dm7 Gm7 C"
+    },
+    {
+      "family": "extensions",
+      "input": "Cmaj7 Dm9 G7 Cmaj7"
+    },
+    {
+      "family": "extensions",
+      "input": "Am9 Fmaj7 Cmaj7 Gadd9"
+    },
+    {
+      "family": "extensions",
+      "input": "Dm9 G9 Cmaj9"
+    },
+    {
+      "family": "extensions",
+      "input": "Fmaj7#11 Em7 Am9"
+    },
+    {
+      "family": "extensions",
+      "input": "Cadd9 Gsus4 Am7 Fadd9"
+    },
+    {
+      "family": "extensions",
+      "input": "Cm9 Abmaj7 Fm9 G7"
+    },
+    {
+      "family": "extensions",
+      "input": "C6 Am7 Dm7 G9"
+    },
+    {
+      "family": "extensions",
+      "input": "Em7 A7 Dmaj7 Bm9"
+    },
+    {
+      "family": "extensions",
+      "input": "Cmaj7 E7 Am9 Dm7"
+    },
+    {
+      "family": "extensions",
+      "input": "Gmaj7 Bm7 Cmaj7 Am9"
+    },
+    {
+      "family": "inversions",
+      "input": "C/E F/A G/B C"
+    },
+    {
+      "family": "inversions",
+      "input": "Am/C F/A C/G G/B"
+    },
+    {
+      "family": "inversions",
+      "input": "Dm/F G/B C/E"
+    },
+    {
+      "family": "inversions",
+      "input": "C/G F/A Dm/F G7/B"
+    },
+    {
+      "family": "inversions",
+      "input": "Em/G C/E Am/C B7/D#"
+    },
+    {
+      "family": "inversions",
+      "input": "F/A Bb/F C/E F"
+    },
+    {
+      "family": "inversions",
+      "input": "C/E Fm/Ab D7/F# Gsus4 G"
+    },
+    {
+      "family": "inversions",
+      "input": "Am/E Dm/F E/G# Am"
+    },
+    {
+      "family": "inversions",
+      "input": "C/E Ab/Eb Fm/C G/D"
+    },
+    {
+      "family": "inversions",
+      "input": "Dm/A Bb/F C/G Dm/F"
+    },
+    {
+      "family": "repetition",
+      "input": "C C G G"
+    },
+    {
+      "family": "repetition",
+      "input": "Am Am F C"
+    },
+    {
+      "family": "repetition",
+      "input": "Dm G Dm G Dm"
+    },
+    {
+      "family": "repetition",
+      "input": "C F C F G"
+    },
+    {
+      "family": "repetition",
+      "input": "Am F C Am F C"
+    },
+    {
+      "family": "repetition",
+      "input": "C Dm G C Dm G"
+    },
+    {
+      "family": "repetition",
+      "input": "Em Em Em C"
+    },
+    {
+      "family": "repetition",
+      "input": "F G Am F G Am"
+    },
+    {
+      "family": "repetition",
+      "input": "C G Am F C G"
+    },
+    {
+      "family": "repetition",
+      "input": "Dm Dm G Dm"
+    },
+    {
+      "family": "suspension",
+      "input": "C Csus4 C G"
+    },
+    {
+      "family": "suspension",
+      "input": "Asus2 A D Esus4"
+    },
+    {
+      "family": "suspension",
+      "input": "Dm Gsus4 G C"
+    },
+    {
+      "family": "suspension",
+      "input": "C G7sus4 G7"
+    },
+    {
+      "family": "suspension",
+      "input": "Am Dsus2 E7sus4"
+    },
+    {
+      "family": "suspension",
+      "input": "F Csus4 Bb F"
+    },
+    {
+      "family": "suspension",
+      "input": "G Dsus4 Em C"
+    },
+    {
+      "family": "suspension",
+      "input": "Cadd9 Fsus2 Gsus4"
+    },
+    {
+      "family": "suspension",
+      "input": "Am Asus4 Am E"
+    },
+    {
+      "family": "suspension",
+      "input": "D Dsus2 G Asus4"
+    },
+    {
+      "family": "symmetry",
+      "input": "Caug Eaug Abaug"
+    },
+    {
+      "family": "symmetry",
+      "input": "Cdim7 Ebdim7 F#dim7"
+    },
+    {
+      "family": "symmetry",
+      "input": "C D E F#"
+    },
+    {
+      "family": "symmetry",
+      "input": "Cm E G#m"
+    },
+    {
+      "family": "symmetry",
+      "input": "Cdim Ddim Edim"
+    },
+    {
+      "family": "symmetry",
+      "input": "Caug Daug Caug"
+    },
+    {
+      "family": "symmetry",
+      "input": "Cm Ebm F#m Am"
+    },
+    {
+      "family": "symmetry",
+      "input": "C E G# E"
+    },
+    {
+      "family": "symmetry",
+      "input": "Cdim7 Ddim7 Cdim7"
+    },
+    {
+      "family": "symmetry",
+      "input": "C Daug E F#aug"
+    },
+    {
+      "family": "short",
+      "input": "C"
+    },
+    {
+      "family": "short",
+      "input": "Am"
+    },
+    {
+      "family": "short",
+      "input": "G7"
+    },
+    {
+      "family": "short",
+      "input": "C F"
+    },
+    {
+      "family": "short",
+      "input": "Am E7"
+    },
+    {
+      "family": "short",
+      "input": "Dm G"
+    },
+    {
+      "family": "short",
+      "input": "C Eb"
+    },
+    {
+      "family": "short",
+      "input": "Fmaj7 G"
+    },
+    {
+      "family": "short",
+      "input": "C/E F"
+    },
+    {
+      "family": "short",
+      "input": "Gsus4"
+    },
+    {
+      "family": "nonfunctional",
+      "input": "C D F G"
+    },
+    {
+      "family": "nonfunctional",
+      "input": "Am Bb F#m C"
+    },
+    {
+      "family": "nonfunctional",
+      "input": "Cmaj7 Dbmaj7 Ebmaj7"
+    },
+    {
+      "family": "nonfunctional",
+      "input": "Dm Ebm Em Fm"
+    },
+    {
+      "family": "nonfunctional",
+      "input": "C F# G Ab"
+    },
+    {
+      "family": "nonfunctional",
+      "input": "Am D Eb G"
+    },
+    {
+      "family": "nonfunctional",
+      "input": "F G Ab Bb"
+    },
+    {
+      "family": "nonfunctional",
+      "input": "C Em Bb Db"
+    },
+    {
+      "family": "nonfunctional",
+      "input": "Dm Ab E Gm"
+    },
+    {
+      "family": "nonfunctional",
+      "input": "Cmaj7 Bmaj7 Bbmaj7"
+    },
+    {
+      "family": "secondary",
+      "input": "C E7 Am"
+    },
+    {
+      "family": "secondary",
+      "input": "C A7 Dm"
+    },
+    {
+      "family": "secondary",
+      "input": "C D7 G"
+    },
+    {
+      "family": "secondary",
+      "input": "C B7 Em"
+    },
+    {
+      "family": "secondary",
+      "input": "Am C7 F"
+    },
+    {
+      "family": "secondary",
+      "input": "Am A7 Dm"
+    },
+    {
+      "family": "secondary",
+      "input": "C E7 A7 Dm G7"
+    },
+    {
+      "family": "secondary",
+      "input": "C F#7 Bm E7"
+    },
+    {
+      "family": "secondary",
+      "input": "C G7 C A7 Dm"
+    },
+    {
+      "family": "secondary",
+      "input": "Am F B7 E7"
+    },
+    {
+      "family": "bass",
+      "input": "C/Bb F/A G/B C"
+    },
+    {
+      "family": "bass",
+      "input": "Am/G F/E Dm/F E7"
+    },
+    {
+      "family": "bass",
+      "input": "C/D F/G C/E"
+    },
+    {
+      "family": "bass",
+      "input": "Dm/C G/B C/A"
+    },
+    {
+      "family": "bass",
+      "input": "F/Eb Bb/D C/E"
+    },
+    {
+      "family": "bass",
+      "input": "Em/D C/B Am/G"
+    },
+    {
+      "family": "bass",
+      "input": "G/F C/E D/A"
+    },
+    {
+      "family": "bass",
+      "input": "C/B Am/G F/E"
+    },
+    {
+      "family": "bass",
+      "input": "Am/F# D/F# E/G#"
+    },
+    {
+      "family": "bass",
+      "input": "Dm/E F/G C"
+    },
+    {
+      "family": "mixed",
+      "input": "C F#m G C"
+    },
+    {
+      "family": "mixed",
+      "input": "Am D F E7"
+    },
+    {
+      "family": "mixed",
+      "input": "Dm G Bb A7 Dm"
+    },
+    {
+      "family": "mixed",
+      "input": "F Gm Ab C"
+    },
+    {
+      "family": "mixed",
+      "input": "Em A C B7 Fmaj7 Em"
+    },
+    {
+      "family": "mixed",
+      "input": "Cmaj7 F#m7b5 Fm7 G7"
+    },
+    {
+      "family": "mixed",
+      "input": "Am Bm F E"
+    },
+    {
+      "family": "mixed",
+      "input": "Cmaj7 Fm Ab D7 G7 C"
+    },
+    {
+      "family": "mixed",
+      "input": "C Dm E Fm"
+    },
+    {
+      "family": "mixed",
+      "input": "F A Bb Bbm"
+    },
+    {
+      "family": "long",
+      "input": "C Am F G Em Am Dm G7"
+    },
+    {
+      "family": "long",
+      "input": "Am F C G Dm Am E7 Am"
+    },
+    {
+      "family": "long",
+      "input": "Dm G C F Bb Em A7 Dm"
+    },
+    {
+      "family": "long",
+      "input": "C E Am F Dm G C Fm"
+    },
+    {
+      "family": "long",
+      "input": "Em C G D Am C B7 Em"
+    },
+    {
+      "family": "long",
+      "input": "F G Am Em F Dm G C"
+    },
+    {
+      "family": "long",
+      "input": "C G/B Am G F C/E Dm G7"
+    },
+    {
+      "family": "long",
+      "input": "Am E/G# C/G D/F# F C/E Dm E7"
+    },
+    {
+      "family": "long",
+      "input": "C F C G Am F Dm G7"
+    },
+    {
+      "family": "long",
+      "input": "Dm G Dm G F Em Dm G"
+    }
+  ],
+  "result": {
+    "cases": 200,
+    "unique": 200,
+    "contexts": 800,
+    "ops": {
+      "append": 484,
+      "hold": 34,
+      "replayVariant": 274
+    },
+    "abstain": 8,
+    "errors": [],
+    "scope": "Diagnostic corpus corrected for unsupported symbols and transposition duplicates; not independent holdout or listening."
+  },
+  "initialResult": {
+    "cases": 200,
+    "unique": 191,
+    "contexts": 764,
+    "routes": 2291,
+    "ops": {
+      "append": 462,
+      "hold": 34,
+      "replayVariant": 260
+    },
+    "abstain": 8,
+    "errors": [
+      {
+        "input": "Cmaj7 Dm9 G13 Cmaj7",
+        "parse": [
+          "Acorde no reconocido: G13"
+        ]
+      },
+      {
+        "input": "Dm9 G13 Cmaj9",
+        "parse": [
+          "Acorde no reconocido: G13"
+        ]
+      },
+      {
+        "input": "F/A Bb/D C/E F",
+        "duplicate": true
+      },
+      {
+        "input": "G/B C/E D/F# G",
+        "duplicate": true
+      },
+      {
+        "input": "G/F C/E D/F#",
+        "duplicate": true
+      },
+      {
+        "input": "Dm G Bb A7",
+        "duplicate": true
+      },
+      {
+        "input": "Em A C B7",
+        "duplicate": true
+      },
+      {
+        "input": "Gm C Eb D7",
+        "duplicate": true
+      },
+      {
+        "input": "Em C G D Am Em B7 Em",
+        "duplicate": true
+      }
+    ],
+    "scope": "Generated diagnostic corpus, not independent human listening; transposition-normalized deduplication."
+  }
+}

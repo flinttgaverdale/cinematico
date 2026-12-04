@@ -146,7 +146,7 @@ assert.ok(differentFinal>=420,'Most sets should offer a different chordal destin
 assert.ok(differentRoot>=380,'Variety must be structural, not cosmetic chord naming');
 assert.ok(differentDirection>=225,'Not every route should claim identical arrival');
 const html=fs.readFileSync(path.join(__dirname,'../index.html'),'utf8');
-assert.ok(html.includes('q.variantDescription'),'No extra UI or mandatory selectors');
-assert.equal((html.match(/data-quick-intent="/g)||[]).length,4);
+assert.ok(html.includes('q.chords.map')&&html.includes('chordFace(c)'),'Distinct routes remain visible without an extra explanation');
+assert.equal((html.match(/data-quick-intent="/g)||[]).length,6);
 assert.equal((html.match(/data-study-open="/g)||[]).length,3);
 console.log('PASS meaningful variety: '+scenarios+' decisions, '+paths+' playable continuations, '+differentFinal+' differentiated endings, '+differentRoot+' different destination roots, '+differentDirection+' different direction profiles; primary routes preserved.');

@@ -1,0 +1,6443 @@
+{
+  "modalChecks": 144,
+  "emotionalContexts": 120,
+  "unchangedEmotion": 120,
+  "dimensions": 360,
+  "corpus": [
+    [
+      "F# Bm/D E7 Amaj7",
+      "nostalgia",
+      "auto"
+    ],
+    [
+      "Gm Ab/G Cm/G D7",
+      "tension",
+      "open"
+    ],
+    [
+      "Bbmaj7 D7 Gm9 Ebm",
+      "asombro",
+      "auto"
+    ],
+    [
+      "Ebm Ab Ebm Gb",
+      "calma",
+      "auto"
+    ],
+    [
+      "F/A Bb Bbm F/C C7",
+      "esperanza",
+      "closed"
+    ],
+    [
+      "Am E/G# Fmaj7 Dm/F E7",
+      "epica",
+      "closed"
+    ],
+    [
+      "Dmaj7#11 E/D Dmaj7#11 E/D",
+      "contraste",
+      "open"
+    ],
+    [
+      "Abm E B F#sus4",
+      "ternura",
+      "auto"
+    ]
+  ],
+  "report": {
+    "baseline": {
+      "routes": 264,
+      "uniqueContexts": 88,
+      "invalid": 0,
+      "endingViolations": 0,
+      "exactPairs": 10,
+      "nearPairs": 23,
+      "pairs": 1210,
+      "profiles": {
+        "williams": {
+          "routes": 24,
+          "repeated": 0,
+          "stationary": 0,
+          "extended": 35,
+          "dimOrMinorMajor": 1
+        },
+        "herrmann": {
+          "routes": 24,
+          "repeated": 0,
+          "stationary": 8,
+          "extended": 18,
+          "dimOrMinorMajor": 36
+        },
+        "zimmer": {
+          "routes": 24,
+          "repeated": 0,
+          "stationary": 3,
+          "extended": 14,
+          "dimOrMinorMajor": 2
+        },
+        "giacchino": {
+          "routes": 24,
+          "repeated": 0,
+          "stationary": 0,
+          "extended": 51,
+          "dimOrMinorMajor": 1
+        },
+        "elfman": {
+          "routes": 24,
+          "repeated": 0,
+          "stationary": 0,
+          "extended": 6,
+          "dimOrMinorMajor": 42
+        },
+        "silvestri": {
+          "routes": 24,
+          "repeated": 0,
+          "stationary": 0,
+          "extended": 29,
+          "dimOrMinorMajor": 8
+        },
+        "horner": {
+          "routes": 24,
+          "repeated": 0,
+          "stationary": 0,
+          "extended": 0,
+          "dimOrMinorMajor": 1
+        },
+        "shore": {
+          "routes": 24,
+          "repeated": 0,
+          "stationary": 0,
+          "extended": 18,
+          "dimOrMinorMajor": 12
+        },
+        "morricone": {
+          "routes": 24,
+          "repeated": 0,
+          "stationary": 4,
+          "extended": 9,
+          "dimOrMinorMajor": 1
+        },
+        "newman": {
+          "routes": 24,
+          "repeated": 0,
+          "stationary": 12,
+          "extended": 48,
+          "dimOrMinorMajor": 0
+        },
+        "goransson": {
+          "routes": 24,
+          "repeated": 17,
+          "stationary": 15,
+          "extended": 17,
+          "dimOrMinorMajor": 6
+        }
+      },
+      "examples": [
+        {
+          "source": "F# Bm/D E7 Amaj7",
+          "mood": "nostalgia",
+          "ending": "auto",
+          "profiles": {
+            "williams": [
+              [
+                "E7",
+                "Amaj7",
+                "A"
+              ],
+              [
+                "A7",
+                "D7",
+                "Gmaj7"
+              ],
+              [
+                "Bm/D",
+                "E7",
+                "Amaj7"
+              ]
+            ],
+            "herrmann": [
+              [
+                "A7",
+                "A",
+                "Aadd9"
+              ],
+              [
+                "AmMaj7",
+                "Gbdim",
+                "Adim"
+              ],
+              [
+                "GbmMaj7",
+                "Gbm",
+                "Gbdim"
+              ]
+            ],
+            "zimmer": [
+              [
+                "Dbm/A",
+                "A",
+                "Aadd9"
+              ],
+              [
+                "A",
+                "Gbm/A",
+                "Gb/A"
+              ],
+              [
+                "A7",
+                "Dbm/A",
+                "A"
+              ]
+            ],
+            "giacchino": [
+              [
+                "E7",
+                "Amaj7",
+                "A"
+              ],
+              [
+                "Bm/D",
+                "E7",
+                "Amaj7"
+              ],
+              [
+                "A7",
+                "Dmaj7",
+                "Aadd9"
+              ]
+            ],
+            "elfman": [
+              [
+                "Dbm",
+                "Bbdim",
+                "A"
+              ],
+              [
+                "Gbdim",
+                "Adim",
+                "Cdim"
+              ],
+              [
+                "Dbdim",
+                "A",
+                "Bbdim"
+              ]
+            ],
+            "silvestri": [
+              [
+                "Dbm",
+                "E7",
+                "Amaj7"
+              ],
+              [
+                "B7",
+                "Esus4",
+                "A"
+              ],
+              [
+                "Eb7",
+                "A7",
+                "Dmaj7"
+              ]
+            ],
+            "horner": [
+              [
+                "Dbm",
+                "A",
+                "Gbm"
+              ],
+              [
+                "A",
+                "Gbm",
+                "D"
+              ],
+              [
+                "Db",
+                "Bbm",
+                "Gb"
+              ]
+            ],
+            "shore": [
+              [
+                "Dbm",
+                "A",
+                "Aadd9"
+              ],
+              [
+                "A7",
+                "Gbm7",
+                "A"
+              ],
+              [
+                "A",
+                "Dbm",
+                "Amaj7"
+              ]
+            ],
+            "morricone": [
+              [
+                "Amaj7/Ab",
+                "A",
+                "A/E"
+              ],
+              [
+                "Dbm/Ab",
+                "Gbm/A",
+                "Gbmadd9/Ab"
+              ],
+              [
+                "Db/Ab",
+                "Dbm/Ab",
+                "A"
+              ]
+            ],
+            "newman": [
+              [
+                "Amaj7/E",
+                "Amaj7/Db",
+                "Amaj7"
+              ],
+              [
+                "Amaj7/Db",
+                "A/Db",
+                "Aadd9/Db"
+              ],
+              [
+                "A7",
+                "Amaj7",
+                "Amaj7/E"
+              ]
+            ],
+            "goransson": [
+              [
+                "Amaj7",
+                "A",
+                "A"
+              ],
+              [
+                "A",
+                "Asus4",
+                "Asus4"
+              ],
+              [
+                "A7",
+                "A7",
+                "Amaj7"
+              ]
+            ]
+          }
+        },
+        {
+          "source": "Gm Ab/G Cm/G D7",
+          "mood": "tension",
+          "ending": "open",
+          "profiles": {
+            "williams": [
+              [
+                "Gsus4",
+                "C",
+                "C7"
+              ],
+              [
+                "G7",
+                "C7",
+                "Fsus4"
+              ],
+              [
+                "Gadd9",
+                "Dsus4",
+                "Gsus4"
+              ]
+            ],
+            "herrmann": [
+              [
+                "D",
+                "Ebdim",
+                "Cdim"
+              ],
+              [
+                "DmMaj7",
+                "Dm",
+                "Ddim"
+              ],
+              [
+                "Dm",
+                "Ddim",
+                "DmMaj7"
+              ]
+            ],
+            "zimmer": [
+              [
+                "D7",
+                "D",
+                "Dsus4"
+              ],
+              [
+                "D",
+                "Dm",
+                "D7"
+              ],
+              [
+                "Eb/D",
+                "Gm/D",
+                "Dsus4"
+              ]
+            ],
+            "giacchino": [
+              [
+                "Gsus4",
+                "Cmadd9",
+                "Cdim"
+              ],
+              [
+                "G7",
+                "C7",
+                "Fsus4"
+              ],
+              [
+                "Gadd9",
+                "D7",
+                "Gsus4"
+              ]
+            ],
+            "elfman": [
+              [
+                "Gbdim",
+                "Ebdim",
+                "Cdim"
+              ],
+              [
+                "Bdim",
+                "Ddim",
+                "Fdim"
+              ],
+              [
+                "Fdim",
+                "Abdim",
+                "Bdim"
+              ]
+            ],
+            "silvestri": [
+              [
+                "Ab7",
+                "D7",
+                "Gsus4"
+              ],
+              [
+                "Gsus4",
+                "Db7",
+                "G7"
+              ],
+              [
+                "G7",
+                "Csus4",
+                "Dsus4"
+              ]
+            ],
+            "horner": [
+              [
+                "D",
+                "Bm",
+                "G"
+              ],
+              [
+                "F",
+                "Dm",
+                "Bb"
+              ],
+              [
+                "Gbm",
+                "D",
+                "Ebdim"
+              ]
+            ],
+            "shore": [
+              [
+                "D",
+                "Gbdim",
+                "D7"
+              ],
+              [
+                "F7",
+                "Ab7",
+                "Cdim"
+              ],
+              [
+                "B7",
+                "Cdim",
+                "Ab7"
+              ]
+            ],
+            "morricone": [
+              [
+                "D",
+                "D/Gb",
+                "D7"
+              ],
+              [
+                "Eb",
+                "Gm/D",
+                "Dsus4"
+              ],
+              [
+                "Ab/C",
+                "Cm/G",
+                "Ab7"
+              ]
+            ],
+            "newman": [
+              [
+                "Dmaj7",
+                "D",
+                "D7"
+              ],
+              [
+                "Dadd9",
+                "Dadd9/A",
+                "Asus4"
+              ],
+              [
+                "Dm7",
+                "D7",
+                "Dsus4"
+              ]
+            ],
+            "goransson": [
+              [
+                "D7",
+                "Dsus4",
+                "Dsus4"
+              ],
+              [
+                "D",
+                "D7",
+                "D7"
+              ],
+              [
+                "Dm",
+                "Ddim",
+                "Ddim"
+              ]
+            ]
+          }
+        },
+        {
+          "source": "Bbmaj7 D7 Gm9 Ebm",
+          "mood": "asombro",
+          "ending": "auto",
+          "profiles": {
+            "williams": [
+              [
+                "Ebdim",
+                "D",
+                "Gm"
+              ],
+              [
+                "Ab7",
+                "Db7",
+                "Gbsus4"
+              ],
+              [
+                "Gb7",
+                "B7",
+                "Esus4"
+              ]
+            ],
+            "herrmann": [
+              [
+                "Ebdim",
+                "EbmMaj7",
+                "Ebm"
+              ],
+              [
+                "Eb",
+                "Gdim",
+                "Bbdim"
+              ],
+              [
+                "Bbdim",
+                "Bbm",
+                "Gdim"
+              ]
+            ],
+            "zimmer": [
+              [
+                "Ebm",
+                "Eb",
+                "Gm/Eb"
+              ],
+              [
+                "Eb",
+                "Gm/Eb",
+                "G/Eb"
+              ],
+              [
+                "B/Eb",
+                "Ebm",
+                "Ebdim"
+              ]
+            ],
+            "giacchino": [
+              [
+                "Bbmaj7",
+                "D7",
+                "Gm9"
+              ],
+              [
+                "Ab7",
+                "Db7",
+                "Gbadd9"
+              ],
+              [
+                "Abm7",
+                "Ab7",
+                "Dbadd9"
+              ]
+            ],
+            "elfman": [
+              [
+                "Gb",
+                "Gdim",
+                "Bbdim"
+              ],
+              [
+                "Gdim",
+                "Bbdim",
+                "Dbdim"
+              ],
+              [
+                "Gb7",
+                "Bbdim",
+                "Gdim"
+              ]
+            ],
+            "silvestri": [
+              [
+                "Cdim",
+                "D7",
+                "Gm"
+              ],
+              [
+                "A7",
+                "Eb7",
+                "Absus4"
+              ],
+              [
+                "A",
+                "Ebdim",
+                "Adim"
+              ]
+            ],
+            "horner": [
+              [
+                "B",
+                "Ebm",
+                "Gb"
+              ],
+              [
+                "Gb",
+                "Bbm",
+                "Db"
+              ],
+              [
+                "Eb",
+                "Gm",
+                "Bb"
+              ]
+            ],
+            "shore": [
+              [
+                "Eb",
+                "Edim",
+                "Gm"
+              ],
+              [
+                "Gb",
+                "Bbdim",
+                "Gb7"
+              ],
+              [
+                "B",
+                "Ebm",
+                "Cdim"
+              ]
+            ],
+            "morricone": [
+              [
+                "Ebm/Gb",
+                "Eb/G",
+                "Gm"
+              ],
+              [
+                "B/Eb",
+                "Bm/D",
+                "Abm/Eb"
+              ],
+              [
+                "Abm/Eb",
+                "G/D",
+                "Gm/D"
+              ]
+            ],
+            "newman": [
+              [
+                "Ebm/Gb",
+                "Ebmadd9/Gb",
+                "Ebmadd9"
+              ],
+              [
+                "Ebm7",
+                "Eb7",
+                "Ebmaj7"
+              ],
+              [
+                "Ebmadd9",
+                "Ebmadd9/Bb",
+                "Bbsus4"
+              ]
+            ],
+            "goransson": [
+              [
+                "Ebm",
+                "Eb",
+                "Eb"
+              ],
+              [
+                "Eb",
+                "Ebm",
+                "Ebm"
+              ],
+              [
+                "Eb7",
+                "Eb7",
+                "Ebm7"
+              ]
+            ]
+          }
+        },
+        {
+          "source": "Ebm Ab Ebm Gb",
+          "mood": "calma",
+          "ending": "auto",
+          "profiles": {
+            "williams": [
+              [
+                "Ebm",
+                "Ab7",
+                "Dbadd9"
+              ],
+              [
+                "Gb7",
+                "B",
+                "Ebm"
+              ],
+              [
+                "Gbm",
+                "Dbsus4",
+                "Gbadd9"
+              ]
+            ],
+            "herrmann": [
+              [
+                "Ebm",
+                "Ebdim",
+                "Cdim"
+              ],
+              [
+                "Gbm",
+                "Gbdim",
+                "Ebdim"
+              ],
+              [
+                "GbmMaj7",
+                "Gbm",
+                "Gb"
+              ]
+            ],
+            "zimmer": [
+              [
+                "Gb",
+                "Ebm/Gb",
+                "Bmaj7/Gb"
+              ],
+              [
+                "Gbm",
+                "Gb",
+                "Ebm/Gb"
+              ],
+              [
+                "Gbmaj7",
+                "Gb7",
+                "Badd9/Gb"
+              ]
+            ],
+            "giacchino": [
+              [
+                "Ebm7",
+                "Ab7",
+                "Dbadd9"
+              ],
+              [
+                "Gb7",
+                "Badd9",
+                "Ebm7"
+              ],
+              [
+                "Bmadd9",
+                "Gbsus4",
+                "Badd9"
+              ]
+            ],
+            "elfman": [
+              [
+                "Ebm",
+                "Gb",
+                "Bbm"
+              ],
+              [
+                "Ebdim",
+                "Gbdim",
+                "Adim"
+              ],
+              [
+                "Bbm",
+                "Gdim",
+                "Bbdim"
+              ]
+            ],
+            "silvestri": [
+              [
+                "Ebm",
+                "Ab7",
+                "Dbadd9"
+              ],
+              [
+                "Ab",
+                "Gb",
+                "Ebm"
+              ],
+              [
+                "C7",
+                "Gb7",
+                "Badd9"
+              ]
+            ],
+            "horner": [
+              [
+                "Ebm",
+                "Gb",
+                "Bbm"
+              ],
+              [
+                "Bbm",
+                "Gb",
+                "Ebm"
+              ],
+              [
+                "B",
+                "Ebm",
+                "Gb"
+              ]
+            ],
+            "shore": [
+              [
+                "Ebm",
+                "Gb",
+                "Ebm7"
+              ],
+              [
+                "Bbm",
+                "Gb",
+                "Ebm"
+              ],
+              [
+                "Eb",
+                "Ebm",
+                "Cdim"
+              ]
+            ],
+            "morricone": [
+              [
+                "Gb/Bb",
+                "Gbadd9/Ab",
+                "Gbadd9/Bb"
+              ],
+              [
+                "Gbadd9/Ab",
+                "Gb/Bb",
+                "Ebm/Bb"
+              ],
+              [
+                "Ebm/Gb",
+                "Ebm",
+                "Gb/Db"
+              ]
+            ],
+            "newman": [
+              [
+                "Gb/Bb",
+                "Gbadd9/Bb",
+                "Gbadd9"
+              ],
+              [
+                "Gb/Db",
+                "Gbadd9/Db",
+                "Gbadd9/Ab"
+              ],
+              [
+                "Gbmaj7",
+                "Gb",
+                "Gbadd9/Bb"
+              ]
+            ],
+            "goransson": [
+              [
+                "Gb",
+                "Gb7",
+                "Gbadd9"
+              ],
+              [
+                "Gbm",
+                "Gb",
+                "Gb"
+              ],
+              [
+                "Ebm",
+                "Ebsus4",
+                "Ebsus4"
+              ]
+            ]
+          }
+        },
+        {
+          "source": "F/A Bb Bbm F/C C7",
+          "mood": "esperanza",
+          "ending": "closed",
+          "profiles": {
+            "williams": [
+              [
+                "F"
+              ],
+              [
+                "F/C",
+                "F/A",
+                "Bb"
+              ],
+              [
+                "Fm7",
+                "F7",
+                "Bbadd9"
+              ]
+            ],
+            "herrmann": [
+              [
+                "F"
+              ],
+              [
+                "Cdim",
+                "Adim",
+                "F"
+              ],
+              [
+                "Cmaj7",
+                "C7",
+                "Fadd9"
+              ]
+            ],
+            "zimmer": [
+              [
+                "F"
+              ],
+              [
+                "Fadd9/C",
+                "C7",
+                "F"
+              ],
+              [
+                "Fm/C",
+                "F/C",
+                "Bb"
+              ]
+            ],
+            "giacchino": [
+              [
+                "F"
+              ],
+              [
+                "F7",
+                "Bbmadd9",
+                "F"
+              ],
+              [
+                "Fmadd9",
+                "Csus4",
+                "Fadd9"
+              ]
+            ],
+            "elfman": [
+              [
+                "F"
+              ],
+              [
+                "E7",
+                "Abdim",
+                "F"
+              ],
+              [
+                "Ab7",
+                "Adim",
+                "F"
+              ]
+            ],
+            "silvestri": [
+              [
+                "F"
+              ],
+              [
+                "F/A",
+                "Eb",
+                "F"
+              ],
+              [
+                "Fm7",
+                "Gsus4",
+                "Fadd9"
+              ]
+            ],
+            "horner": [
+              [
+                "F"
+              ],
+              [
+                "C",
+                "Am",
+                "F"
+              ],
+              [
+                "F/C",
+                "Dm",
+                "F"
+              ]
+            ],
+            "shore": [
+              [
+                "F"
+              ],
+              [
+                "Edim",
+                "C7",
+                "Fadd9"
+              ],
+              [
+                "Fm7",
+                "F7",
+                "Bbadd9"
+              ]
+            ],
+            "morricone": [
+              [
+                "F"
+              ],
+              [
+                "F/C",
+                "F/A",
+                "Bb"
+              ],
+              [
+                "Fm/C",
+                "F/C",
+                "Bbadd9"
+              ]
+            ],
+            "newman": [
+              [
+                "F"
+              ],
+              [
+                "Fadd9/C",
+                "Fadd9",
+                "F"
+              ],
+              [
+                "Fmadd9/C",
+                "Fadd9/C",
+                "Fadd9"
+              ]
+            ],
+            "goransson": [
+              [
+                "F"
+              ],
+              [
+                "C7",
+                "C",
+                "F"
+              ],
+              [
+                "F/C",
+                "F/A",
+                "Bb"
+              ]
+            ]
+          }
+        },
+        {
+          "source": "Am E/G# Fmaj7 Dm/F E7",
+          "mood": "epica",
+          "ending": "closed",
+          "profiles": {
+            "williams": [
+              [
+                "Am"
+              ],
+              [
+                "A",
+                "D",
+                "Am"
+              ],
+              [
+                "A7",
+                "Dadd9",
+                "Am"
+              ]
+            ],
+            "herrmann": [
+              [
+                "Am"
+              ],
+              [
+                "Em",
+                "Edim",
+                "Am"
+              ],
+              [
+                "EmMaj7",
+                "E7",
+                "Am"
+              ]
+            ],
+            "zimmer": [
+              [
+                "Am"
+              ],
+              [
+                "Aadd9/E",
+                "E7",
+                "Am"
+              ],
+              [
+                "Am/E",
+                "E",
+                "Am"
+              ]
+            ],
+            "giacchino": [
+              [
+                "Am"
+              ],
+              [
+                "Amaj7",
+                "Dmadd9",
+                "Am"
+              ],
+              [
+                "Aadd9",
+                "E7",
+                "Amadd9"
+              ]
+            ],
+            "elfman": [
+              [
+                "Am"
+              ],
+              [
+                "Gdim",
+                "A#dim",
+                "Am"
+              ],
+              [
+                "C#dim",
+                "C",
+                "Am"
+              ]
+            ],
+            "silvestri": [
+              [
+                "Am"
+              ],
+              [
+                "A",
+                "D#dim",
+                "Am"
+              ],
+              [
+                "A#7",
+                "E7",
+                "Am"
+              ]
+            ],
+            "horner": [
+              [
+                "Am"
+              ],
+              [
+                "G#m",
+                "E/G#",
+                "Am"
+              ],
+              [
+                "C#m",
+                "E",
+                "Am"
+              ]
+            ],
+            "shore": [
+              [
+                "Am"
+              ],
+              [
+                "G#dim",
+                "E7",
+                "Am"
+              ],
+              [
+                "A",
+                "C#m",
+                "Am"
+              ]
+            ],
+            "morricone": [
+              [
+                "Am"
+              ],
+              [
+                "Am/E",
+                "Dm/F",
+                "Am"
+              ],
+              [
+                "A",
+                "E/G#",
+                "Am"
+              ]
+            ],
+            "newman": [
+              [
+                "Am"
+              ],
+              [
+                "Amadd9/E",
+                "Amadd9",
+                "Am"
+              ],
+              [
+                "Aadd9/E",
+                "Esus4",
+                "Amadd9"
+              ]
+            ],
+            "goransson": [
+              [
+                "Am"
+              ],
+              [
+                "E7",
+                "E",
+                "Am"
+              ],
+              [
+                "E",
+                "E7",
+                "Am"
+              ]
+            ]
+          }
+        },
+        {
+          "source": "Dmaj7#11 E/D Dmaj7#11 E/D",
+          "mood": "contraste",
+          "ending": "open",
+          "profiles": {
+            "williams": [
+              [
+                "E",
+                "E7",
+                "Asus4"
+              ],
+              [
+                "E7",
+                "Am",
+                "D7"
+              ],
+              [
+                "A7",
+                "D7",
+                "Gsus4"
+              ]
+            ],
+            "herrmann": [
+              [
+                "Em",
+                "EmMaj7",
+                "Edim"
+              ],
+              [
+                "Edim",
+                "Em",
+                "EmMaj7"
+              ],
+              [
+                "Fm",
+                "Fdim",
+                "Ddim"
+              ]
+            ],
+            "zimmer": [
+              [
+                "E/D",
+                "E",
+                "E7"
+              ],
+              [
+                "Em/D",
+                "E/D",
+                "Ddim"
+              ],
+              [
+                "A#/D",
+                "Dm",
+                "Dsus4"
+              ]
+            ],
+            "giacchino": [
+              [
+                "E7",
+                "Aadd9",
+                "Esus4"
+              ],
+              [
+                "A7",
+                "D7",
+                "Gsus4"
+              ],
+              [
+                "Am7",
+                "A7",
+                "Dsus4"
+              ]
+            ],
+            "elfman": [
+              [
+                "Fdim",
+                "Ddim",
+                "A#7"
+              ],
+              [
+                "C7",
+                "Edim",
+                "Gdim"
+              ],
+              [
+                "C",
+                "C#dim",
+                "Edim"
+              ]
+            ],
+            "silvestri": [
+              [
+                "Ddim",
+                "E7",
+                "Asus4"
+              ],
+              [
+                "D",
+                "C",
+                "Dsus4"
+              ],
+              [
+                "A#7",
+                "Edim",
+                "A#dim"
+              ]
+            ],
+            "horner": [
+              [
+                "G#m",
+                "E",
+                "C#m"
+              ],
+              [
+                "Fm",
+                "G#",
+                "Cm"
+              ],
+              [
+                "C",
+                "Em",
+                "G"
+              ]
+            ],
+            "shore": [
+              [
+                "E",
+                "G#dim",
+                "E7"
+              ],
+              [
+                "Em",
+                "C",
+                "Edim"
+              ],
+              [
+                "C",
+                "Em",
+                "C#dim"
+              ]
+            ],
+            "morricone": [
+              [
+                "E",
+                "E/D",
+                "E7"
+              ],
+              [
+                "Em",
+                "Gm/D",
+                "Edim"
+              ],
+              [
+                "C",
+                "Em/B",
+                "Bsus4"
+              ]
+            ],
+            "newman": [
+              [
+                "E/G#",
+                "E",
+                "E7"
+              ],
+              [
+                "Emaj7/G#",
+                "Emaj7",
+                "E7"
+              ],
+              [
+                "Emaj7/B",
+                "Eadd9/B",
+                "Bsus4"
+              ]
+            ],
+            "goransson": [
+              [
+                "E/D",
+                "E7",
+                "E7"
+              ],
+              [
+                "Em",
+                "Edim",
+                "Edim"
+              ],
+              [
+                "Edim",
+                "Esus4",
+                "Esus4"
+              ]
+            ]
+          }
+        },
+        {
+          "source": "Abm E B F#sus4",
+          "mood": "ternura",
+          "ending": "auto",
+          "profiles": {
+            "williams": [
+              [
+                "B",
+                "B7",
+                "Eadd9"
+              ],
+              [
+                "B7",
+                "Emaj7",
+                "G#m"
+              ],
+              [
+                "F#7",
+                "B",
+                "G#m7"
+              ]
+            ],
+            "herrmann": [
+              [
+                "F#",
+                "F#7",
+                "Badd9"
+              ],
+              [
+                "F#m",
+                "F#dim",
+                "F#mMaj7"
+              ],
+              [
+                "Bdim",
+                "G#dim",
+                "G#m"
+              ]
+            ],
+            "zimmer": [
+              [
+                "F#sus4",
+                "B/F#",
+                "G#m/F#"
+              ],
+              [
+                "B/F#",
+                "G#m/F#",
+                "G#/F#"
+              ],
+              [
+                "F#",
+                "F#sus4",
+                "Badd9/F#"
+              ]
+            ],
+            "giacchino": [
+              [
+                "Badd9",
+                "B",
+                "Eadd9"
+              ],
+              [
+                "B7",
+                "Eadd9",
+                "G#m7"
+              ],
+              [
+                "Bmadd9",
+                "F#sus4",
+                "Badd9"
+              ]
+            ],
+            "elfman": [
+              [
+                "Fdim",
+                "E",
+                "G#m"
+              ],
+              [
+                "G",
+                "Bdim",
+                "G#dim"
+              ],
+              [
+                "D#dim",
+                "B",
+                "G#m7"
+              ]
+            ],
+            "silvestri": [
+              [
+                "G#m",
+                "B",
+                "G#m7"
+              ],
+              [
+                "B7",
+                "E",
+                "G#m"
+              ],
+              [
+                "Cdim",
+                "F#7",
+                "Badd9"
+              ]
+            ],
+            "horner": [
+              [
+                "B",
+                "G#m",
+                "E"
+              ],
+              [
+                "D#m",
+                "B",
+                "G#m"
+              ],
+              [
+                "F#",
+                "D#m",
+                "B"
+              ]
+            ],
+            "shore": [
+              [
+                "B",
+                "G#m",
+                "E"
+              ],
+              [
+                "D#m",
+                "B",
+                "G#m"
+              ],
+              [
+                "F#",
+                "D#m",
+                "B"
+              ]
+            ],
+            "morricone": [
+              [
+                "B/F#",
+                "G#m",
+                "G#m/B"
+              ],
+              [
+                "Bm/F#",
+                "B/F#",
+                "G#m"
+              ],
+              [
+                "E",
+                "E/B",
+                "G#m/B"
+              ]
+            ],
+            "newman": [
+              [
+                "Badd9/F#",
+                "B/F#",
+                "G#m7"
+              ],
+              [
+                "B/F#",
+                "Badd9/F#",
+                "Badd9"
+              ],
+              [
+                "Bmadd9/F#",
+                "F#sus4",
+                "Badd9/F#"
+              ]
+            ],
+            "goransson": [
+              [
+                "F#sus4",
+                "B",
+                "B"
+              ],
+              [
+                "F#",
+                "F#sus4",
+                "F#sus4"
+              ],
+              [
+                "G#dim",
+                "G#m",
+                "G#m"
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    "additive": {
+      "routes": 264,
+      "uniqueContexts": 88,
+      "invalid": 0,
+      "endingViolations": 0,
+      "exactPairs": 10,
+      "nearPairs": 23,
+      "pairs": 1210,
+      "profiles": {
+        "williams": {
+          "routes": 24,
+          "repeated": 0,
+          "stationary": 0,
+          "extended": 35,
+          "dimOrMinorMajor": 1
+        },
+        "herrmann": {
+          "routes": 24,
+          "repeated": 0,
+          "stationary": 8,
+          "extended": 18,
+          "dimOrMinorMajor": 36
+        },
+        "zimmer": {
+          "routes": 24,
+          "repeated": 0,
+          "stationary": 3,
+          "extended": 14,
+          "dimOrMinorMajor": 2
+        },
+        "giacchino": {
+          "routes": 24,
+          "repeated": 0,
+          "stationary": 0,
+          "extended": 51,
+          "dimOrMinorMajor": 1
+        },
+        "elfman": {
+          "routes": 24,
+          "repeated": 0,
+          "stationary": 0,
+          "extended": 6,
+          "dimOrMinorMajor": 42
+        },
+        "silvestri": {
+          "routes": 24,
+          "repeated": 0,
+          "stationary": 0,
+          "extended": 29,
+          "dimOrMinorMajor": 8
+        },
+        "horner": {
+          "routes": 24,
+          "repeated": 0,
+          "stationary": 0,
+          "extended": 0,
+          "dimOrMinorMajor": 1
+        },
+        "shore": {
+          "routes": 24,
+          "repeated": 0,
+          "stationary": 0,
+          "extended": 18,
+          "dimOrMinorMajor": 12
+        },
+        "morricone": {
+          "routes": 24,
+          "repeated": 0,
+          "stationary": 4,
+          "extended": 9,
+          "dimOrMinorMajor": 1
+        },
+        "newman": {
+          "routes": 24,
+          "repeated": 0,
+          "stationary": 12,
+          "extended": 48,
+          "dimOrMinorMajor": 0
+        },
+        "goransson": {
+          "routes": 24,
+          "repeated": 17,
+          "stationary": 15,
+          "extended": 17,
+          "dimOrMinorMajor": 6
+        }
+      },
+      "examples": [
+        {
+          "source": "F# Bm/D E7 Amaj7",
+          "mood": "nostalgia",
+          "ending": "auto",
+          "profiles": {
+            "williams": [
+              [
+                "E7",
+                "Amaj7",
+                "A"
+              ],
+              [
+                "A7",
+                "D7",
+                "Gmaj7"
+              ],
+              [
+                "Bm/D",
+                "E7",
+                "Amaj7"
+              ]
+            ],
+            "herrmann": [
+              [
+                "A7",
+                "A",
+                "Aadd9"
+              ],
+              [
+                "AmMaj7",
+                "Gbdim",
+                "Adim"
+              ],
+              [
+                "GbmMaj7",
+                "Gbm",
+                "Gbdim"
+              ]
+            ],
+            "zimmer": [
+              [
+                "Dbm/A",
+                "A",
+                "Aadd9"
+              ],
+              [
+                "A",
+                "Gbm/A",
+                "Gb/A"
+              ],
+              [
+                "A7",
+                "Dbm/A",
+                "A"
+              ]
+            ],
+            "giacchino": [
+              [
+                "E7",
+                "Amaj7",
+                "A"
+              ],
+              [
+                "Bm/D",
+                "E7",
+                "Amaj7"
+              ],
+              [
+                "A7",
+                "Dmaj7",
+                "Aadd9"
+              ]
+            ],
+            "elfman": [
+              [
+                "Dbm",
+                "Bbdim",
+                "A"
+              ],
+              [
+                "Gbdim",
+                "Adim",
+                "Cdim"
+              ],
+              [
+                "Dbdim",
+                "A",
+                "Bbdim"
+              ]
+            ],
+            "silvestri": [
+              [
+                "Dbm",
+                "E7",
+                "Amaj7"
+              ],
+              [
+                "B7",
+                "Esus4",
+                "A"
+              ],
+              [
+                "Eb7",
+                "A7",
+                "Dmaj7"
+              ]
+            ],
+            "horner": [
+              [
+                "Dbm",
+                "A",
+                "Gbm"
+              ],
+              [
+                "A",
+                "Gbm",
+                "D"
+              ],
+              [
+                "Db",
+                "Bbm",
+                "Gb"
+              ]
+            ],
+            "shore": [
+              [
+                "Dbm",
+                "A",
+                "Aadd9"
+              ],
+              [
+                "A7",
+                "Gbm7",
+                "A"
+              ],
+              [
+                "A",
+                "Dbm",
+                "Amaj7"
+              ]
+            ],
+            "morricone": [
+              [
+                "Amaj7/Ab",
+                "A",
+                "A/E"
+              ],
+              [
+                "Dbm/Ab",
+                "Gbm/A",
+                "Gbmadd9/Ab"
+              ],
+              [
+                "Db/Ab",
+                "Dbm/Ab",
+                "A"
+              ]
+            ],
+            "newman": [
+              [
+                "Amaj7/E",
+                "Amaj7/Db",
+                "Amaj7"
+              ],
+              [
+                "Amaj7/Db",
+                "A/Db",
+                "Aadd9/Db"
+              ],
+              [
+                "A7",
+                "Amaj7",
+                "Amaj7/E"
+              ]
+            ],
+            "goransson": [
+              [
+                "Amaj7",
+                "A",
+                "A"
+              ],
+              [
+                "A",
+                "Asus4",
+                "Asus4"
+              ],
+              [
+                "A7",
+                "A7",
+                "Amaj7"
+              ]
+            ]
+          }
+        },
+        {
+          "source": "Gm Ab/G Cm/G D7",
+          "mood": "tension",
+          "ending": "open",
+          "profiles": {
+            "williams": [
+              [
+                "Gsus4",
+                "C",
+                "C7"
+              ],
+              [
+                "G7",
+                "C7",
+                "Fsus4"
+              ],
+              [
+                "Gadd9",
+                "Dsus4",
+                "Gsus4"
+              ]
+            ],
+            "herrmann": [
+              [
+                "D",
+                "Ebdim",
+                "Cdim"
+              ],
+              [
+                "DmMaj7",
+                "Dm",
+                "Ddim"
+              ],
+              [
+                "Dm",
+                "Ddim",
+                "DmMaj7"
+              ]
+            ],
+            "zimmer": [
+              [
+                "D7",
+                "D",
+                "Dsus4"
+              ],
+              [
+                "D",
+                "Dm",
+                "D7"
+              ],
+              [
+                "Eb/D",
+                "Gm/D",
+                "Dsus4"
+              ]
+            ],
+            "giacchino": [
+              [
+                "Gsus4",
+                "Cmadd9",
+                "Cdim"
+              ],
+              [
+                "G7",
+                "C7",
+                "Fsus4"
+              ],
+              [
+                "Gadd9",
+                "D7",
+                "Gsus4"
+              ]
+            ],
+            "elfman": [
+              [
+                "Gbdim",
+                "Ebdim",
+                "Cdim"
+              ],
+              [
+                "Bdim",
+                "Ddim",
+                "Fdim"
+              ],
+              [
+                "Fdim",
+                "Abdim",
+                "Bdim"
+              ]
+            ],
+            "silvestri": [
+              [
+                "Ab7",
+                "D7",
+                "Gsus4"
+              ],
+              [
+                "Gsus4",
+                "Db7",
+                "G7"
+              ],
+              [
+                "G7",
+                "Csus4",
+                "Dsus4"
+              ]
+            ],
+            "horner": [
+              [
+                "D",
+                "Bm",
+                "G"
+              ],
+              [
+                "F",
+                "Dm",
+                "Bb"
+              ],
+              [
+                "Gbm",
+                "D",
+                "Ebdim"
+              ]
+            ],
+            "shore": [
+              [
+                "D",
+                "Gbdim",
+                "D7"
+              ],
+              [
+                "F7",
+                "Ab7",
+                "Cdim"
+              ],
+              [
+                "B7",
+                "Cdim",
+                "Ab7"
+              ]
+            ],
+            "morricone": [
+              [
+                "D",
+                "D/Gb",
+                "D7"
+              ],
+              [
+                "Eb",
+                "Gm/D",
+                "Dsus4"
+              ],
+              [
+                "Ab/C",
+                "Cm/G",
+                "Ab7"
+              ]
+            ],
+            "newman": [
+              [
+                "Dmaj7",
+                "D",
+                "D7"
+              ],
+              [
+                "Dadd9",
+                "Dadd9/A",
+                "Asus4"
+              ],
+              [
+                "Dm7",
+                "D7",
+                "Dsus4"
+              ]
+            ],
+            "goransson": [
+              [
+                "D7",
+                "Dsus4",
+                "Dsus4"
+              ],
+              [
+                "D",
+                "D7",
+                "D7"
+              ],
+              [
+                "Dm",
+                "Ddim",
+                "Ddim"
+              ]
+            ]
+          }
+        },
+        {
+          "source": "Bbmaj7 D7 Gm9 Ebm",
+          "mood": "asombro",
+          "ending": "auto",
+          "profiles": {
+            "williams": [
+              [
+                "Ebdim",
+                "D",
+                "Gm"
+              ],
+              [
+                "Ab7",
+                "Db7",
+                "Gbsus4"
+              ],
+              [
+                "Gb7",
+                "B7",
+                "Esus4"
+              ]
+            ],
+            "herrmann": [
+              [
+                "Ebdim",
+                "EbmMaj7",
+                "Ebm"
+              ],
+              [
+                "Eb",
+                "Gdim",
+                "Bbdim"
+              ],
+              [
+                "Bbdim",
+                "Bbm",
+                "Gdim"
+              ]
+            ],
+            "zimmer": [
+              [
+                "Ebm",
+                "Eb",
+                "Gm/Eb"
+              ],
+              [
+                "Eb",
+                "Gm/Eb",
+                "G/Eb"
+              ],
+              [
+                "B/Eb",
+                "Ebm",
+                "Ebdim"
+              ]
+            ],
+            "giacchino": [
+              [
+                "Bbmaj7",
+                "D7",
+                "Gm9"
+              ],
+              [
+                "Ab7",
+                "Db7",
+                "Gbadd9"
+              ],
+              [
+                "Abm7",
+                "Ab7",
+                "Dbadd9"
+              ]
+            ],
+            "elfman": [
+              [
+                "Gb",
+                "Gdim",
+                "Bbdim"
+              ],
+              [
+                "Gdim",
+                "Bbdim",
+                "Dbdim"
+              ],
+              [
+                "Gb7",
+                "Bbdim",
+                "Gdim"
+              ]
+            ],
+            "silvestri": [
+              [
+                "Cdim",
+                "D7",
+                "Gm"
+              ],
+              [
+                "A7",
+                "Eb7",
+                "Absus4"
+              ],
+              [
+                "A",
+                "Ebdim",
+                "Adim"
+              ]
+            ],
+            "horner": [
+              [
+                "B",
+                "Ebm",
+                "Gb"
+              ],
+              [
+                "Gb",
+                "Bbm",
+                "Db"
+              ],
+              [
+                "Eb",
+                "Gm",
+                "Bb"
+              ]
+            ],
+            "shore": [
+              [
+                "Eb",
+                "Edim",
+                "Gm"
+              ],
+              [
+                "Gb",
+                "Bbdim",
+                "Gb7"
+              ],
+              [
+                "B",
+                "Ebm",
+                "Cdim"
+              ]
+            ],
+            "morricone": [
+              [
+                "Ebm/Gb",
+                "Eb/G",
+                "Gm"
+              ],
+              [
+                "B/Eb",
+                "Bm/D",
+                "Abm/Eb"
+              ],
+              [
+                "Abm/Eb",
+                "G/D",
+                "Gm/D"
+              ]
+            ],
+            "newman": [
+              [
+                "Ebm/Gb",
+                "Ebmadd9/Gb",
+                "Ebmadd9"
+              ],
+              [
+                "Ebm7",
+                "Eb7",
+                "Ebmaj7"
+              ],
+              [
+                "Ebmadd9",
+                "Ebmadd9/Bb",
+                "Bbsus4"
+              ]
+            ],
+            "goransson": [
+              [
+                "Ebm",
+                "Eb",
+                "Eb"
+              ],
+              [
+                "Eb",
+                "Ebm",
+                "Ebm"
+              ],
+              [
+                "Eb7",
+                "Eb7",
+                "Ebm7"
+              ]
+            ]
+          }
+        },
+        {
+          "source": "Ebm Ab Ebm Gb",
+          "mood": "calma",
+          "ending": "auto",
+          "profiles": {
+            "williams": [
+              [
+                "Ebm",
+                "Ab7",
+                "Dbadd9"
+              ],
+              [
+                "Gb7",
+                "B",
+                "Ebm"
+              ],
+              [
+                "Gbm",
+                "Dbsus4",
+                "Gbadd9"
+              ]
+            ],
+            "herrmann": [
+              [
+                "Ebm",
+                "Ebdim",
+                "Cdim"
+              ],
+              [
+                "Gbm",
+                "Gbdim",
+                "Ebdim"
+              ],
+              [
+                "GbmMaj7",
+                "Gbm",
+                "Gb"
+              ]
+            ],
+            "zimmer": [
+              [
+                "Gb",
+                "Ebm/Gb",
+                "Bmaj7/Gb"
+              ],
+              [
+                "Gbm",
+                "Gb",
+                "Ebm/Gb"
+              ],
+              [
+                "Gbmaj7",
+                "Gb7",
+                "Badd9/Gb"
+              ]
+            ],
+            "giacchino": [
+              [
+                "Ebm7",
+                "Ab7",
+                "Dbadd9"
+              ],
+              [
+                "Gb7",
+                "Badd9",
+                "Ebm7"
+              ],
+              [
+                "Bmadd9",
+                "Gbsus4",
+                "Badd9"
+              ]
+            ],
+            "elfman": [
+              [
+                "Ebm",
+                "Gb",
+                "Bbm"
+              ],
+              [
+                "Ebdim",
+                "Gbdim",
+                "Adim"
+              ],
+              [
+                "Bbm",
+                "Gdim",
+                "Bbdim"
+              ]
+            ],
+            "silvestri": [
+              [
+                "Ebm",
+                "Ab7",
+                "Dbadd9"
+              ],
+              [
+                "Ab",
+                "Gb",
+                "Ebm"
+              ],
+              [
+                "C7",
+                "Gb7",
+                "Badd9"
+              ]
+            ],
+            "horner": [
+              [
+                "Ebm",
+                "Gb",
+                "Bbm"
+              ],
+              [
+                "Bbm",
+                "Gb",
+                "Ebm"
+              ],
+              [
+                "B",
+                "Ebm",
+                "Gb"
+              ]
+            ],
+            "shore": [
+              [
+                "Ebm",
+                "Gb",
+                "Ebm7"
+              ],
+              [
+                "Bbm",
+                "Gb",
+                "Ebm"
+              ],
+              [
+                "Eb",
+                "Ebm",
+                "Cdim"
+              ]
+            ],
+            "morricone": [
+              [
+                "Gb/Bb",
+                "Gbadd9/Ab",
+                "Gbadd9/Bb"
+              ],
+              [
+                "Gbadd9/Ab",
+                "Gb/Bb",
+                "Ebm/Bb"
+              ],
+              [
+                "Ebm/Gb",
+                "Ebm",
+                "Gb/Db"
+              ]
+            ],
+            "newman": [
+              [
+                "Gb/Bb",
+                "Gbadd9/Bb",
+                "Gbadd9"
+              ],
+              [
+                "Gb/Db",
+                "Gbadd9/Db",
+                "Gbadd9/Ab"
+              ],
+              [
+                "Gbmaj7",
+                "Gb",
+                "Gbadd9/Bb"
+              ]
+            ],
+            "goransson": [
+              [
+                "Gb",
+                "Gb7",
+                "Gbadd9"
+              ],
+              [
+                "Gbm",
+                "Gb",
+                "Gb"
+              ],
+              [
+                "Ebm",
+                "Ebsus4",
+                "Ebsus4"
+              ]
+            ]
+          }
+        },
+        {
+          "source": "F/A Bb Bbm F/C C7",
+          "mood": "esperanza",
+          "ending": "closed",
+          "profiles": {
+            "williams": [
+              [
+                "F"
+              ],
+              [
+                "F/C",
+                "F/A",
+                "Bb"
+              ],
+              [
+                "Fm7",
+                "F7",
+                "Bbadd9"
+              ]
+            ],
+            "herrmann": [
+              [
+                "F"
+              ],
+              [
+                "Cdim",
+                "Adim",
+                "F"
+              ],
+              [
+                "Cmaj7",
+                "C7",
+                "Fadd9"
+              ]
+            ],
+            "zimmer": [
+              [
+                "F"
+              ],
+              [
+                "Fadd9/C",
+                "C7",
+                "F"
+              ],
+              [
+                "Fm/C",
+                "F/C",
+                "Bb"
+              ]
+            ],
+            "giacchino": [
+              [
+                "F"
+              ],
+              [
+                "F7",
+                "Bbmadd9",
+                "F"
+              ],
+              [
+                "Fmadd9",
+                "Csus4",
+                "Fadd9"
+              ]
+            ],
+            "elfman": [
+              [
+                "F"
+              ],
+              [
+                "E7",
+                "Abdim",
+                "F"
+              ],
+              [
+                "Ab7",
+                "Adim",
+                "F"
+              ]
+            ],
+            "silvestri": [
+              [
+                "F"
+              ],
+              [
+                "F/A",
+                "Eb",
+                "F"
+              ],
+              [
+                "Fm7",
+                "Gsus4",
+                "Fadd9"
+              ]
+            ],
+            "horner": [
+              [
+                "F"
+              ],
+              [
+                "C",
+                "Am",
+                "F"
+              ],
+              [
+                "F/C",
+                "Dm",
+                "F"
+              ]
+            ],
+            "shore": [
+              [
+                "F"
+              ],
+              [
+                "Edim",
+                "C7",
+                "Fadd9"
+              ],
+              [
+                "Fm7",
+                "F7",
+                "Bbadd9"
+              ]
+            ],
+            "morricone": [
+              [
+                "F"
+              ],
+              [
+                "F/C",
+                "F/A",
+                "Bb"
+              ],
+              [
+                "Fm/C",
+                "F/C",
+                "Bbadd9"
+              ]
+            ],
+            "newman": [
+              [
+                "F"
+              ],
+              [
+                "Fadd9/C",
+                "Fadd9",
+                "F"
+              ],
+              [
+                "Fmadd9/C",
+                "Fadd9/C",
+                "Fadd9"
+              ]
+            ],
+            "goransson": [
+              [
+                "F"
+              ],
+              [
+                "C7",
+                "C",
+                "F"
+              ],
+              [
+                "F/C",
+                "F/A",
+                "Bb"
+              ]
+            ]
+          }
+        },
+        {
+          "source": "Am E/G# Fmaj7 Dm/F E7",
+          "mood": "epica",
+          "ending": "closed",
+          "profiles": {
+            "williams": [
+              [
+                "Am"
+              ],
+              [
+                "A",
+                "D",
+                "Am"
+              ],
+              [
+                "A7",
+                "Dadd9",
+                "Am"
+              ]
+            ],
+            "herrmann": [
+              [
+                "Am"
+              ],
+              [
+                "Em",
+                "Edim",
+                "Am"
+              ],
+              [
+                "EmMaj7",
+                "E7",
+                "Am"
+              ]
+            ],
+            "zimmer": [
+              [
+                "Am"
+              ],
+              [
+                "Aadd9/E",
+                "E7",
+                "Am"
+              ],
+              [
+                "Am/E",
+                "E",
+                "Am"
+              ]
+            ],
+            "giacchino": [
+              [
+                "Am"
+              ],
+              [
+                "Amaj7",
+                "Dmadd9",
+                "Am"
+              ],
+              [
+                "Aadd9",
+                "E7",
+                "Amadd9"
+              ]
+            ],
+            "elfman": [
+              [
+                "Am"
+              ],
+              [
+                "Gdim",
+                "A#dim",
+                "Am"
+              ],
+              [
+                "C#dim",
+                "C",
+                "Am"
+              ]
+            ],
+            "silvestri": [
+              [
+                "Am"
+              ],
+              [
+                "A",
+                "D#dim",
+                "Am"
+              ],
+              [
+                "A#7",
+                "E7",
+                "Am"
+              ]
+            ],
+            "horner": [
+              [
+                "Am"
+              ],
+              [
+                "G#m",
+                "E/G#",
+                "Am"
+              ],
+              [
+                "C#m",
+                "E",
+                "Am"
+              ]
+            ],
+            "shore": [
+              [
+                "Am"
+              ],
+              [
+                "G#dim",
+                "E7",
+                "Am"
+              ],
+              [
+                "A",
+                "C#m",
+                "Am"
+              ]
+            ],
+            "morricone": [
+              [
+                "Am"
+              ],
+              [
+                "Am/E",
+                "Dm/F",
+                "Am"
+              ],
+              [
+                "A",
+                "E/G#",
+                "Am"
+              ]
+            ],
+            "newman": [
+              [
+                "Am"
+              ],
+              [
+                "Amadd9/E",
+                "Amadd9",
+                "Am"
+              ],
+              [
+                "Aadd9/E",
+                "Esus4",
+                "Amadd9"
+              ]
+            ],
+            "goransson": [
+              [
+                "Am"
+              ],
+              [
+                "E7",
+                "E",
+                "Am"
+              ],
+              [
+                "E",
+                "E7",
+                "Am"
+              ]
+            ]
+          }
+        },
+        {
+          "source": "Dmaj7#11 E/D Dmaj7#11 E/D",
+          "mood": "contraste",
+          "ending": "open",
+          "profiles": {
+            "williams": [
+              [
+                "E",
+                "E7",
+                "Asus4"
+              ],
+              [
+                "E7",
+                "Am",
+                "D7"
+              ],
+              [
+                "A7",
+                "D7",
+                "Gsus4"
+              ]
+            ],
+            "herrmann": [
+              [
+                "Em",
+                "EmMaj7",
+                "Edim"
+              ],
+              [
+                "Edim",
+                "Em",
+                "EmMaj7"
+              ],
+              [
+                "Fm",
+                "Fdim",
+                "Ddim"
+              ]
+            ],
+            "zimmer": [
+              [
+                "E/D",
+                "E",
+                "E7"
+              ],
+              [
+                "Em/D",
+                "E/D",
+                "Ddim"
+              ],
+              [
+                "A#/D",
+                "Dm",
+                "Dsus4"
+              ]
+            ],
+            "giacchino": [
+              [
+                "E7",
+                "Aadd9",
+                "Esus4"
+              ],
+              [
+                "A7",
+                "D7",
+                "Gsus4"
+              ],
+              [
+                "Am7",
+                "A7",
+                "Dsus4"
+              ]
+            ],
+            "elfman": [
+              [
+                "Fdim",
+                "Ddim",
+                "A#7"
+              ],
+              [
+                "C7",
+                "Edim",
+                "Gdim"
+              ],
+              [
+                "C",
+                "C#dim",
+                "Edim"
+              ]
+            ],
+            "silvestri": [
+              [
+                "Ddim",
+                "E7",
+                "Asus4"
+              ],
+              [
+                "D",
+                "C",
+                "Dsus4"
+              ],
+              [
+                "A#7",
+                "Edim",
+                "A#dim"
+              ]
+            ],
+            "horner": [
+              [
+                "G#m",
+                "E",
+                "C#m"
+              ],
+              [
+                "Fm",
+                "G#",
+                "Cm"
+              ],
+              [
+                "C",
+                "Em",
+                "G"
+              ]
+            ],
+            "shore": [
+              [
+                "E",
+                "G#dim",
+                "E7"
+              ],
+              [
+                "Em",
+                "C",
+                "Edim"
+              ],
+              [
+                "C",
+                "Em",
+                "C#dim"
+              ]
+            ],
+            "morricone": [
+              [
+                "E",
+                "E/D",
+                "E7"
+              ],
+              [
+                "Em",
+                "Gm/D",
+                "Edim"
+              ],
+              [
+                "C",
+                "Em/B",
+                "Bsus4"
+              ]
+            ],
+            "newman": [
+              [
+                "E/G#",
+                "E",
+                "E7"
+              ],
+              [
+                "Emaj7/G#",
+                "Emaj7",
+                "E7"
+              ],
+              [
+                "Emaj7/B",
+                "Eadd9/B",
+                "Bsus4"
+              ]
+            ],
+            "goransson": [
+              [
+                "E/D",
+                "E7",
+                "E7"
+              ],
+              [
+                "Em",
+                "Edim",
+                "Edim"
+              ],
+              [
+                "Edim",
+                "Esus4",
+                "Esus4"
+              ]
+            ]
+          }
+        },
+        {
+          "source": "Abm E B F#sus4",
+          "mood": "ternura",
+          "ending": "auto",
+          "profiles": {
+            "williams": [
+              [
+                "B",
+                "B7",
+                "Eadd9"
+              ],
+              [
+                "B7",
+                "Emaj7",
+                "G#m"
+              ],
+              [
+                "F#7",
+                "B",
+                "G#m7"
+              ]
+            ],
+            "herrmann": [
+              [
+                "F#",
+                "F#7",
+                "Badd9"
+              ],
+              [
+                "F#m",
+                "F#dim",
+                "F#mMaj7"
+              ],
+              [
+                "Bdim",
+                "G#dim",
+                "G#m"
+              ]
+            ],
+            "zimmer": [
+              [
+                "F#sus4",
+                "B/F#",
+                "G#m/F#"
+              ],
+              [
+                "B/F#",
+                "G#m/F#",
+                "G#/F#"
+              ],
+              [
+                "F#",
+                "F#sus4",
+                "Badd9/F#"
+              ]
+            ],
+            "giacchino": [
+              [
+                "Badd9",
+                "B",
+                "Eadd9"
+              ],
+              [
+                "B7",
+                "Eadd9",
+                "G#m7"
+              ],
+              [
+                "Bmadd9",
+                "F#sus4",
+                "Badd9"
+              ]
+            ],
+            "elfman": [
+              [
+                "Fdim",
+                "E",
+                "G#m"
+              ],
+              [
+                "G",
+                "Bdim",
+                "G#dim"
+              ],
+              [
+                "D#dim",
+                "B",
+                "G#m7"
+              ]
+            ],
+            "silvestri": [
+              [
+                "G#m",
+                "B",
+                "G#m7"
+              ],
+              [
+                "B7",
+                "E",
+                "G#m"
+              ],
+              [
+                "Cdim",
+                "F#7",
+                "Badd9"
+              ]
+            ],
+            "horner": [
+              [
+                "B",
+                "G#m",
+                "E"
+              ],
+              [
+                "D#m",
+                "B",
+                "G#m"
+              ],
+              [
+                "F#",
+                "D#m",
+                "B"
+              ]
+            ],
+            "shore": [
+              [
+                "B",
+                "G#m",
+                "E"
+              ],
+              [
+                "D#m",
+                "B",
+                "G#m"
+              ],
+              [
+                "F#",
+                "D#m",
+                "B"
+              ]
+            ],
+            "morricone": [
+              [
+                "B/F#",
+                "G#m",
+                "G#m/B"
+              ],
+              [
+                "Bm/F#",
+                "B/F#",
+                "G#m"
+              ],
+              [
+                "E",
+                "E/B",
+                "G#m/B"
+              ]
+            ],
+            "newman": [
+              [
+                "Badd9/F#",
+                "B/F#",
+                "G#m7"
+              ],
+              [
+                "B/F#",
+                "Badd9/F#",
+                "Badd9"
+              ],
+              [
+                "Bmadd9/F#",
+                "F#sus4",
+                "Badd9/F#"
+              ]
+            ],
+            "goransson": [
+              [
+                "F#sus4",
+                "B",
+                "B"
+              ],
+              [
+                "F#",
+                "F#sus4",
+                "F#sus4"
+              ],
+              [
+                "G#dim",
+                "G#m",
+                "G#m"
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    "style": {
+      "routes": 264,
+      "uniqueContexts": 88,
+      "invalid": 0,
+      "endingViolations": 0,
+      "exactPairs": 20,
+      "nearPairs": 41,
+      "pairs": 1210,
+      "profiles": {
+        "williams": {
+          "routes": 24,
+          "repeated": 0,
+          "stationary": 0,
+          "extended": 35,
+          "dimOrMinorMajor": 1
+        },
+        "herrmann": {
+          "routes": 24,
+          "repeated": 0,
+          "stationary": 9,
+          "extended": 25,
+          "dimOrMinorMajor": 22
+        },
+        "zimmer": {
+          "routes": 24,
+          "repeated": 0,
+          "stationary": 3,
+          "extended": 14,
+          "dimOrMinorMajor": 2
+        },
+        "giacchino": {
+          "routes": 24,
+          "repeated": 0,
+          "stationary": 0,
+          "extended": 32,
+          "dimOrMinorMajor": 1
+        },
+        "elfman": {
+          "routes": 24,
+          "repeated": 0,
+          "stationary": 0,
+          "extended": 13,
+          "dimOrMinorMajor": 26
+        },
+        "silvestri": {
+          "routes": 24,
+          "repeated": 0,
+          "stationary": 0,
+          "extended": 29,
+          "dimOrMinorMajor": 8
+        },
+        "horner": {
+          "routes": 24,
+          "repeated": 0,
+          "stationary": 0,
+          "extended": 0,
+          "dimOrMinorMajor": 3
+        },
+        "shore": {
+          "routes": 24,
+          "repeated": 0,
+          "stationary": 0,
+          "extended": 18,
+          "dimOrMinorMajor": 12
+        },
+        "morricone": {
+          "routes": 24,
+          "repeated": 0,
+          "stationary": 4,
+          "extended": 9,
+          "dimOrMinorMajor": 1
+        },
+        "newman": {
+          "routes": 24,
+          "repeated": 0,
+          "stationary": 11,
+          "extended": 28,
+          "dimOrMinorMajor": 2
+        },
+        "goransson": {
+          "routes": 24,
+          "repeated": 0,
+          "stationary": 14,
+          "extended": 17,
+          "dimOrMinorMajor": 1
+        }
+      },
+      "examples": [
+        {
+          "source": "F# Bm/D E7 Amaj7",
+          "mood": "nostalgia",
+          "ending": "auto",
+          "profiles": {
+            "williams": [
+              [
+                "E7",
+                "Amaj7",
+                "A"
+              ],
+              [
+                "A7",
+                "D7",
+                "Gmaj7"
+              ],
+              [
+                "Bm/D",
+                "E7",
+                "Amaj7"
+              ]
+            ],
+            "herrmann": [
+              [
+                "A7",
+                "A",
+                "Aadd9"
+              ],
+              [
+                "AmMaj7",
+                "Am",
+                "A"
+              ],
+              [
+                "GbmMaj7",
+                "Gbm",
+                "Gb"
+              ]
+            ],
+            "zimmer": [
+              [
+                "Dbm/A",
+                "A",
+                "Aadd9"
+              ],
+              [
+                "A",
+                "Gbm/A",
+                "Gb/A"
+              ],
+              [
+                "A7",
+                "Dbm/A",
+                "A"
+              ]
+            ],
+            "giacchino": [
+              [
+                "E7",
+                "Amaj7",
+                "A"
+              ],
+              [
+                "Bm/D",
+                "E7",
+                "Amaj7"
+              ],
+              [
+                "A7",
+                "Dmaj7",
+                "Gbm"
+              ]
+            ],
+            "elfman": [
+              [
+                "Dbm",
+                "Bbdim",
+                "A"
+              ],
+              [
+                "Bbdim",
+                "A",
+                "Gbm"
+              ],
+              [
+                "Dbdim",
+                "A7",
+                "Gbm7"
+              ]
+            ],
+            "silvestri": [
+              [
+                "Dbm",
+                "E7",
+                "Amaj7"
+              ],
+              [
+                "B7",
+                "Esus4",
+                "A"
+              ],
+              [
+                "Eb7",
+                "A7",
+                "Dmaj7"
+              ]
+            ],
+            "horner": [
+              [
+                "Dbm",
+                "A",
+                "Gbm"
+              ],
+              [
+                "A",
+                "Gbm",
+                "D"
+              ],
+              [
+                "Db",
+                "Bbm",
+                "Gb"
+              ]
+            ],
+            "shore": [
+              [
+                "Dbm",
+                "A",
+                "Aadd9"
+              ],
+              [
+                "A7",
+                "Gbm7",
+                "A"
+              ],
+              [
+                "A",
+                "Dbm",
+                "Amaj7"
+              ]
+            ],
+            "morricone": [
+              [
+                "Amaj7/Ab",
+                "A",
+                "A/E"
+              ],
+              [
+                "Dbm/Ab",
+                "Gbm/A",
+                "Gbmadd9/Ab"
+              ],
+              [
+                "Db/Ab",
+                "Dbm/Ab",
+                "A"
+              ]
+            ],
+            "newman": [
+              [
+                "Amaj7/E",
+                "A/E",
+                "A"
+              ],
+              [
+                "A",
+                "A/Db",
+                "Aadd9/Db"
+              ],
+              [
+                "A/E",
+                "A",
+                "Aadd9"
+              ]
+            ],
+            "goransson": [
+              [
+                "A7",
+                "A",
+                "Aadd9"
+              ],
+              [
+                "A",
+                "A7",
+                "Amaj7"
+              ],
+              [
+                "Am",
+                "Asus4",
+                "A"
+              ]
+            ]
+          }
+        },
+        {
+          "source": "Gm Ab/G Cm/G D7",
+          "mood": "tension",
+          "ending": "open",
+          "profiles": {
+            "williams": [
+              [
+                "Gsus4",
+                "C",
+                "C7"
+              ],
+              [
+                "G7",
+                "C7",
+                "Fsus4"
+              ],
+              [
+                "Gadd9",
+                "Dsus4",
+                "Gsus4"
+              ]
+            ],
+            "herrmann": [
+              [
+                "D",
+                "D7",
+                "Gbdim"
+              ],
+              [
+                "DmMaj7",
+                "Dm",
+                "Ddim"
+              ],
+              [
+                "Dm",
+                "DmMaj7",
+                "D7"
+              ]
+            ],
+            "zimmer": [
+              [
+                "D7",
+                "D",
+                "Dsus4"
+              ],
+              [
+                "D",
+                "Dm",
+                "D7"
+              ],
+              [
+                "Eb/D",
+                "Gm/D",
+                "Dsus4"
+              ]
+            ],
+            "giacchino": [
+              [
+                "Gsus4",
+                "Cmadd9",
+                "Cdim"
+              ],
+              [
+                "G7",
+                "C7",
+                "Fsus4"
+              ],
+              [
+                "Gadd9",
+                "Dsus4",
+                "Gsus4"
+              ]
+            ],
+            "elfman": [
+              [
+                "Gbdim",
+                "D",
+                "Ebdim"
+              ],
+              [
+                "Bdim",
+                "Ddim",
+                "Db7"
+              ],
+              [
+                "Gb7",
+                "Bbdim",
+                "Gdim"
+              ]
+            ],
+            "silvestri": [
+              [
+                "Ab7",
+                "D7",
+                "Gsus4"
+              ],
+              [
+                "Gsus4",
+                "Db7",
+                "G7"
+              ],
+              [
+                "G7",
+                "Csus4",
+                "Dsus4"
+              ]
+            ],
+            "horner": [
+              [
+                "D",
+                "Gbm",
+                "Ebdim"
+              ],
+              [
+                "Bm",
+                "G",
+                "Bdim"
+              ],
+              [
+                "Gbm",
+                "D",
+                "Gbdim"
+              ]
+            ],
+            "shore": [
+              [
+                "D",
+                "Gbdim",
+                "D7"
+              ],
+              [
+                "F7",
+                "Ab7",
+                "Cdim"
+              ],
+              [
+                "B7",
+                "Cdim",
+                "Ab7"
+              ]
+            ],
+            "morricone": [
+              [
+                "D",
+                "D/Gb",
+                "D7"
+              ],
+              [
+                "Eb",
+                "Gm/D",
+                "Dsus4"
+              ],
+              [
+                "Ab/C",
+                "Cm/G",
+                "Ab7"
+              ]
+            ],
+            "newman": [
+              [
+                "Dmaj7",
+                "D",
+                "Dsus4"
+              ],
+              [
+                "Dm7",
+                "Dm",
+                "Ddim"
+              ],
+              [
+                "Dmaj7/Gb",
+                "D/Gb",
+                "Gbdim"
+              ]
+            ],
+            "goransson": [
+              [
+                "D7",
+                "D",
+                "Dsus4"
+              ],
+              [
+                "D",
+                "Dm",
+                "D7"
+              ],
+              [
+                "Dmaj7",
+                "D7",
+                "Gsus4"
+              ]
+            ]
+          }
+        },
+        {
+          "source": "Bbmaj7 D7 Gm9 Ebm",
+          "mood": "asombro",
+          "ending": "auto",
+          "profiles": {
+            "williams": [
+              [
+                "Ebdim",
+                "D",
+                "Gm"
+              ],
+              [
+                "Ab7",
+                "Db7",
+                "Gbsus4"
+              ],
+              [
+                "Gb7",
+                "B7",
+                "Esus4"
+              ]
+            ],
+            "herrmann": [
+              [
+                "EbmMaj7",
+                "Eb",
+                "Gm"
+              ],
+              [
+                "Eb",
+                "Gdim",
+                "Bbdim"
+              ],
+              [
+                "Gb7",
+                "Bbdim",
+                "Bbm"
+              ]
+            ],
+            "zimmer": [
+              [
+                "Ebm",
+                "Eb",
+                "Gm/Eb"
+              ],
+              [
+                "Eb",
+                "Gm/Eb",
+                "G/Eb"
+              ],
+              [
+                "B/Eb",
+                "Ebm",
+                "Ebdim"
+              ]
+            ],
+            "giacchino": [
+              [
+                "Bbmaj7",
+                "D7",
+                "Gm9"
+              ],
+              [
+                "Ab7",
+                "Dbsus4",
+                "Gbsus4"
+              ],
+              [
+                "Abmadd9",
+                "Ebsus4",
+                "Ab"
+              ]
+            ],
+            "elfman": [
+              [
+                "Gb",
+                "Bbdim",
+                "Gb7"
+              ],
+              [
+                "E",
+                "Dbm",
+                "Bbdim"
+              ],
+              [
+                "Gb7",
+                "Eb7",
+                "Gdim"
+              ]
+            ],
+            "silvestri": [
+              [
+                "Cdim",
+                "D7",
+                "Gm"
+              ],
+              [
+                "A7",
+                "Eb7",
+                "Absus4"
+              ],
+              [
+                "A",
+                "Ebdim",
+                "Adim"
+              ]
+            ],
+            "horner": [
+              [
+                "B",
+                "Ebm",
+                "Gb"
+              ],
+              [
+                "Gb",
+                "Bbm",
+                "Db"
+              ],
+              [
+                "Eb",
+                "Gm",
+                "Bb"
+              ]
+            ],
+            "shore": [
+              [
+                "Eb",
+                "Edim",
+                "Gm"
+              ],
+              [
+                "Gb",
+                "Bbdim",
+                "Gb7"
+              ],
+              [
+                "B",
+                "Ebm",
+                "Cdim"
+              ]
+            ],
+            "morricone": [
+              [
+                "Ebm/Gb",
+                "Eb/G",
+                "Gm"
+              ],
+              [
+                "B/Eb",
+                "Bm/D",
+                "Abm/Eb"
+              ],
+              [
+                "Abm/Eb",
+                "G/D",
+                "Gm/D"
+              ]
+            ],
+            "newman": [
+              [
+                "Ebm/Gb",
+                "Ebm",
+                "Ebmadd9"
+              ],
+              [
+                "Ebm/Bb",
+                "Ebmadd9/Bb",
+                "Bbsus4"
+              ],
+              [
+                "Ebm7",
+                "Ebm/Bb",
+                "Eb/Bb"
+              ]
+            ],
+            "goransson": [
+              [
+                "Ebm",
+                "Eb",
+                "Gm"
+              ],
+              [
+                "Ebsus4",
+                "Ebm",
+                "Eb"
+              ],
+              [
+                "Eb7",
+                "Eb",
+                "Ebm"
+              ]
+            ]
+          }
+        },
+        {
+          "source": "Ebm Ab Ebm Gb",
+          "mood": "calma",
+          "ending": "auto",
+          "profiles": {
+            "williams": [
+              [
+                "Ebm",
+                "Ab7",
+                "Dbadd9"
+              ],
+              [
+                "Gb7",
+                "B",
+                "Ebm"
+              ],
+              [
+                "Gbm",
+                "Dbsus4",
+                "Gbadd9"
+              ]
+            ],
+            "herrmann": [
+              [
+                "Gb7",
+                "Gb",
+                "Gbadd9"
+              ],
+              [
+                "Gbm",
+                "Ebdim",
+                "Gbdim"
+              ],
+              [
+                "GbmMaj7",
+                "Gbm",
+                "Gb"
+              ]
+            ],
+            "zimmer": [
+              [
+                "Gb",
+                "Ebm/Gb",
+                "Bmaj7/Gb"
+              ],
+              [
+                "Gbm",
+                "Gb",
+                "Ebm/Gb"
+              ],
+              [
+                "Gbmaj7",
+                "Gb7",
+                "Badd9/Gb"
+              ]
+            ],
+            "giacchino": [
+              [
+                "Ebm",
+                "Ab7",
+                "Dbadd9"
+              ],
+              [
+                "Gb7",
+                "B",
+                "Ebm"
+              ],
+              [
+                "B",
+                "Ebm",
+                "Abadd9"
+              ]
+            ],
+            "elfman": [
+              [
+                "Ebm",
+                "Gb",
+                "Bbm"
+              ],
+              [
+                "Gdim",
+                "Eb",
+                "Gm"
+              ],
+              [
+                "D",
+                "Gbdim",
+                "Ebdim"
+              ]
+            ],
+            "silvestri": [
+              [
+                "Ebm",
+                "Ab7",
+                "Dbadd9"
+              ],
+              [
+                "Ab",
+                "Gb",
+                "Ebm"
+              ],
+              [
+                "C7",
+                "Gb7",
+                "Badd9"
+              ]
+            ],
+            "horner": [
+              [
+                "Ebm",
+                "Gb",
+                "Bbm"
+              ],
+              [
+                "Bbm",
+                "Gb",
+                "Ebm"
+              ],
+              [
+                "B",
+                "Ebm",
+                "Gb"
+              ]
+            ],
+            "shore": [
+              [
+                "Ebm",
+                "Gb",
+                "Ebm7"
+              ],
+              [
+                "Bbm",
+                "Gb",
+                "Ebm"
+              ],
+              [
+                "Eb",
+                "Ebm",
+                "Cdim"
+              ]
+            ],
+            "morricone": [
+              [
+                "Gb/Bb",
+                "Gbadd9/Ab",
+                "Gbadd9/Bb"
+              ],
+              [
+                "Gbadd9/Ab",
+                "Gb/Bb",
+                "Ebm/Bb"
+              ],
+              [
+                "Ebm/Gb",
+                "Ebm",
+                "Gb/Db"
+              ]
+            ],
+            "newman": [
+              [
+                "Gb/Bb",
+                "Gb",
+                "Gbadd9"
+              ],
+              [
+                "Gb/Db",
+                "Gb/Bb",
+                "Gbadd9/Bb"
+              ],
+              [
+                "Gbadd9",
+                "Gbadd9/Db",
+                "Dbsus4"
+              ]
+            ],
+            "goransson": [
+              [
+                "Gb",
+                "Gb7",
+                "Gbadd9"
+              ],
+              [
+                "Gb7",
+                "Gb",
+                "Gbm"
+              ],
+              [
+                "Gbm",
+                "Gbsus4",
+                "Gb"
+              ]
+            ]
+          }
+        },
+        {
+          "source": "F/A Bb Bbm F/C C7",
+          "mood": "esperanza",
+          "ending": "closed",
+          "profiles": {
+            "williams": [
+              [
+                "F"
+              ],
+              [
+                "F/C",
+                "F/A",
+                "Bb"
+              ],
+              [
+                "Fm7",
+                "F7",
+                "Bbadd9"
+              ]
+            ],
+            "herrmann": [
+              [
+                "F"
+              ],
+              [
+                "Cm7",
+                "Adim",
+                "F"
+              ],
+              [
+                "Cmaj7",
+                "C7",
+                "Fadd9"
+              ]
+            ],
+            "zimmer": [
+              [
+                "F"
+              ],
+              [
+                "Fadd9/C",
+                "C7",
+                "F"
+              ],
+              [
+                "Fm/C",
+                "F/C",
+                "Bb"
+              ]
+            ],
+            "giacchino": [
+              [
+                "F"
+              ],
+              [
+                "F7",
+                "Bbmadd9",
+                "F"
+              ],
+              [
+                "Fm7",
+                "F/A",
+                "Bb"
+              ]
+            ],
+            "elfman": [
+              [
+                "F"
+              ],
+              [
+                "E7",
+                "Abdim",
+                "F"
+              ],
+              [
+                "Ab7",
+                "Adim",
+                "F"
+              ]
+            ],
+            "silvestri": [
+              [
+                "F"
+              ],
+              [
+                "F/A",
+                "Eb",
+                "F"
+              ],
+              [
+                "Fm7",
+                "Gsus4",
+                "Fadd9"
+              ]
+            ],
+            "horner": [
+              [
+                "F"
+              ],
+              [
+                "C",
+                "Am",
+                "F"
+              ],
+              [
+                "Em",
+                "C",
+                "F"
+              ]
+            ],
+            "shore": [
+              [
+                "F"
+              ],
+              [
+                "Edim",
+                "C7",
+                "Fadd9"
+              ],
+              [
+                "Fm7",
+                "F7",
+                "Bbadd9"
+              ]
+            ],
+            "morricone": [
+              [
+                "F"
+              ],
+              [
+                "F/C",
+                "F/A",
+                "Bb"
+              ],
+              [
+                "Fm/C",
+                "F/C",
+                "Bbadd9"
+              ]
+            ],
+            "newman": [
+              [
+                "F"
+              ],
+              [
+                "Fadd9/C",
+                "Fadd9",
+                "F"
+              ],
+              [
+                "Cmaj7",
+                "C",
+                "Fadd9"
+              ]
+            ],
+            "goransson": [
+              [
+                "F"
+              ],
+              [
+                "Cmaj7",
+                "C7",
+                "F"
+              ],
+              [
+                "F/C",
+                "F/A",
+                "Bb"
+              ]
+            ]
+          }
+        },
+        {
+          "source": "Am E/G# Fmaj7 Dm/F E7",
+          "mood": "epica",
+          "ending": "closed",
+          "profiles": {
+            "williams": [
+              [
+                "Am"
+              ],
+              [
+                "A",
+                "D",
+                "Am"
+              ],
+              [
+                "A7",
+                "Dadd9",
+                "Am"
+              ]
+            ],
+            "herrmann": [
+              [
+                "Am"
+              ],
+              [
+                "EmMaj7",
+                "E7",
+                "Am"
+              ],
+              [
+                "Edim",
+                "E",
+                "Am"
+              ]
+            ],
+            "zimmer": [
+              [
+                "Am"
+              ],
+              [
+                "Aadd9/E",
+                "E7",
+                "Am"
+              ],
+              [
+                "Am/E",
+                "E",
+                "Am"
+              ]
+            ],
+            "giacchino": [
+              [
+                "Am"
+              ],
+              [
+                "A",
+                "Dmadd9",
+                "Am"
+              ],
+              [
+                "Aadd9",
+                "E",
+                "Am"
+              ]
+            ],
+            "elfman": [
+              [
+                "Am"
+              ],
+              [
+                "Gdim",
+                "A#dim",
+                "Am"
+              ],
+              [
+                "C#dim",
+                "C",
+                "Am"
+              ]
+            ],
+            "silvestri": [
+              [
+                "Am"
+              ],
+              [
+                "A",
+                "D#dim",
+                "Am"
+              ],
+              [
+                "A#7",
+                "E7",
+                "Am"
+              ]
+            ],
+            "horner": [
+              [
+                "Am"
+              ],
+              [
+                "G#m",
+                "E/G#",
+                "Am"
+              ],
+              [
+                "C#m",
+                "E",
+                "Am"
+              ]
+            ],
+            "shore": [
+              [
+                "Am"
+              ],
+              [
+                "G#dim",
+                "E7",
+                "Am"
+              ],
+              [
+                "A",
+                "C#m",
+                "Am"
+              ]
+            ],
+            "morricone": [
+              [
+                "Am"
+              ],
+              [
+                "Am/E",
+                "Dm/F",
+                "Am"
+              ],
+              [
+                "A",
+                "E/G#",
+                "Am"
+              ]
+            ],
+            "newman": [
+              [
+                "Am"
+              ],
+              [
+                "Aadd9/E",
+                "Esus4",
+                "Am"
+              ],
+              [
+                "Emaj7",
+                "E",
+                "Amadd9"
+              ]
+            ],
+            "goransson": [
+              [
+                "Am"
+              ],
+              [
+                "E",
+                "E7",
+                "Am"
+              ],
+              [
+                "Em",
+                "E",
+                "Am"
+              ]
+            ]
+          }
+        },
+        {
+          "source": "Dmaj7#11 E/D Dmaj7#11 E/D",
+          "mood": "contraste",
+          "ending": "open",
+          "profiles": {
+            "williams": [
+              [
+                "E",
+                "E7",
+                "Asus4"
+              ],
+              [
+                "E7",
+                "Am",
+                "D7"
+              ],
+              [
+                "A7",
+                "D7",
+                "Gsus4"
+              ]
+            ],
+            "herrmann": [
+              [
+                "Em",
+                "EmMaj7",
+                "E7"
+              ],
+              [
+                "EmMaj7",
+                "Em",
+                "Edim"
+              ],
+              [
+                "Edim",
+                "Em",
+                "Esus4"
+              ]
+            ],
+            "zimmer": [
+              [
+                "E/D",
+                "E",
+                "E7"
+              ],
+              [
+                "Em/D",
+                "E/D",
+                "Ddim"
+              ],
+              [
+                "A#/D",
+                "Dm",
+                "Dsus4"
+              ]
+            ],
+            "giacchino": [
+              [
+                "E",
+                "E7",
+                "Asus4"
+              ],
+              [
+                "A7",
+                "Dsus4",
+                "Gsus4"
+              ],
+              [
+                "A#7",
+                "D#sus4",
+                "G#sus4"
+              ]
+            ],
+            "elfman": [
+              [
+                "G#m",
+                "E",
+                "Fdim"
+              ],
+              [
+                "D#",
+                "Edim",
+                "C7"
+              ],
+              [
+                "Fm",
+                "Ddim",
+                "A#7"
+              ]
+            ],
+            "silvestri": [
+              [
+                "Ddim",
+                "E7",
+                "Asus4"
+              ],
+              [
+                "D",
+                "C",
+                "Dsus4"
+              ],
+              [
+                "A#7",
+                "Edim",
+                "A#dim"
+              ]
+            ],
+            "horner": [
+              [
+                "G#m",
+                "E",
+                "C#m"
+              ],
+              [
+                "Fm",
+                "G#",
+                "Cm"
+              ],
+              [
+                "C",
+                "Em",
+                "G"
+              ]
+            ],
+            "shore": [
+              [
+                "E",
+                "G#dim",
+                "E7"
+              ],
+              [
+                "Em",
+                "C",
+                "Edim"
+              ],
+              [
+                "C",
+                "Em",
+                "C#dim"
+              ]
+            ],
+            "morricone": [
+              [
+                "E",
+                "E/D",
+                "E7"
+              ],
+              [
+                "Em",
+                "Gm/D",
+                "Edim"
+              ],
+              [
+                "C",
+                "Em/B",
+                "Bsus4"
+              ]
+            ],
+            "newman": [
+              [
+                "E/B",
+                "Eadd9/B",
+                "Bsus4"
+              ],
+              [
+                "E",
+                "Emaj7",
+                "E7"
+              ],
+              [
+                "Emaj7",
+                "E",
+                "Esus4"
+              ]
+            ],
+            "goransson": [
+              [
+                "E/D",
+                "E",
+                "E7"
+              ],
+              [
+                "E",
+                "Em",
+                "Edim"
+              ],
+              [
+                "Em",
+                "E",
+                "Esus4"
+              ]
+            ]
+          }
+        },
+        {
+          "source": "Abm E B F#sus4",
+          "mood": "ternura",
+          "ending": "auto",
+          "profiles": {
+            "williams": [
+              [
+                "B",
+                "B7",
+                "Eadd9"
+              ],
+              [
+                "B7",
+                "Emaj7",
+                "G#m"
+              ],
+              [
+                "F#7",
+                "B",
+                "G#m7"
+              ]
+            ],
+            "herrmann": [
+              [
+                "F#",
+                "F#7",
+                "Badd9"
+              ],
+              [
+                "F#m",
+                "F#",
+                "A#dim"
+              ],
+              [
+                "G#dim",
+                "G#m",
+                "G#m7"
+              ]
+            ],
+            "zimmer": [
+              [
+                "F#sus4",
+                "B/F#",
+                "G#m/F#"
+              ],
+              [
+                "B/F#",
+                "G#m/F#",
+                "G#/F#"
+              ],
+              [
+                "F#",
+                "F#sus4",
+                "Badd9/F#"
+              ]
+            ],
+            "giacchino": [
+              [
+                "Badd9",
+                "B",
+                "Eadd9"
+              ],
+              [
+                "B7",
+                "Emaj7",
+                "G#m"
+              ],
+              [
+                "Bm",
+                "F#sus4",
+                "Badd9"
+              ]
+            ],
+            "elfman": [
+              [
+                "D#m",
+                "B",
+                "G#m"
+              ],
+              [
+                "G",
+                "Bdim",
+                "G#dim"
+              ],
+              [
+                "D#dim",
+                "B7",
+                "G#m7"
+              ]
+            ],
+            "silvestri": [
+              [
+                "G#m",
+                "B",
+                "G#m7"
+              ],
+              [
+                "B7",
+                "E",
+                "G#m"
+              ],
+              [
+                "Cdim",
+                "F#7",
+                "Badd9"
+              ]
+            ],
+            "horner": [
+              [
+                "B",
+                "G#m",
+                "E"
+              ],
+              [
+                "D#m",
+                "B",
+                "G#m"
+              ],
+              [
+                "F#",
+                "D#m",
+                "B"
+              ]
+            ],
+            "shore": [
+              [
+                "B",
+                "G#m",
+                "E"
+              ],
+              [
+                "D#m",
+                "B",
+                "G#m"
+              ],
+              [
+                "F#",
+                "D#m",
+                "B"
+              ]
+            ],
+            "morricone": [
+              [
+                "B/F#",
+                "G#m",
+                "G#m/B"
+              ],
+              [
+                "Bm/F#",
+                "B/F#",
+                "G#m"
+              ],
+              [
+                "E",
+                "E/B",
+                "G#m/B"
+              ]
+            ],
+            "newman": [
+              [
+                "B/F#",
+                "B",
+                "G#m7"
+              ],
+              [
+                "Badd9/F#",
+                "B/F#",
+                "G#m"
+              ],
+              [
+                "Bmadd9/F#",
+                "F#sus4",
+                "Badd9/F#"
+              ]
+            ],
+            "goransson": [
+              [
+                "F#sus4",
+                "Bsus4",
+                "B"
+              ],
+              [
+                "F#",
+                "F#m",
+                "F#sus4"
+              ],
+              [
+                "F#m",
+                "F#sus4",
+                "G#m7"
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    "wideBeam": {
+      "routes": 264,
+      "uniqueContexts": 88,
+      "invalid": 0,
+      "endingViolations": 0,
+      "exactPairs": 10,
+      "nearPairs": 20,
+      "pairs": 1210,
+      "profiles": {
+        "williams": {
+          "routes": 24,
+          "repeated": 0,
+          "stationary": 0,
+          "extended": 35,
+          "dimOrMinorMajor": 2
+        },
+        "herrmann": {
+          "routes": 24,
+          "repeated": 0,
+          "stationary": 9,
+          "extended": 19,
+          "dimOrMinorMajor": 35
+        },
+        "zimmer": {
+          "routes": 24,
+          "repeated": 0,
+          "stationary": 3,
+          "extended": 12,
+          "dimOrMinorMajor": 3
+        },
+        "giacchino": {
+          "routes": 24,
+          "repeated": 0,
+          "stationary": 0,
+          "extended": 52,
+          "dimOrMinorMajor": 1
+        },
+        "elfman": {
+          "routes": 24,
+          "repeated": 0,
+          "stationary": 0,
+          "extended": 6,
+          "dimOrMinorMajor": 38
+        },
+        "silvestri": {
+          "routes": 24,
+          "repeated": 0,
+          "stationary": 0,
+          "extended": 30,
+          "dimOrMinorMajor": 10
+        },
+        "horner": {
+          "routes": 24,
+          "repeated": 0,
+          "stationary": 0,
+          "extended": 0,
+          "dimOrMinorMajor": 1
+        },
+        "shore": {
+          "routes": 24,
+          "repeated": 0,
+          "stationary": 0,
+          "extended": 16,
+          "dimOrMinorMajor": 10
+        },
+        "morricone": {
+          "routes": 24,
+          "repeated": 0,
+          "stationary": 3,
+          "extended": 8,
+          "dimOrMinorMajor": 2
+        },
+        "newman": {
+          "routes": 24,
+          "repeated": 0,
+          "stationary": 13,
+          "extended": 47,
+          "dimOrMinorMajor": 0
+        },
+        "goransson": {
+          "routes": 24,
+          "repeated": 17,
+          "stationary": 15,
+          "extended": 17,
+          "dimOrMinorMajor": 6
+        }
+      },
+      "examples": [
+        {
+          "source": "F# Bm/D E7 Amaj7",
+          "mood": "nostalgia",
+          "ending": "auto",
+          "profiles": {
+            "williams": [
+              [
+                "E7",
+                "Amaj7",
+                "A"
+              ],
+              [
+                "A7",
+                "D7",
+                "Gmaj7"
+              ],
+              [
+                "Bm/D",
+                "E7",
+                "Amaj7"
+              ]
+            ],
+            "herrmann": [
+              [
+                "A7",
+                "A",
+                "Aadd9"
+              ],
+              [
+                "AmMaj7",
+                "Gbdim",
+                "Adim"
+              ],
+              [
+                "GbmMaj7",
+                "Gbm",
+                "Gbdim"
+              ]
+            ],
+            "zimmer": [
+              [
+                "Dbm/A",
+                "A",
+                "Aadd9"
+              ],
+              [
+                "A",
+                "Gbm/A",
+                "Gb/A"
+              ],
+              [
+                "A7",
+                "Dbm/A",
+                "A"
+              ]
+            ],
+            "giacchino": [
+              [
+                "E7",
+                "Amaj7",
+                "A"
+              ],
+              [
+                "Bm/D",
+                "E7",
+                "Amaj7"
+              ],
+              [
+                "A7",
+                "Dmaj7",
+                "Bm7"
+              ]
+            ],
+            "elfman": [
+              [
+                "Dbm",
+                "Bbdim",
+                "A"
+              ],
+              [
+                "Gbdim",
+                "Adim",
+                "Cdim"
+              ],
+              [
+                "Dbdim",
+                "A",
+                "Bbdim"
+              ]
+            ],
+            "silvestri": [
+              [
+                "Dbm",
+                "E7",
+                "Amaj7"
+              ],
+              [
+                "E7",
+                "Am",
+                "Bsus4"
+              ],
+              [
+                "B7",
+                "Esus4",
+                "A"
+              ]
+            ],
+            "horner": [
+              [
+                "Dbm",
+                "A",
+                "Gbm"
+              ],
+              [
+                "A",
+                "Gbm",
+                "D"
+              ],
+              [
+                "Db",
+                "Bbm",
+                "Gb"
+              ]
+            ],
+            "shore": [
+              [
+                "Dbm",
+                "A",
+                "Aadd9"
+              ],
+              [
+                "A7",
+                "Gbm7",
+                "A"
+              ],
+              [
+                "A",
+                "Dbm",
+                "Amaj7"
+              ]
+            ],
+            "morricone": [
+              [
+                "Amaj7/Ab",
+                "A",
+                "A/E"
+              ],
+              [
+                "Dbm/Ab",
+                "A/E",
+                "A/Db"
+              ],
+              [
+                "Db/Ab",
+                "Dbm/Ab",
+                "A"
+              ]
+            ],
+            "newman": [
+              [
+                "Amaj7/E",
+                "A/E",
+                "Aadd9/E"
+              ],
+              [
+                "Amaj7/Db",
+                "A/Db",
+                "Aadd9/Db"
+              ],
+              [
+                "A7",
+                "Amaj7",
+                "Amaj7/E"
+              ]
+            ],
+            "goransson": [
+              [
+                "Amaj7",
+                "A",
+                "A"
+              ],
+              [
+                "A",
+                "Asus4",
+                "Asus4"
+              ],
+              [
+                "A7",
+                "A7",
+                "Amaj7"
+              ]
+            ]
+          }
+        },
+        {
+          "source": "Gm Ab/G Cm/G D7",
+          "mood": "tension",
+          "ending": "open",
+          "profiles": {
+            "williams": [
+              [
+                "Gsus4",
+                "C",
+                "C7"
+              ],
+              [
+                "G7",
+                "C7",
+                "Fsus4"
+              ],
+              [
+                "Gadd9",
+                "Dsus4",
+                "Gsus4"
+              ]
+            ],
+            "herrmann": [
+              [
+                "DmMaj7",
+                "Dm",
+                "Ddim"
+              ],
+              [
+                "Dm",
+                "Ddim",
+                "DmMaj7"
+              ],
+              [
+                "Ddim",
+                "DmMaj7",
+                "D7"
+              ]
+            ],
+            "zimmer": [
+              [
+                "D7",
+                "D",
+                "Dsus4"
+              ],
+              [
+                "D",
+                "Dm",
+                "D7"
+              ],
+              [
+                "Eb/D",
+                "Gm/D",
+                "Dsus4"
+              ]
+            ],
+            "giacchino": [
+              [
+                "Gsus4",
+                "Cmadd9",
+                "Cdim"
+              ],
+              [
+                "G7",
+                "C7",
+                "Fsus4"
+              ],
+              [
+                "Gadd9",
+                "D7",
+                "Gsus4"
+              ]
+            ],
+            "elfman": [
+              [
+                "Gbdim",
+                "Ebdim",
+                "Cdim"
+              ],
+              [
+                "Bdim",
+                "Ddim",
+                "Fdim"
+              ],
+              [
+                "Fdim",
+                "Abdim",
+                "Bdim"
+              ]
+            ],
+            "silvestri": [
+              [
+                "Ab7",
+                "D7",
+                "Gsus4"
+              ],
+              [
+                "Gsus4",
+                "Db7",
+                "G7"
+              ],
+              [
+                "Abdim",
+                "Ddim",
+                "Ab7"
+              ]
+            ],
+            "horner": [
+              [
+                "D",
+                "Bm",
+                "G"
+              ],
+              [
+                "F",
+                "Dm",
+                "Bb"
+              ],
+              [
+                "Gbm",
+                "D",
+                "Ebdim"
+              ]
+            ],
+            "shore": [
+              [
+                "D",
+                "Gbdim",
+                "D7"
+              ],
+              [
+                "Dm",
+                "Bdim",
+                "G7"
+              ],
+              [
+                "F7",
+                "Ab7",
+                "Cdim"
+              ]
+            ],
+            "morricone": [
+              [
+                "D",
+                "D/Gb",
+                "Gbdim"
+              ],
+              [
+                "Eb",
+                "Gm/D",
+                "Dsus4"
+              ],
+              [
+                "Eb/G",
+                "Ebm/Gb",
+                "Ab7"
+              ]
+            ],
+            "newman": [
+              [
+                "Dmaj7",
+                "D",
+                "D7"
+              ],
+              [
+                "Dadd9",
+                "Dadd9/A",
+                "Asus4"
+              ],
+              [
+                "Dm7",
+                "D7",
+                "Dsus4"
+              ]
+            ],
+            "goransson": [
+              [
+                "D7",
+                "Dsus4",
+                "Dsus4"
+              ],
+              [
+                "D",
+                "D7",
+                "D7"
+              ],
+              [
+                "Dm",
+                "Ddim",
+                "Ddim"
+              ]
+            ]
+          }
+        },
+        {
+          "source": "Bbmaj7 D7 Gm9 Ebm",
+          "mood": "asombro",
+          "ending": "auto",
+          "profiles": {
+            "williams": [
+              [
+                "Ebdim",
+                "D",
+                "Gm"
+              ],
+              [
+                "Ab7",
+                "Db7",
+                "Gbsus4"
+              ],
+              [
+                "A7",
+                "D7",
+                "Gmadd9"
+              ]
+            ],
+            "herrmann": [
+              [
+                "Ebdim",
+                "EbmMaj7",
+                "Ebm"
+              ],
+              [
+                "Eb",
+                "Gdim",
+                "Bbdim"
+              ],
+              [
+                "Bbdim",
+                "Bbm",
+                "Gdim"
+              ]
+            ],
+            "zimmer": [
+              [
+                "Ebm",
+                "Eb",
+                "Gm/Eb"
+              ],
+              [
+                "Eb",
+                "Ebm",
+                "B/Eb"
+              ],
+              [
+                "B/Eb",
+                "Ebdim",
+                "Ebm"
+              ]
+            ],
+            "giacchino": [
+              [
+                "Bbmaj7",
+                "D7",
+                "Gm9"
+              ],
+              [
+                "Ab7",
+                "Db7",
+                "Gbadd9"
+              ],
+              [
+                "Abm7",
+                "Ab7",
+                "Dbadd9"
+              ]
+            ],
+            "elfman": [
+              [
+                "Gb",
+                "Gdim",
+                "Bbdim"
+              ],
+              [
+                "Gdim",
+                "Bbdim",
+                "Dbdim"
+              ],
+              [
+                "Gb7",
+                "Bbdim",
+                "Gdim"
+              ]
+            ],
+            "silvestri": [
+              [
+                "Cdim",
+                "D7",
+                "Gm"
+              ],
+              [
+                "A7",
+                "Eb7",
+                "Absus4"
+              ],
+              [
+                "A",
+                "Ebdim",
+                "Adim"
+              ]
+            ],
+            "horner": [
+              [
+                "B",
+                "Ebm",
+                "Gb"
+              ],
+              [
+                "Gb",
+                "Bbm",
+                "Db"
+              ],
+              [
+                "Eb",
+                "Gm",
+                "Bb"
+              ]
+            ],
+            "shore": [
+              [
+                "B",
+                "Ebm",
+                "Gm"
+              ],
+              [
+                "Gb",
+                "Bbdim",
+                "Gb7"
+              ],
+              [
+                "Gb7",
+                "Eb7",
+                "Gdim"
+              ]
+            ],
+            "morricone": [
+              [
+                "Ebm/Gb",
+                "Eb/G",
+                "Gm"
+              ],
+              [
+                "B/Eb",
+                "Bm/D",
+                "Abm/Eb"
+              ],
+              [
+                "Abm/Eb",
+                "G/D",
+                "Gm/D"
+              ]
+            ],
+            "newman": [
+              [
+                "Ebm/Gb",
+                "Ebmadd9/Gb",
+                "Ebmadd9"
+              ],
+              [
+                "Ebm7",
+                "Eb7",
+                "Ebmaj7"
+              ],
+              [
+                "Ebm/Bb",
+                "Ebmadd9/Bb",
+                "Ebadd9/Bb"
+              ]
+            ],
+            "goransson": [
+              [
+                "Ebm",
+                "Eb",
+                "Eb"
+              ],
+              [
+                "Eb",
+                "Ebm",
+                "Ebm"
+              ],
+              [
+                "Eb7",
+                "Eb7",
+                "Ebm7"
+              ]
+            ]
+          }
+        },
+        {
+          "source": "Ebm Ab Ebm Gb",
+          "mood": "calma",
+          "ending": "auto",
+          "profiles": {
+            "williams": [
+              [
+                "Ebm",
+                "Ab7",
+                "Dbadd9"
+              ],
+              [
+                "Gb7",
+                "B",
+                "Ebm"
+              ],
+              [
+                "Gbm",
+                "Dbsus4",
+                "Gbadd9"
+              ]
+            ],
+            "herrmann": [
+              [
+                "Ebm",
+                "Ebdim",
+                "Cdim"
+              ],
+              [
+                "Gbm",
+                "Gbdim",
+                "Ebdim"
+              ],
+              [
+                "GbmMaj7",
+                "Gbm",
+                "Gb"
+              ]
+            ],
+            "zimmer": [
+              [
+                "Gb",
+                "Ebm/Gb",
+                "Bmaj7/Gb"
+              ],
+              [
+                "Gbm",
+                "Gb",
+                "Ebm/Gb"
+              ],
+              [
+                "Gb7",
+                "Gb",
+                "Bbm/Gb"
+              ]
+            ],
+            "giacchino": [
+              [
+                "Ebm",
+                "Ab7",
+                "Dbadd9"
+              ],
+              [
+                "Ebm7",
+                "Ab7",
+                "Dbmaj7"
+              ],
+              [
+                "Gb7",
+                "Badd9",
+                "Ebm7"
+              ]
+            ],
+            "elfman": [
+              [
+                "Ebm",
+                "Gb",
+                "Bbm"
+              ],
+              [
+                "Ebdim",
+                "Gbdim",
+                "Adim"
+              ],
+              [
+                "D",
+                "Gbm",
+                "Ebdim"
+              ]
+            ],
+            "silvestri": [
+              [
+                "Ebm",
+                "Ab7",
+                "Dbadd9"
+              ],
+              [
+                "Absus4",
+                "Gb7",
+                "Badd9"
+              ],
+              [
+                "C7",
+                "Gb7",
+                "Bmaj7"
+              ]
+            ],
+            "horner": [
+              [
+                "Ebm",
+                "Gb",
+                "Bbm"
+              ],
+              [
+                "Bbm",
+                "Gb",
+                "Ebm"
+              ],
+              [
+                "B",
+                "Ebm",
+                "Gb"
+              ]
+            ],
+            "shore": [
+              [
+                "Ebm",
+                "Gb",
+                "Ebm7"
+              ],
+              [
+                "Bbm",
+                "Gb",
+                "Ebm"
+              ],
+              [
+                "Eb",
+                "Ebm",
+                "Gb"
+              ]
+            ],
+            "morricone": [
+              [
+                "Gb/Bb",
+                "Gbadd9/Ab",
+                "Gbadd9/Bb"
+              ],
+              [
+                "Gbadd9/Ab",
+                "Gb/Bb",
+                "Ebm/Bb"
+              ],
+              [
+                "Ebm/Gb",
+                "Ebm/Bb",
+                "Gb/Bb"
+              ]
+            ],
+            "newman": [
+              [
+                "Gb/Bb",
+                "Gbadd9/Bb",
+                "Gbadd9"
+              ],
+              [
+                "Gb/Db",
+                "Gbadd9/Db",
+                "Gbadd9/Ab"
+              ],
+              [
+                "Gb7",
+                "Gbadd9",
+                "Gbadd9/Bb"
+              ]
+            ],
+            "goransson": [
+              [
+                "Gb",
+                "Gb7",
+                "Gbadd9"
+              ],
+              [
+                "Gbm",
+                "Gb",
+                "Gb"
+              ],
+              [
+                "Ebm",
+                "Ebsus4",
+                "Ebsus4"
+              ]
+            ]
+          }
+        },
+        {
+          "source": "F/A Bb Bbm F/C C7",
+          "mood": "esperanza",
+          "ending": "closed",
+          "profiles": {
+            "williams": [
+              [
+                "F"
+              ],
+              [
+                "Fmaj7",
+                "F7",
+                "Bbadd9"
+              ],
+              [
+                "Fm",
+                "F/A",
+                "Bb"
+              ]
+            ],
+            "herrmann": [
+              [
+                "F"
+              ],
+              [
+                "Fm",
+                "Fdim",
+                "F"
+              ],
+              [
+                "Cmaj7",
+                "C7",
+                "Fadd9"
+              ]
+            ],
+            "zimmer": [
+              [
+                "F"
+              ],
+              [
+                "Fadd9/C",
+                "C7",
+                "F"
+              ],
+              [
+                "Fm/C",
+                "F/C",
+                "Bb"
+              ]
+            ],
+            "giacchino": [
+              [
+                "F"
+              ],
+              [
+                "F7",
+                "Bbmadd9",
+                "F"
+              ],
+              [
+                "Fm7",
+                "F7",
+                "Bbadd9"
+              ]
+            ],
+            "elfman": [
+              [
+                "F"
+              ],
+              [
+                "E7",
+                "Abdim",
+                "F"
+              ],
+              [
+                "Ab7",
+                "Adim",
+                "F"
+              ]
+            ],
+            "silvestri": [
+              [
+                "F"
+              ],
+              [
+                "F/A",
+                "Eb",
+                "F"
+              ],
+              [
+                "Fm7",
+                "Gsus4",
+                "Fadd9"
+              ]
+            ],
+            "horner": [
+              [
+                "F"
+              ],
+              [
+                "C",
+                "Am",
+                "F"
+              ],
+              [
+                "F/C",
+                "Dm",
+                "F"
+              ]
+            ],
+            "shore": [
+              [
+                "F"
+              ],
+              [
+                "Edim",
+                "C7",
+                "Fadd9"
+              ],
+              [
+                "Em",
+                "C",
+                "F"
+              ]
+            ],
+            "morricone": [
+              [
+                "F"
+              ],
+              [
+                "F/C",
+                "F/A",
+                "Bb"
+              ],
+              [
+                "Fm/C",
+                "F/C",
+                "Bbadd9"
+              ]
+            ],
+            "newman": [
+              [
+                "F"
+              ],
+              [
+                "Fadd9/C",
+                "Fadd9",
+                "F"
+              ],
+              [
+                "Fmadd9/C",
+                "Fadd9/C",
+                "Fadd9"
+              ]
+            ],
+            "goransson": [
+              [
+                "F"
+              ],
+              [
+                "C7",
+                "C",
+                "F"
+              ],
+              [
+                "F/C",
+                "F/A",
+                "Bb"
+              ]
+            ]
+          }
+        },
+        {
+          "source": "Am E/G# Fmaj7 Dm/F E7",
+          "mood": "epica",
+          "ending": "closed",
+          "profiles": {
+            "williams": [
+              [
+                "Am"
+              ],
+              [
+                "A",
+                "D",
+                "Am"
+              ],
+              [
+                "Aadd9",
+                "E7",
+                "Am"
+              ]
+            ],
+            "herrmann": [
+              [
+                "Am"
+              ],
+              [
+                "Em",
+                "Edim",
+                "Am"
+              ],
+              [
+                "EmMaj7",
+                "E7",
+                "Am"
+              ]
+            ],
+            "zimmer": [
+              [
+                "Am"
+              ],
+              [
+                "Am/E",
+                "E7",
+                "Am"
+              ],
+              [
+                "Em",
+                "E",
+                "Am"
+              ]
+            ],
+            "giacchino": [
+              [
+                "Am"
+              ],
+              [
+                "Amaj7",
+                "Dmadd9",
+                "Am"
+              ],
+              [
+                "Aadd9",
+                "E7",
+                "Amadd9"
+              ]
+            ],
+            "elfman": [
+              [
+                "Am"
+              ],
+              [
+                "Gdim",
+                "A#dim",
+                "Am"
+              ],
+              [
+                "C#dim",
+                "C",
+                "Am"
+              ]
+            ],
+            "silvestri": [
+              [
+                "Am"
+              ],
+              [
+                "A",
+                "D#dim",
+                "Am"
+              ],
+              [
+                "A#7",
+                "E7",
+                "Am"
+              ]
+            ],
+            "horner": [
+              [
+                "Am"
+              ],
+              [
+                "G#m",
+                "E/G#",
+                "Am"
+              ],
+              [
+                "C#m",
+                "E",
+                "Am"
+              ]
+            ],
+            "shore": [
+              [
+                "Am"
+              ],
+              [
+                "G#dim",
+                "E7",
+                "Am"
+              ],
+              [
+                "A",
+                "F",
+                "Am"
+              ]
+            ],
+            "morricone": [
+              [
+                "Am"
+              ],
+              [
+                "Am/E",
+                "Dm/F",
+                "Am"
+              ],
+              [
+                "Aadd9/E",
+                "E/G#",
+                "Am"
+              ]
+            ],
+            "newman": [
+              [
+                "Am"
+              ],
+              [
+                "Amadd9/E",
+                "Amadd9",
+                "Am"
+              ],
+              [
+                "Aadd9/E",
+                "Esus4",
+                "Amadd9"
+              ]
+            ],
+            "goransson": [
+              [
+                "Am"
+              ],
+              [
+                "E7",
+                "E",
+                "Am"
+              ],
+              [
+                "E",
+                "E7",
+                "Am"
+              ]
+            ]
+          }
+        },
+        {
+          "source": "Dmaj7#11 E/D Dmaj7#11 E/D",
+          "mood": "contraste",
+          "ending": "open",
+          "profiles": {
+            "williams": [
+              [
+                "E",
+                "E7",
+                "Asus4"
+              ],
+              [
+                "E7",
+                "Am",
+                "D7"
+              ],
+              [
+                "A7",
+                "Dm",
+                "Ddim"
+              ]
+            ],
+            "herrmann": [
+              [
+                "Em",
+                "Edim",
+                "EmMaj7"
+              ],
+              [
+                "EmMaj7",
+                "Em",
+                "Edim"
+              ],
+              [
+                "Fm",
+                "Fdim",
+                "Ddim"
+              ]
+            ],
+            "zimmer": [
+              [
+                "E/D",
+                "E",
+                "E7"
+              ],
+              [
+                "Em/D",
+                "E/D",
+                "Ddim"
+              ],
+              [
+                "Ddim",
+                "D",
+                "D7"
+              ]
+            ],
+            "giacchino": [
+              [
+                "E7",
+                "Aadd9",
+                "Esus4"
+              ],
+              [
+                "A7",
+                "D7",
+                "Gsus4"
+              ],
+              [
+                "Am7",
+                "A7",
+                "Dsus4"
+              ]
+            ],
+            "elfman": [
+              [
+                "G#m",
+                "E",
+                "Fdim"
+              ],
+              [
+                "C7",
+                "Edim",
+                "Gdim"
+              ],
+              [
+                "Fm",
+                "G#",
+                "Adim"
+              ]
+            ],
+            "silvestri": [
+              [
+                "Ddim",
+                "E7",
+                "Asus4"
+              ],
+              [
+                "D",
+                "C",
+                "Dsus4"
+              ],
+              [
+                "A#7",
+                "Edim",
+                "A#dim"
+              ]
+            ],
+            "horner": [
+              [
+                "G#m",
+                "E",
+                "C#m"
+              ],
+              [
+                "Fm",
+                "G#",
+                "Cm"
+              ],
+              [
+                "C",
+                "Em",
+                "G"
+              ]
+            ],
+            "shore": [
+              [
+                "E",
+                "G#dim",
+                "E7"
+              ],
+              [
+                "Em",
+                "C",
+                "Edim"
+              ],
+              [
+                "C",
+                "Em",
+                "C#dim"
+              ]
+            ],
+            "morricone": [
+              [
+                "E",
+                "E/D",
+                "E7"
+              ],
+              [
+                "Em",
+                "Gm/D",
+                "Edim"
+              ],
+              [
+                "C",
+                "Em/B",
+                "Bsus4"
+              ]
+            ],
+            "newman": [
+              [
+                "E/B",
+                "Eadd9/B",
+                "Bsus4"
+              ],
+              [
+                "Emaj7/G#",
+                "Emaj7",
+                "E7"
+              ],
+              [
+                "Emaj7",
+                "E",
+                "Esus4"
+              ]
+            ],
+            "goransson": [
+              [
+                "E/D",
+                "E7",
+                "E7"
+              ],
+              [
+                "Em",
+                "Edim",
+                "Edim"
+              ],
+              [
+                "Edim",
+                "Esus4",
+                "Esus4"
+              ]
+            ]
+          }
+        },
+        {
+          "source": "Abm E B F#sus4",
+          "mood": "ternura",
+          "ending": "auto",
+          "profiles": {
+            "williams": [
+              [
+                "B",
+                "B7",
+                "Eadd9"
+              ],
+              [
+                "B7",
+                "Emaj7",
+                "G#m"
+              ],
+              [
+                "F#7",
+                "B",
+                "G#m7"
+              ]
+            ],
+            "herrmann": [
+              [
+                "Bm",
+                "B",
+                "G#m7"
+              ],
+              [
+                "F#m",
+                "F#dim",
+                "F#mMaj7"
+              ],
+              [
+                "Bdim",
+                "G#dim",
+                "G#m"
+              ]
+            ],
+            "zimmer": [
+              [
+                "F#sus4",
+                "B/F#",
+                "G#m/F#"
+              ],
+              [
+                "B/F#",
+                "G#m/F#",
+                "G#/F#"
+              ],
+              [
+                "F#",
+                "F#sus4",
+                "Badd9/F#"
+              ]
+            ],
+            "giacchino": [
+              [
+                "Badd9",
+                "B",
+                "Eadd9"
+              ],
+              [
+                "B7",
+                "Eadd9",
+                "G#m7"
+              ],
+              [
+                "F#7",
+                "Badd9",
+                "G#m"
+              ]
+            ],
+            "elfman": [
+              [
+                "D#m",
+                "B",
+                "G#m"
+              ],
+              [
+                "G",
+                "Bdim",
+                "G#dim"
+              ],
+              [
+                "D#dim",
+                "B7",
+                "G#m7"
+              ]
+            ],
+            "silvestri": [
+              [
+                "B7",
+                "Emaj7",
+                "G#m"
+              ],
+              [
+                "E",
+                "F#7",
+                "Badd9"
+              ],
+              [
+                "Cdim",
+                "F#sus4",
+                "G#m7"
+              ]
+            ],
+            "horner": [
+              [
+                "B",
+                "G#m",
+                "E"
+              ],
+              [
+                "D#m",
+                "B",
+                "G#m"
+              ],
+              [
+                "F#",
+                "D#m",
+                "B"
+              ]
+            ],
+            "shore": [
+              [
+                "B",
+                "G#m",
+                "E"
+              ],
+              [
+                "D#m",
+                "B",
+                "G#m"
+              ],
+              [
+                "F#",
+                "D#m",
+                "B"
+              ]
+            ],
+            "morricone": [
+              [
+                "B/F#",
+                "G#m",
+                "G#m/B"
+              ],
+              [
+                "Bm/F#",
+                "B/F#",
+                "G#m"
+              ],
+              [
+                "E",
+                "E/B",
+                "G#m/B"
+              ]
+            ],
+            "newman": [
+              [
+                "Badd9/F#",
+                "B/F#",
+                "G#m7"
+              ],
+              [
+                "B/F#",
+                "Badd9/F#",
+                "Badd9"
+              ],
+              [
+                "Bmadd9/F#",
+                "F#sus4",
+                "Badd9/F#"
+              ]
+            ],
+            "goransson": [
+              [
+                "F#sus4",
+                "B",
+                "B"
+              ],
+              [
+                "F#",
+                "F#sus4",
+                "F#sus4"
+              ],
+              [
+                "G#dim",
+                "G#m",
+                "G#m"
+              ]
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "limitations": "Exploratory frozen patterns; not an independently curated artistic holdout. No wall-clock benchmark, listener data or Node/Max host verification."
+}
