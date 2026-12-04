@@ -127,6 +127,9 @@ async function checkSafeAreas(browser){
     const target=await tab.boundingBox();
     assert.ok(Math.min(target.width,target.height)>=48,'Workspace navigation keeps a 48px target');
    }
+   // Entering from the cover can leave the pointer over the primary action.
+   // Measure the resting color, not the intentional hover feedback.
+   await page.mouse.move(0,0);
    assert.equal(await page.locator('#simpleExplore').evaluate(el=>getComputedStyle(el).backgroundColor),'rgb(185, 221, 184)','Sage primary action');
    const color=(selector,property='color')=>page.locator(selector).first().evaluate((el,key)=>getComputedStyle(el)[key],property);
    assert.equal(await color('#simpleIntentTitle'),'rgb(241, 242, 236)','Intent title uses ivory');
