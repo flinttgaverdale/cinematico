@@ -190,7 +190,7 @@ details :is(ul,ol) { padding-inline-start: var(--space-5); }
 .mark path { fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; }
 .brand h1 { font-size: clamp(1.3125rem, 1.13rem + 1.3vw, 1.6875rem); font-weight: 420; line-height: 1.12; }
 .brand h1 b { font-weight: 715; }
-.brand small { color: var(--muted); text-transform: uppercase; letter-spacing: .14em; font-size: .625rem; font-weight: 650; display: block; margin-block-start: var(--space-1); }
+.brand small { color: var(--muted); text-transform: uppercase; letter-spacing: .10em; font-size: .625rem; line-height: 1.25; font-weight: 650; display: block; margin-block-start: var(--space-1); }
 .workspace-tabs { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--space-1); }
 .workspace-tabs button { background: transparent; color: var(--muted); border-color: transparent; display: flex; justify-content: center; align-items: center; gap: var(--space-2); padding-inline: var(--space-3); }
 .workspace-tabs button[aria-pressed="true"] { color: var(--sage); background: #b9ddb81a; border-color: #b9ddb84a; }
@@ -233,6 +233,7 @@ details :is(ul,ol) { padding-inline-start: var(--space-5); }
 /* Creating: intent and reference, then the musician's material */
 .create-grid, .simple-settings { display: grid; gap: var(--space-2); }
 .create-grid { row-gap: var(--space-2); }
+.simple-settings { container: settings / inline-size; }
 .create-grid > *, .simple-fields, .simple-intention, .simple-context { min-inline-size: 0; }
 .simple-intention { position: relative; container: intent / inline-size; }
 .simple-section-title { display: flex; align-items: center; padding-inline-end: 8.5rem; min-block-size: var(--tap); }
@@ -520,8 +521,12 @@ body:not([data-study="tools"]) [data-study-panel="tools"] { display: none; }
   .toast { inset-block-end: var(--space-5); }
 }
 @container navigation (max-width: 22.75rem) {
+  .workspace-tabs button { font-size: max(11px, .625rem); }
   .module-full { display: none; }
   .module-short { display: inline; }
+}
+@container settings (max-width: 13.75rem) {
+  .simple-reference-fields { grid-template-columns: minmax(0, 1fr); }
 }
 @container intent (max-width: 16.75rem) {
   .simple-intent-pills { grid-template-columns: repeat(2,minmax(0,1fr)); }
