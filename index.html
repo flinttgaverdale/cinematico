@@ -930,6 +930,7 @@ function simpleExplore(){
    (!clue.memory&&!clue.modal?'<p class="simple-direction">'+esc(q.arcSummary||q.gestureSummary||q.variantDescription||chosenDirection[q.direction]||"Explorar una alternativa")+'</p>':'')+
    (i===shortIdea?'<p>Prueba solo '+esc(q.chords[0])+' después de tu progresión.</p>'+audition('Escuchar primer paso',[...original,q.chords[0]]):'')+
    harmonicRhythmMarkup(i,q.chords.length,audition('Escuchar ritmo',q.chords))+
+   (q.gestureSummary&&q.arcSummary&&q.gestureSummary!==q.arcSummary?'<p>Gesto armónico: '+esc(q.gestureSummary)+'</p>':'')+
    continuationLinkFacts(p.chords,q)+
    (q.composerId?'<details><summary>Contexto musical</summary><p class="simple-source">'+esc(q.title)+'</p>'+(q.explanation?'<p>'+esc(q.explanation)+'</p>':'')+(q.evidence?'<p class="simple-source">Ejercicio original · <a href="'+esc(q.evidence.source)+'" target="_blank" rel="noopener noreferrer">'+esc(q.evidence.work)+'</a></p>':'')+'</details>':'')+
    (q.phrase?'<details><summary>Desarrollo de la frase</summary><p><strong>Presentación:</strong> '+esc(q.phrase.presentation)+'</p><p><strong>Desarrollo:</strong> '+esc(q.phrase.development)+'</p><p><strong>Culminación:</strong> '+esc(q.phrase.culmination)+'</p><p><strong>Resolución:</strong> '+esc(q.phrase.resolution)+'</p><p>'+esc(q.phrase.scope)+'</p></details>':'')+

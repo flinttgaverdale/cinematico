@@ -2,12 +2,13 @@ plugins {
     id 'com.android.application'
 }
 def webRoot = rootProject.projectDir.parentFile
+def studioAssets = layout.buildDirectory.dir('generated/studio-assets')
 
 def bundleStudio = tasks.register('bundleStudio', Sync) {
     from(webRoot) {
         include 'index.html', 'engine.js', 'studio.css', 'manifest.json', 'icon-192.png', 'icon-512.png', 'assets/fonts/**'
     }
-    into layout.buildDirectory.dir('generated/studio-assets')
+    into studioAssets
 }
 
 android {
@@ -20,12 +21,16 @@ android {
         versionCode providers.gradleProperty('cinematicoVersionCode').map { it.toInteger() }.getOrElse(11)
         versionName providers.gradleProperty('cinematicoVersionName').getOrElse('0.2.0')
     }
-    sourceSets.main.assets.srcDir bundleStudio
+    sourceSets.main.assets.srcDir studioAssets
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_17
         targetCompatibility JavaVersion.VERSION_17
     }
 }
+tasks.named('preBuild').configure {
+    dependsOn bundleStudio
+}
+
 dependencies {
     implementation 'androidx.webkit:webkit:1.12.1'
 }
