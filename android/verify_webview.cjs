@@ -34,7 +34,8 @@ async function main() {
  const endpoint = `http://127.0.0.1:${port}`;
  let browser;
  try {
-  browser = await chromium.connectOverCDP(endpoint);
+  // WebView has no browser-level download/context management. Keep its defaults.
+  browser = await chromium.connectOverCDP(endpoint, {noDefaults:true});
   const page = await waitFor(() => browser.contexts().flatMap(context => context.pages()).find(item => item.url() === studioUrl), 'Local WebView page did not load');
   await page.locator('#welcomeEnter').click();
   await page.locator('#simpleChords').fill('Dm G Dm G');
