@@ -66,7 +66,7 @@ const base=process.env.CINEMATICO_TEST_URL||'http://127.0.0.1:4173/';
    await page.locator('#simpleReference').selectOption('williams');
    await page.locator('#simpleExplore').click();
    assert.match(await page.locator('.simple-path').first().textContent(),/Continuidad/);
-   await page.locator('#simpleNuances > summary').click();
+   if(!await page.locator('#simpleMood').isVisible())await page.locator('#simpleNuances > summary').click();
    await page.locator('#simpleMood').selectOption('suspense');
    await page.locator('#workspaceAdvanced').click();
    await page.locator('[data-study-open="chords"]').click();
