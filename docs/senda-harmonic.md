@@ -13,6 +13,10 @@ SendaHarmonic es el nombre provisional de la interfaz hasta completar la comprob
 | Mis acordes y Herramientas combinaban niveles de detalle con estilos de ficha distintos. | Las notas comunes, el cifrado y los diagramas de datos tienen prioridad. Los trazos de la portada de Herramientas se alimentan de las voces y destinos calculados. Los detalles permanecen disponibles bajo sus desplegables. |
 | La producción web usa GitHub Pages y una caché de shell versionada. Android empaqueta los assets en un WebView que consume `WindowInsets`. | La revisión conserva la ruta de instalación PWA, las claves de almacenamiento, el origen local de Android y el protocolo de actualización. |
 
+## Portada
+
+La portada toma la composición de marca de la maqueta y se abre al cargar la web, la PWA o el APK. «Entrar al estudio» abre las cinco áreas con el último espacio de trabajo guardado. La portada se precarga en el mismo shell offline y conserva los identificadores de instalación.
+
 ## Sistema visual
 
 - **Superficies.** `--bg` `#151D18`, `--bg-raised` `#202820`, `--surface` `#29332B`, `--txt` `#F1F2EC`, `--muted` `#B5BDB3`, `--sage` `#B9DDB8`. El acabado combina transparencia y degradados estáticos. Las superficies se pueden dibujar sin filtros de desenfoque ni fuentes remotas.

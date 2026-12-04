@@ -55,6 +55,7 @@ async function checkPlans(page){
     await page.reload();
    }
    if(fontScale!==1)await page.evaluate(value=>document.documentElement.style.fontSize=value*100+'%',fontScale);
+   await page.locator('#welcomeEnter').click();
    await page.evaluate(()=>{
     const play=playPianoTone,fade=fadePianoMaster;
     window.rhythmAudio=[];

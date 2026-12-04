@@ -185,6 +185,34 @@ details :is(ul,ol) { padding-inline-start: var(--space-5); }
 .section-lead, .tech-caption, .reference-style-note, .note { margin-block-start: var(--space-2); }
 .insight { padding: var(--space-2) 0; color: var(--muted); font-size: .875rem; }
 
+/* Welcome uses the same palette and enters the existing studio. */
+.welcome-cover {
+  display: grid;
+  place-items: center;
+  min-block-size: 100dvh;
+  padding: calc(var(--space-6) + env(safe-area-inset-top, 0px)) calc(var(--gutter) + env(safe-area-inset-right, 0px))
+           calc(var(--space-6) + env(safe-area-inset-bottom, 0px)) calc(var(--gutter) + env(safe-area-inset-left, 0px));
+  background: radial-gradient(ellipse 20rem 13rem at 65% 32%, #779e6740, transparent),
+              radial-gradient(ellipse 28rem 16rem at 0% 64%, #a28f5124, transparent);
+  text-align: center;
+}
+.welcome-content { inline-size: min(100%, 30rem); }
+.welcome-content .welcome-mark { display: block; inline-size: clamp(5.5rem, 17vw, 8.5rem); block-size: auto; margin: 0 auto var(--space-3); }
+.welcome-content .welcome-mark path { stroke-width: 1.65; }
+.welcome-content h1 { font-size: clamp(1.375rem, 8vw, 3.125rem); font-weight: 420; line-height: 1.18; letter-spacing: -.042em; }
+.welcome-content h1 b { font-weight: 715; }
+.welcome-subtitle { margin-block-start: var(--space-1); text-transform: uppercase; letter-spacing: .16em; font-size: .75rem; color: var(--muted); }
+.welcome-line { margin-block: var(--space-6); color: var(--muted); font: italic 500 clamp(1rem, 3vw, 1.25rem)/1.45 var(--title-font); }
+.welcome-line::before { content: ""; display: block; inline-size: 5.5rem; border-block-start: 1px solid var(--edge); margin: 0 auto var(--space-6); }
+#welcomeEnter { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-3); padding-inline: var(--space-5); }
+.welcome-palette { display: flex; justify-content: center; gap: var(--space-2); margin-block-start: var(--space-7); }
+.welcome-palette span { inline-size: 1.75rem; aspect-ratio: 1; background: linear-gradient(145deg, #f8f6df31, transparent 70%), var(--palette-base, #27382b); border: 1px solid var(--line); border-radius: var(--radius-sm); }
+.welcome-palette span:nth-child(2) { --palette-base: #46664f; }
+.welcome-palette span:nth-child(3) { --palette-base: #7e6648; }
+.welcome-palette span:nth-child(4) { --palette-base: #625068; }
+.welcome-palette span:nth-child(5) { --palette-base: #426073; }
+#createHeading:focus { outline: none; }
+
 /* Brand and navigation */
 .top { display: flex; align-items: center; justify-content: space-between; gap: var(--space-5); margin-block-end: var(--space-6); }
 .brand { display: flex; align-items: center; gap: 12px; min-inline-size: 0; min-block-size: 3rem; }
@@ -563,6 +591,9 @@ span.tool-preview { display: flex; flex-wrap: wrap; align-items: center; gap: va
   .workspace-tabs button { font-size: max(11px, .6rem); }
   .module-full { display: none; }
   .module-short { display: inline; }
+}
+@container navigation (max-width: 13rem) {
+  .workspace-tabs button { font-size: max(11px, .55rem); }
 }
 @container settings (max-width: 13.75rem) {
   .simple-reference-fields { grid-template-columns: minmax(0, 1fr); }

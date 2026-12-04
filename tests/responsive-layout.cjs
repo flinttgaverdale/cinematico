@@ -69,6 +69,11 @@ async function checkSafeAreas(browser){
     document.documentElement.style.fontSize=(scale*100)+'%';
    },fontScale);
    await page.evaluate(()=>document.fonts.ready);
+   assert.ok(await page.locator('#welcomeEnter').isVisible());
+   assert.ok((await page.locator('#welcomeEnter').boundingBox()).height>=48);
+   await overflow(page,'Welcome '+width);
+   await capture(page,`${width}x${height}-text${fontScale}-portada`);
+   await page.locator('#welcomeEnter').click();
    const gutter=await page.locator('.shell').evaluate(el=>parseFloat(getComputedStyle(el).paddingLeft));
    const expectedGutter=Math.max(16,Math.min(width*.0465,24));
    assert.ok(Math.abs(gutter-expectedGutter)<=1,'Fluid outer gutter: '+width+' => '+gutter);

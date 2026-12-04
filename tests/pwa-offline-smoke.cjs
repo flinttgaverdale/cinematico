@@ -10,6 +10,7 @@ const BASE=process.env.CINEMATICO_TEST_URL||'http://127.0.0.1:4173/';
   const failures=[];
   page.on('pageerror',e=>failures.push(e.message));
   await page.goto(BASE,{waitUntil:'domcontentloaded'});
+  await page.locator('#welcomeEnter').click();
   assert.equal(await page.locator('#simpleChords').isVisible(),true,'App must start online');
   const info=await page.evaluate(async()=>{
    if(!('serviceWorker' in navigator))return {supported:false};
@@ -21,10 +22,12 @@ const BASE=process.env.CINEMATICO_TEST_URL||'http://127.0.0.1:4173/';
   await page.waitForFunction(()=>navigator.serviceWorker.controller!==null,{timeout:10000});
   await ctx.setOffline(true);
   await page.reload({waitUntil:'domcontentloaded'});
+  assert.ok(await page.locator('#welcomeCover').isVisible(),'The welcome screen is available offline');
+  await page.locator('#welcomeEnter').click();
   assert.ok(await page.locator('#simpleChords').isVisible(),'Offline install must render Create');
   const typography=await page.evaluate(async()=>{
    const loaded=await Promise.all([
-    document.fonts.load('650 24px Manrope','Cinemático'),
+    document.fonts.load('650 24px Manrope','SendaHarmonic'),
     document.fonts.load('600 16px Inter','Am F C G'),
     document.fonts.load('400 12px "IBM Plex Mono"','semitonos'),
    ]);
@@ -51,6 +54,7 @@ const BASE=process.env.CINEMATICO_TEST_URL||'http://127.0.0.1:4173/';
   await page.waitForFunction(()=>document.querySelector('#status').textContent.includes('Comprueba la conexión'));
   assert.ok(await page.locator('#update').isEnabled(),'A network failure should allow a retry');
   await page.getByRole('link',{name:'Abrir el estudio'}).click();
+  await page.locator('#welcomeEnter').click();
   assert.ok(await page.locator('#workspaceExplore').isVisible(),'The update screen can return to the cached studio');
   assert.deepEqual(failures,[],'No errors during offline navigation');
   await ctx.close();

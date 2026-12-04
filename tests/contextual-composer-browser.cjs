@@ -10,6 +10,7 @@ const base=process.env.CINEMATICO_TEST_URL||'http://127.0.0.1:4173/';
    const errors=[];
    page.on('pageerror',error=>errors.push(error.message));
    await page.goto(base,{waitUntil:'domcontentloaded'});
+   await page.locator('#welcomeEnter').click();
    await page.locator('#simpleChords').fill('Am F C G');
    await page.locator('#simpleExplore').click();
    assert.equal(await page.locator('.simple-path').count(),3);

@@ -108,6 +108,7 @@ async function main() {
     for (const offline of [false, true]) {
       await context.setOffline(offline);
       await page.reload({ waitUntil: 'domcontentloaded' });
+      await page.locator('#welcomeEnter').click();
       assert.equal(await page.locator('meta[name="test-version"]').count(), 0);
       assert.equal(await page.evaluate(() => window.testEngineVersion), undefined);
       await page.locator('#simpleChords').fill('Am F C G');
@@ -132,6 +133,7 @@ async function main() {
     assert.equal(await updated.evaluate(() => window.testEngineVersion), 'next-1');
 
     await context.setOffline(false);
+    await updated.locator('#welcomeEnter').click();
     await updated.locator('#simpleChords').fill('Am F C G');
     update = 2;
     broken = true;
@@ -157,6 +159,7 @@ async function main() {
     await other.waitForURL(url);
     assert.equal(await other.locator('meta[name="test-version"]').getAttribute('content'), 'next-2');
     assert.equal(await other.evaluate(() => window.testEngineVersion), 'next-2');
+    await other.locator('#welcomeEnter').click();
     assert.ok((await other.locator('footer').innerText()).includes(release),'The running shell shows its declared version');
     assert.equal(await updated.locator('#simpleChords').inputValue(), 'Am F C G', 'Another tab retains its progression');
     await other.reload({waitUntil:'domcontentloaded'});
