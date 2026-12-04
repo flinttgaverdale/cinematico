@@ -72,6 +72,9 @@ async function checkSafeAreas(browser){
    assert.ok(await page.locator('#welcomeEnter').isVisible());
    assert.ok((await page.locator('#welcomeEnter').boundingBox()).height>=48);
    await overflow(page,'Welcome '+width);
+   assert.equal(await page.locator('meta[name="cinematico-design"]').getAttribute('content'),'senda.2');
+   assert.equal(await page.locator('#studioShell').isVisible(),false,'Cover is the real entry page');
+   assert.equal(await page.locator('.welcome-palette span').count(),5);
    await capture(page,`${width}x${height}-text${fontScale}-portada`);
    await page.locator('#welcomeEnter').click();
    const gutter=await page.locator('.shell').evaluate(el=>parseFloat(getComputedStyle(el).paddingLeft));
