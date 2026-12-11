@@ -3111,6 +3111,16 @@ function modalPedalReturn(chords){
   contextualKind:"modalReturn",grounding:{tonic,mode,character,characteristicChord:characteristicChord.label}
  };
 }
+function beforeDominantSpan(chords,end){
+ const dominant=chords[end];
+ let index=end-1;
+ while(index>=0){
+  const chord=chords[index];
+  if(chord.root!==dominant.root||chord.bass!==dominant.bass||!["7","9"].includes(chord.type))break;
+  index--;
+ }
+ return chords[index];
+}
 function directTonalReturn(chords){
  const last=chords.at(-1);
  if(chords.length<3||!["7","9"].includes(last.type))return null;
@@ -3126,10 +3136,13 @@ function directTonalReturn(chords){
  // preparation and same arrival is already playable from the user's material.
  const priorAnswer=center.cadences.findLast(event=>["V–I/i","V–vi","V–VI"].includes(event.kind));
  if(priorAnswer&&priorAnswer.kind!=="V–I/i")return null;
- const sameWritten=(a,b)=>a.root===b.root&&a.type===b.type&&a.bass===b.bass;
+ // A seventh/ninth change over the same written bass can prolong the
+ // dominant. Compare the preparation before the span without editing it.
+ const preparation=beforeDominantSpan(chords,chords.length-1);
+ const sameWritten=(a,b)=>a&&b&&a.root===b.root&&a.type===b.type&&a.bass===b.bass;
  const preparesAgain=center.cadences.some(({kind,index})=>kind==="V–I/i"&&index>=2&&
   sameWritten(chords[index],anchor)&&["7","9"].includes(chords[index-1].type)&&
-  chords[index-1].bass===last.bass&&sameWritten(chords[index-2],chords.at(-2)));
+  chords[index-1].bass===last.bass&&sameWritten(beforeDominantSpan(chords,index-1),preparation));
  if(preparesAgain)return null;
  return {
   chords:[anchor.label],title:"Prueba una llegada directa",

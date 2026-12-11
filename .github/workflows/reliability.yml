@@ -43,6 +43,7 @@ jobs:
           node tests/composer-continuations-context.cjs
           node tests/context-anchored-returns.cjs
           node tests/independent-continuation-regression.cjs
+          node tests/extended-dominant-returns.cjs
           node tests/composer-continuity-regression.cjs
           node tests/composer-context-simulations.cjs --json
           node tests/composer-voicing-research.cjs
