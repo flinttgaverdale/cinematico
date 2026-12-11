@@ -193,3 +193,28 @@ CINEMATICO_PILOT_PAIRS=comparativa.json node research/listening-pilot/render.cjs
 ```
 
 El último comando requiere servir la aplicación de prueba y usa su piano, con disposición constante, el mismo ajuste de ganancia en A y B y duración total igualada. Genera cinco pares experimentales y un control con grabaciones idénticas. La vista del participante mezcla los pares y contrabalancea A y B. Las respuestas se guardan en local. El registro del coordinador identifica el par y su condición. Esta preparación y el análisis de MIDI son pruebas de realización, con escucha humana pendiente. La próxima comprobación prioritaria es comparar en un instrumento el pulso original y el alternativo, repetir la comparación con una melodía del músico y registrar por separado si la alternativa fue útil para retomar la composición.
+
+
+## 11 de diciembre de 2026 · Detección frente a selección del ritmo
+
+Se incorpora [la auditoría de selección temporal](../audit/rhythm-selection-trace.cjs), sin alterar el motor ni las prioridades del laboratorio. Distingue la detección de una redistribución exacta, su posición entre las propuestas, el aplazamiento por otra intervención temporal, el consejo genérico y la ausencia de propuesta rítmica.
+
+| Estado | Materiales del último banco |
+| --- | ---: |
+| Redistribución exacta en primera posición | 5 |
+| Redistribución exacta en posición secundaria | 0 |
+| Redistribución detectada pero no seleccionada | 0 |
+| Consejo rítmico genérico, sin redistribución exacta | 8 |
+| Sin intervención rítmica | 19 |
+
+Los 32 materiales se mantienen intactos. Se añaden seis controles diagnósticos (no materiales originales de corpus): una llegada repetida con Calma y con Alegría, una célula ya variada, otra sin subdivisión anotada, otra en la unidad mínima y una intención explícita de Contraste. En `C G7 C G7 C` con pulsos `2–2–2–2–2` y rejilla de medio pulso, Calma prioriza un reposo y deja la redistribución detectada sin seleccionar; Alegría selecciona el cambio temporal. Es una diferencia de hipótesis del selector, no una ley afectiva. Los tres controles de datos temporales insuficientes o ya modificados dejan solo un consejo genérico: conviene no sugerir un cambio preciso ni ignorar el gesto original.
+
+Se ejecutaron los módulos JavaScript reales de la rama y el núcleo de la auditoría en las doce transposiciones de 38 casos (456 comparaciones), con conservación de entrada, número de eventos, duración y desplazamiento de un único ataque en las variantes exactas. Se ejecutó también el autotest del analizador CSV del piloto WAV (nueve controles sintéticos). No se ha ejecutado el CLI Node ni una nueva CI en esta sesión. El corpus permanece en 80/500; las preferencias humanas siguen sin medirse.
+
+```bash
+node audit/rhythm-selection-trace.cjs > seleccion-ritmica.json
+node research/listening-pilot/analyse.cjs --self-test
+node research/listening-pilot/analyse.cjs clave-coordinacion.json respuestas*.csv > resumen.json
+```
+
+**Decisión de producto:** conservar el control en manos del músico. No incorporar una encuesta permanente a Crear. Una variante temporal, de aprobarse, debe aprovechar el bloque existente «Prueba otra forma de tocarlo», preservar el original, indicar qué se cambia en una frase y no aparecer como modificación exacta si faltan duraciones o rejilla. La decisión de promover la variante o el reposo requiere comparar utilidad en el instrumento, no solo preferencia por el audio. El siguiente ensayo con melodías propias debe separar intención declarada, continuidad efectiva y conservación percibida de la identidad. No se modifican la PWA, APK, AMXD ni los perfiles.
