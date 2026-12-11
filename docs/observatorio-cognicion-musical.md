@@ -77,3 +77,80 @@ La regresión valida **312** entradas transpuestas, con **156** retornos y **156
 Validación técnica local. Node `22.23.5` y Chromium completaron las **43 comprobaciones** del flujo de fiabilidad, incluidas las 15 configuraciones responsive, render de piano a 44,1 y 48 kHz, arranque sin conexión y actualización de PWA. La caché del candidato es `cinematico-studio-v101`. El compilador determinista de Max vuelve a empaquetar el mismo motor y valida el contenido del AMXD y de sus ZIP. Los perfiles y la selección por omisión de Max conservan sus salidas. Las pruebas de Max son estructurales y simuladas. El acceso a un teléfono físico y a Ableton Live sigue pendiente.
 
 Siguiente estudio propuesto. Usar el [protocolo ciego existente](../research/listening-pilot/README.md) con músicos que puedan tocar las ideas. Comparar tres acciones sobre el mismo contexto, prolongar o pausar, recuperar un acorde y seguir una ruta larga. Contrabalancear el orden, mantener timbre, pulso y material inicial, y añadir una segunda ronda con una melodía real aportada por el músico. Registrar por separado coherencia, novedad, facilidad de ejecución y cuál permite seguir componiendo. Someter a esa prueba también los casos en que diferenciar contornos altera un pedal o un cromatismo interno. No se realizó escucha humana en este ciclo. El proyecto necesita ese resultado antes de alterar pesos estilísticos o de introducir un modelo general de memoria y segmentación.
+
+## 11 de diciembre de 2026 · Validación independiente y criterio compositivo
+
+La referencia publicada sigue en `80c145af5ff3cc326960189a13c522ac5df7ac53`. El candidato que se puso a prueba es `dfef4ff473a9c84053125fa1a161b0a51a17f1da`. La consulta de GitHub al iniciar el ciclo confirmó que la PR #43 seguía en borrador y que `main` carecía de revisiones posteriores. Los trabajos de las PR #35 y #37 aportaron el banco y los prototipos de memoria y economía. La búsqueda modal de la #36 queda como investigación. La #39 y su consolidación en la #41 establecen la separación entre hechos de contexto y selección de rutas.
+
+### Fase 1 · Qué falló y qué se corrigió
+
+| Caso de nueva autoría | Hallazgo en #43 | Corrección y límite |
+| --- | --- | --- |
+| `G7 C/G F/G G7 C/G F/G` | Promueve `G7` como apoyo mixolidio. `G7→C/G` también presenta una llegada local hacia Do, incluso con Sol en el bajo. | Deja de promover el retorno modal cuando otro centro candidato recibe una llegada desde una dominante de séptima o novena, o llegadas triádicas repetidas. Una relación triádica aislada se trata con menor fuerza. Se conservan las lecturas posibles en el análisis experimental. |
+| `Gmaj7 Am7 D7 Gmaj7 Am7 D9` | Recomienda volver a `Gmaj7` después de la misma preparación y núcleo dominante que el músico ya oyó. | Se omite la promoción del retorno al mismo acorde cuando ya se escribió la preparación equivalente y se conserva el bajo de dominante. Cambiar séptima por novena no crea por sí solo una nueva preparación. No se descarta la repetición como decisión compositiva. |
+| `Db Ebm Ab7 Bbm Cb Ab7` | Con intención de llegada, antepone `Db` aunque `Ab7` ya tuvo una salida hacia `Bbm`. | Si la última respuesta funcional observada fue V–vi o V–VI, se mantiene abierta la elección del destino. La cadencia engañosa es una posibilidad escrita. Su efecto perceptivo requiere contexto temporal y ejecución. |
+
+Antes de la corrección se observaron siete promociones contrarias a los criterios registrados, 84 fallos al transponer los siete casos. Después pasan los 576 casos derivados y las 312 regresiones anteriores. Se conservaron los seis retornos breves fundamentados del banco nuevo. Los controles incluyen bajos alternados, intercambio mayor y menor deliberado, dominantes suspendidas, una sola sonoridad, paralelismos cromáticos y una intención explícita de contraste. El alcance es la promoción del retorno breve en Crear. Las rutas históricas siguen disponibles cuando este se abstiene. La abstención global pertenece al experimento de selección.
+
+### Fases 2–3 · Identidad y recursos de desarrollo
+
+El [laboratorio](../audit/compositional-criteria.cjs) reutiliza la memoria de la PR #37. Distingue la sonoridad exacta con su bajo, notas comunes, recurrencias literales de una célula, posibles pedales y vocabulario de la idea. Conserva hipótesis tonales y modales, además de la lectura de los tres últimos eventos cuando el material es suficientemente largo. Esa ventana aporta una lectura reciente para comparar. Carece de autoridad para establecer un cambio de centro. Los pulsos solo aparecen como hechos si están anotados explícitamente en un caso. Alturas comunes en dos cifrados permiten ensayar un enlace sin presumir que una voz real las mantuvo.
+
+| Qué hacer con la información | Ejemplo | Decisión del laboratorio |
+| --- | --- | --- |
+| Conservar el material | `Bbadd9/F` repetido | Probar sostener esa disposición, con su bajo Fa, antes de añadir otro acorde. |
+| Transformar un rasgo | `Fm7 Abmaj7 Fm7/C` | Recuperar el bajo Fa de una disposición previa. Se mantiene la armonía superior. |
+| Introducir contraste | `Bmaj9 C#/B Bmaj7 C#/B D#m/B C#/B` | Ensayar cambiar la tercera de `C#/B`, manteniendo el bajo Si, porque el músico pidió contraste. Se excluye ese recurso si cambia la tercera escrita en el bajo. |
+| Mantener la escucha abierta | `Bm7 Gmaj7 Aadd9` | Abstenerse de una intervención priorizada con este vocabulario y la información disponible. |
+
+`C Dm7 G7 C Dm7 G7` y `Cm Abmaj7 C/E Fm Cm G7` terminan en `G7`. Bajo la misma intención de llegada, el primer contexto permite cambiar el pulso del gesto repetido y el segundo deja abierta la elección de tercera y destino. El motor experimental se abstiene en el segundo. La comparación separa el último acorde de la memoria del discurso.
+
+Se compararon continuidad, recuperación, prolongación, inversión, variación por una altura, cambio de color, alteración del pulso y silencio. Un retorno añade un evento. Una inversión o un cambio de tercera se ensayan como sustitución declarada del último evento. Sostener y descansar son acciones con cero acordes añadidos. Las propuestas de desplazamiento de región, resolución parcial y movimiento de voces internas independiente quedan como líneas de investigación. Requieren evidencia que distinga las intenciones y una realización capaz de conservar la melodía y la articulación aportadas.
+
+### Fases 4–5 · Discurso, expectativa y emoción
+
+- **Interpretación musicológica.** Schönberg y Caplin relacionan la presentación, la repetición y la continuación con el desarrollo de una idea. Las descripciones de período y frase en Open Music Theory muestran que el análisis necesita melodía, ritmo y cadencia. El capítulo de forma popular muestra que una transición o un contraste desempeñan papeles distintos en diferentes esquemas. El laboratorio registra recurrencia y llegada armónica como indicios, sin deducir una forma ni una culminación. Se leyeron los capítulos disponibles. Los dos libros quedan como bibliografía para consulta primaria. [Schönberg](https://www.faber.co.uk/product/9780571196589-fundamentals-of-musical-composition/) · [Caplin](https://global.oup.com/academic/product/classical-form-9780195104806) · [Funciones temáticas](https://github.com/OpenMusicTheory/OpenMusicTheory.github.io/blob/a907aa015f7ec54b925ddb070d2d36aecd0dc705/themeFunctions.md) · [Forma popular](https://github.com/OpenMusicTheory/OpenMusicTheory.github.io/blob/a907aa015f7ec54b925ddb070d2d36aecd0dc705/popRockForm-functions.md)
+- **Evidencia científica y teoría de la escucha.** Lerdahl y Jackendoff ofrecen una distinción entre agrupación, métrica y jerarquía que ayuda a separar observaciones. Meyer y Huron ofrecen marcos de expectativa y Margulis sitúa la repetición como fenómeno de escucha. Cheung et al. estudian interacción de sorpresa e incertidumbre en placer, y los trabajos de 2025 que el Observatorio ya reseñó analizan estabilidad y efectos de contexto. Estas publicaciones orientan un ensayo de interpretación. La elección creativa de un músico y su respuesta afectiva necesitan sus propias medidas. Los textos primarios externos consultados por URL volvieron a quedar limitados por el proxy. [Lerdahl y Jackendoff](https://mitpress.mit.edu/9780262621076/a-generative-theory-of-tonal-music/) · [Cheung et al.](https://doi.org/10.1016/j.cub.2019.09.067) · [Carraturo et al.](https://pubmed.ncbi.nlm.nih.gov/39721138/) · [Fuentes previas](emotion-harmony-study-2026-11-08.md)
+- **Decisión de producto.** Se reformularon las justificaciones de Misterio, Tristeza e Inquietud para describir qué se puede probar y escuchar. Las recetas y sus salidas se conservaron. En separado, el selector experimental condiciona la intervención a un gesto elegido y a hechos verificables. El selector puede abstenerse y queda fuera de la aplicación. La utilidad para desbloquearse y la calidad estética siguen pendientes de evaluación con músicos.
+
+### Fases 6–7 · Selección y corpus acumulativo
+
+El selector requiere evidencia de la entrada, compatibilidad con el gesto, una disposición pianística posible si se propone otro cifrado y una intervención distinta de las ya seleccionadas. La selección usa prioridades por tipo de tarea, sin sumar una nota artística. Cada registro explica lo que conserva, cambia, espera, abre o deja incierto. Conservación de bajo, cambios añadidos, clases de altura nuevas y movimiento de clases de altura se registran por separado. La prueba de una disposición a cuatro voces no acredita facilidad de ejecución en guitarra ni un efecto expresivo.
+
+El [banco nuevo](../research/compositional-criteria-corpus.json) incorpora 48 materiales de autoría propia, seis por familia. Hay 16 casos de desarrollo y 32 reservados para contraste dentro del ciclo. El control de coincidencias coteja 870 firmas válidas extraídas de los JSON históricos, incluidas progresiones registradas en resultados previos. Normaliza la transposición y distingue cualidad y bajo. La reserva fue escrita para este ciclo por el mismo evaluador. Su independencia es respecto a los casos de desarrollo y a los corpus anteriores. Se necesita un segundo anotador para una evaluación externa.
+
+| Familia | Nuevos | Meta acumulativa |
+| --- | ---: | ---: |
+| Tonal | 6 | 80 |
+| Modal | 6 | 80 |
+| Cromática | 6 | 70 |
+| Cinematográfica | 6 | 70 |
+| Ambigüedad | 6 | 50 |
+| Economía | 6 | 50 |
+| No funcional | 6 | 50 |
+| Difícil | 6 | 50 |
+
+El selector ofrece cero opciones en **14** materiales, una en **30** y dos en **4**. Su primera elección coincide con la hipótesis anotada en **12/16** de desarrollo y **30/32** de reserva. Hay seis discrepancias para escuchar. Por ejemplo, ante `A9 D/A G/A A9 D/A G/A` propone variar el pulso de la célula mientras la anotación prefería sostener `G/A`. En `Am Em Abm E` se abstiene de cambiar la tercera porque `Em` ya forma parte del material, aunque una transformación diferente podría aportar contraste. Son desacuerdos de elección musical. No se trataron como errores del analizador ni se ajustó el selector para ocultarlos.
+
+### Fase 8 · Arquitectura de los once perfiles
+
+Se contrastaron ocho materiales de reserva en los once perfiles. Los **88 conjuntos** reproducen las rutas anteriores, con sus evidencias de apertura, recurrencia, bajo, transformación y llegada. La comparación estudia la coherencia del modelo en ejercicios originales. Las referencias de cine proceden del expediente previo. [Once perfiles](../research/composer-study-11-profiles-2026-11-08.md) · [Reducciones y observaciones](../research/score-microanalysis-phase1-2026-11-08.json)
+
+| Grupo de problemas | Contraste para la próxima escucha | Evidencia actual |
+| --- | --- | --- |
+| Williams, Silvestri y Giacchino | Diferenciar una llegada preparada, el impulso de un motivo y la vuelta a su material bajo otro color. | Los expedientes incluyen ejemplos de *Star Wars* y *Back to the Future*, y material documentado de *Up* y *Ratatouille*. El cifrado de ensayo solo registra enlaces y gestos de armonía. |
+| Horner, Shore y Elfman | Comparar continuidad de una altura o tema reconocible con el efecto de reelaborar el modo y el registro. | Análisis de cues de *A Beautiful Mind*, escritura temática en *The Lord of the Rings* y testimonios sobre *Edward Scissorhands*. Falta cotejar repertorio independiente para atribuir un perfil de transformación con confianza. |
+| Zimmer, Göransson y Newman | Igualar el piano para comparar añadir acordes, cambiar el pulso o dejar resonar y descansar. | *Interstellar*, *Oppenheimer* y *Saving Mr. Banks* ilustran procesos documentados. Un cifrado repetido por sí solo tampoco identifica ritmo, interpretación o estilo. |
+| Herrmann y Morricone | Comparar una voz cromática interior, un pedal y un enlace de bajo independiente sobre un material mínimo. | El análisis de *Vertigo* y la documentación sobre *The Mission* y *Once Upon a Time in the West* ofrecen casos de partida. La prueba de motores no verifica que el procedimiento sea distintivo de un autor. |
+
+Queda pendiente conseguir acceso legal a más de una obra con fragmentos analizables para cada perfil. Los casos con entrevistas y los fragmentos publicados tienen distinto peso. Este ciclo no modifica las ponderaciones de los perfiles.
+
+### Reproducción y siguiente decisión
+
+```bash
+node tests/independent-continuation-regression.cjs
+node audit/evaluate-compositional-criteria.cjs > comparativa.json
+node audit/exportar-comparaciones-midi.cjs comparativa.json MIDI --criterio
+```
+
+El comparador conserva los resultados publicados, los de #43 antes de la revisión, el candidato corregido y las alternativas experimentales por caso. Los seis pares MIDI cubren prolongación, inversión, transformación, pausa, ritmo y un control idéntico. La parte inicial de cada par comparte alturas, bajo, tempo y duraciones. La duración total está emparejada. Quedan pendientes la escucha con músicos, comparación con sus propias melodías y aceptación en equipos físicos. Antes de activar la abstención global se debe medir si una ruta experimentada ayuda más que la salida actual, y si quedar sin sugerencia ayuda en entradas ambiguas. La prioridad siguiente es ese contraste ciego sobre un lote adicional de casos aportados por músicos y anotados independientemente.
