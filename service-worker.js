@@ -1,6 +1,6 @@
 // Service Worker — SendaHarmonic
 // Cada publicación del shell debe incrementar CACHE y el registro en index.html.
-const CACHE = "cinematico-studio-v101";
+const CACHE = "cinematico-studio-v102";
 const ASSETS = [
   "./", "./index.html", "./actualizar.html", "./engine.js", "./studio.css", "./manifest.json",
   "./icon-192.png", "./icon-512.png",
