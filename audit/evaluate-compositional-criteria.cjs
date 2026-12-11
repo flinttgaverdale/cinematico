@@ -1,11 +1,11 @@
 'use strict';
 
 const assert = require('node:assert/strict');
-const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
 const {execFileSync} = require('node:child_process');
 const {recommend} = require('./compositional-criteria.cjs');
+const {signature,existingSignatures} = require('./corpus-signatures.cjs');
 const corpus = require('../research/compositional-criteria-corpus.json');
 require('../engine.js');
 const E = globalThis.CinematicoEngine;
@@ -29,20 +29,7 @@ function parse(engine, input) {
  return p.chords;
 }
 
-const signature = chords => chords.map(c => [E.spell(c.root-chords[0].root),c.type,E.spell(c.bass-chords[0].root)].join(':')).join('|');
-const previousSignatures = new Set();
-function register(value) {
- if (typeof value === 'string' && /^(?:[A-G][^ ]* ?){2,8}$/.test(value) && value.includes(' ')) {
-  const parsed = E.parseUserProgression(value);
-  if (!parsed.errors.length) previousSignatures.add(signature(parsed.chords));
- } else if (value && typeof value === 'object') {
-  if (Array.isArray(value) && value.every(v => typeof v === 'string')) register(value.join(' '));
-  Object.values(value).forEach(register);
- }
-}
-const research = path.join(root,'research');
-const sources = fs.readdirSync(research).filter(file => file.endsWith('.json') && file !== 'compositional-criteria-corpus.json');
-for (const file of sources) register(JSON.parse(fs.readFileSync(path.join(research,file),'utf8')));
+const previousSignatures = existingSignatures(E,['compositional-criteria-corpus.json','local-memory-corpus-2026-12-11.json']);
 const known = new Set(previousSignatures);
 const variants = (engine, input, intent, enabled) => engine.composerContinuations(parse(engine,input),intent,'',{allowShortContinuation:enabled});
 const simplified = paths => paths.map(({title,chords,contextualKind,direction}) => ({title,chords,contextualKind:contextualKind||null,direction:direction||null}));
@@ -51,7 +38,7 @@ const bySplit = {};
 const rows = [];
 for (const example of corpus) {
  const source = parse(E,example.input);
- const sig = signature(source);
+ const sig = signature(E,source);
  assert.ok(!known.has(sig),`Duplicate or pure transposition of a known source: ${example.id}`);
  known.add(sig);
  const output = recommend(E,source,example.intent,{pulses:example.pulses});

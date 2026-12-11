@@ -154,3 +154,42 @@ node audit/exportar-comparaciones-midi.cjs comparativa.json MIDI --criterio
 ```
 
 El comparador conserva los resultados publicados, los de #43 antes de la revisión, el candidato corregido y las alternativas experimentales por caso. Los seis pares MIDI cubren prolongación, inversión, transformación, pausa, ritmo y un control idéntico. La parte inicial de cada par comparte alturas, bajo, tempo y duraciones. La duración total está emparejada. Quedan pendientes la escucha con músicos, comparación con sus propias melodías y aceptación en equipos físicos. Antes de activar la abstención global se debe medir si una ruta experimentada ayuda más que la salida actual, y si quedar sin sugerencia ayuda en entradas ambiguas. La prioridad siguiente es ese contraste ciego sobre un lote adicional de casos aportados por músicos y anotados independientemente.
+
+## 11 de diciembre de 2026 · Memoria local y ritmo escrito
+
+Al iniciar el ciclo, `main` seguía en `80c145a` y la PR #43 estaba en borrador en `5b8f795`. Se retomaron las decisiones sobre investigación aislada de las PR #35, #36, #37 y #39 y su integración editorial en la #41. Los 48 materiales del ciclo anterior se conservaron. Se incorporaron [32 nuevos](../research/local-memory-corpus-2026-12-11.json), cuatro por cada una de las ocho familias. Se reservaron 24 para evaluación interna y se usaron ocho para desarrollo. El total llega a **80 de 500**. Se cotejaron 917 firmas de cifrados de los archivos históricos, con comparación de transposición y conservación de cualidad e inversión. Los casos fueron elaborados para este ciclo por un solo evaluador.
+
+### Validación independiente del retorno breve
+
+En `C Dm7 G7 C Dm7 G7 G9` se anteponía `C` porque la comparación del acorde precedente tomaba `G7` como una preparación nueva. La diferencia entre `G7` y `G9` puede modificar una voz, pero una misma fundamental, función potencial y bajo escrito permiten considerar una prolongación de la dominante para esta decisión. Ahora el motor coteja el acorde anterior a ese tramo. La fuente reproduce y conserva los dos acordes. La regla solo interviene si la preparación, el bajo de dominante y el acorde de llegada coinciden con lo ya escrito. Si cambia el bajo, como en `A Bm E7 A Bm E7/D E9`, el retorno breve sigue disponible.
+
+Tres casos originales fallaban antes del ajuste, **36 fallos** al transponerlos. El candidato pasa los **384 controles** nuevos y las **888 comprobaciones** acumuladas de los dos ciclos anteriores. Se validó que la salida se puede volver a analizar y que el material del usuario permanece intacto. Los cambios solo afectan la promoción opcional del retorno en Crear. Las ideas de referencia siguen disponibles al abstenerse de ese retorno. Los once perfiles coincidieron con el borrador anterior en los **88 conjuntos** de la prueba de reserva.
+
+Una comprobación manual posible en el candidato es abrir Crear, dejar la referencia musical sin seleccionar, elegir Alegría e introducir `C Dm7 G7 C Dm7 G7 G9`. Deben aparecer las ideas habituales sin la tarjeta «Prueba una llegada directa» en primer lugar. El control con `A Bm E7 A Bm E7/D E9` debe seguir ofreciendo `A` como primer paso. La cápsula temporal del laboratorio no aparece en la aplicación.
+
+### Hipótesis en el laboratorio
+
+| Hipótesis y recurso | Evidencia aceptada | Resultado y razón para mantenerlo experimental |
+| --- | --- | --- |
+| Recuperar un apoyo del tramo final | Cambio de bajo seguido de un tramo fijo con dos apoyos y una nota característica. Para la vía tonal, una llegada escrita antes del tramo y una llegada V7/9–I/i reciente a otro centro candidato. | **Cinco** retornos adicionales, tres modales y dos tonales, en 32 materiales. En `C F G7 C Bm7 E7 A E7`, el regreso `E7→A` ya aparece cerca del final. La lectura global puede seguir dando prioridad a Do. La ventana tonal de cuatro eventos es una hipótesis de diseño. Un cifrado incompleto deja abierta la preferencia del músico. |
+| Variar el momento del último enlace sin rehacer la armonía | Repetición literal no solapada de dos a cuatro acordes con los mismos pulsos anotados y una subdivisión explícita. | **Cinco** comparaciones con un único ataque trasladado. `Em Bm/E C/E` pasa de `2–1–1` a `2–½–1½` en la segunda repetición. Se conserva la duración y se aplica la misma realización. El cambio puede sentirse como impulso o como más espacio para el último acorde según cómo se toque. |
+| Abstenerse de un cambio temporal concreto | Célula ya variada, subdivisión desconocida, imposibilidad de acortar sin borrar un evento o intención incompatible. | Se conserva la interpretación anterior. La ausencia de una intervención exacta deja espacio para un consejo abierto cuando el fragmento ya documenta una célula. |
+
+La lectura global, el tramo reciente y el gesto siguen separados en la salida comparativa. Una dominante terminal igual admite decisiones distintas, por ejemplo `E7→A` en el caso anterior y una espera razonable tras el desvío de `Am Bdim E7 F Dm E7`. El evaluador coteja original, rutas descartadas por el prototipo anterior, resultado del borrador anterior, salida corregida y experimento. Las cifras se refieren a observación y consistencia simbólica. Las transposiciones no se suman al corpus de autoría original.
+
+### Evidencia y límites
+
+- **Análisis musical.** La aceleración armónica y la repetición pueden contribuir a funciones de continuación en ciertos repertorios. La repetición de cifrados y los pulsos de estos casos permiten ensayar un cambio temporal. La melodía, la métrica y la posición formal siguen abiertas. Se cotejó el capítulo didáctico accesible con los estudios ya registrados. [Funciones temáticas](https://github.com/OpenMusicTheory/OpenMusicTheory.github.io/blob/a907aa015f7ec54b925ddb070d2d36aecd0dc705/themeFunctions.md)
+- **Cognición y diseño.** Los marcos de Huron, Meyer y Margulis registrados anteriormente permiten plantear preguntas sobre repetición, anticipación y respuesta afectiva. El ensayo cambia el momento de un ataque y deja constantes los acordes, la velocidad de referencia y el instrumento. Con ello se prepara una comparación perceptiva. No se asigna al desplazamiento una emoción o una mejora garantizada. Las consultas directas a los artículos externos volvieron a quedar limitadas por el proxy. [Bibliografía del Observatorio](#fuentes-nivel-de-acceso-e-implicaciones)
+- **Perfiles.** Los casos del ciclo sirven para separar conservación de un bajo y desarrollo de una célula, especialmente en las hipótesis de Zimmer, Göransson y Newman. Se mantienen los testimonios y las reducciones ya documentados. Sigue pendiente contrastar partituras de varias obras por autor y revisar si un mismo mecanismo de desarrollo es común a distintas tradiciones. [Dossier de perfiles](../research/composer-study-11-profiles-2026-11-08.md)
+
+### Reproducción y piloto
+
+```bash
+node tests/extended-dominant-returns.cjs
+node audit/evaluate-local-memory-and-pulse.cjs > comparativa.json
+node audit/exportar-comparaciones-midi.cjs comparativa.json MIDI --pulso
+CINEMATICO_PILOT_PAIRS=comparativa.json node research/listening-pilot/render.cjs escucha pulso-2026-12-11
+```
+
+El último comando requiere servir la aplicación de prueba y usa su piano, con disposición constante, el mismo ajuste de ganancia en A y B y duración total igualada. Genera cinco pares experimentales y un control con grabaciones idénticas. La vista del participante mezcla los pares y contrabalancea A y B. Las respuestas se guardan en local. El registro del coordinador identifica el par y su condición. Esta preparación y el análisis de MIDI son pruebas de realización, con escucha humana pendiente. La próxima comprobación prioritaria es comparar en un instrumento el pulso original y el alternativo, repetir la comparación con una melodía del músico y registrar por separado si la alternativa fue útil para retomar la composición.

@@ -7,7 +7,7 @@ require('../engine.js');
 const E = globalThis.CinematicoEngine;
 
 const [, , resultsFile, out, mode] = process.argv;
-if (!resultsFile || !out) throw Error('Uso: node audit/exportar-comparaciones-midi.cjs COMPARATIVA.json DESTINO');
+if (!resultsFile || !out) throw Error('Uso: node audit/exportar-comparaciones-midi.cjs COMPARATIVA.json DESTINO [--criterio|--pulso]');
 const ids = ['pedal-dorico','vecina-frigia','notas-de-color','llegada-menor','dominante-invertida','ambiguedad-relativa'];
 const results = JSON.parse(fs.readFileSync(resultsFile,'utf8'));
 const quarter = 480;
@@ -71,8 +71,18 @@ function criteriaTrials() {
  return sections;
 }
 
+function pulseTrials() {
+ return results.records.map(({id,procedure,prefixLength,before,after,beforePulses,afterPulses})=>({
+  id,input:before.join(' '),test:procedure,original:before.slice(0,prefixLength).join(' '),
+  beforePulses:beforePulses.slice(0,prefixLength),control:id==='control',
+  ending:[{chords:before.slice(prefixLength),endingPulses:beforePulses.slice(prefixLength)},
+   {chords:after.slice(prefixLength),endingPulses:afterPulses.slice(prefixLength)}]
+ }));
+}
+
 fs.mkdirSync(out,{recursive:true});
-const key = (mode==='--criterio' ? criteriaTrials() : previousTrials()).map((trial,index) => {
+const trials=mode==='--pulso'?pulseTrials():mode==='--criterio'?criteriaTrials():previousTrials();
+const key = trials.map((trial,index) => {
  const {id,input,intent,test,original,beforePulses,ending}=trial;
  const sounds = ending.map(choice=>midi(original,choice.chords,{beforePulses,...choice}));
  assert.equal(sounds[0].equals(sounds[1]),Boolean(trial.control),'The unchanged comparison is a listening control');
