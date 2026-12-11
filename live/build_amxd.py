@@ -16,6 +16,7 @@ ROOT = Path(__file__).resolve().parent.parent
 DOWNLOADS = ROOT / "downloads"
 PATH = DOWNLOADS / "Cinematico-Generator-Beta-0.2.4.amxd"
 PREVIEW = DOWNLOADS / "Cinematico-Live-Preview-0.2.4.zip"
+INSTALLER = DOWNLOADS / "SendaHarmonic-Live-12.zip"
 CORE = ROOT / "live" / "cinematico-core.js"
 BRIDGE = b"""
 // Export the shared engine for the Max V8 module loader.
@@ -98,6 +99,15 @@ def preview_source(core):
     return contents.getvalue()
 
 
+def installer_source(device):
+    contents = BytesIO()
+    with ZipFile(INSTALLER) as previous, ZipFile(contents, "w") as updated:
+        for entry in previous.infolist():
+            data = device if entry.filename == PATH.name else previous.read(entry)
+            updated.writestr(entry, data)
+    return contents.getvalue()
+
+
 def build(core, diagnostic=False):
     main = (ROOT / "live" / "Cinematico-Generator.maxpat").read_bytes()
     patcher = json.loads(main)["patcher"]
@@ -136,6 +146,8 @@ if __name__ == "__main__":
         assert PREVIEW.read_bytes() == preview_source(core), "Preview ZIP differs from current sources"
         actual = PATH.read_bytes()
         assert actual == expected, "Committed AMXD is not identical to sources"
+        with ZipFile(INSTALLER) as archive:
+            assert archive.read(PATH.name) == actual, "Installation ZIP differs from the current AMXD"
         assert actual[:12] == b"ampf\x04\0\0\0nagg"
         assert actual[32:36] == b"mx@c"
         assert len(actual) > 160000
@@ -151,4 +163,5 @@ if __name__ == "__main__":
         CORE.write_bytes(core)
         PREVIEW.write_bytes(preview_source(core))
         PATH.write_bytes(expected)
+        INSTALLER.write_bytes(installer_source(expected))
         print(f"Created {PATH} ({len(expected)} bytes)")

@@ -3081,8 +3081,52 @@ function phraseArchScore(e,composerId,kind,mood){
  const r=e.endingPreference==="open"||mood==="delay"?Number(["open","suspended","inverted"].includes(e.arrivalKind)):Number(["dominant","dominantTriad","plagal","return"].includes(e.arrivalKind))+.5*Number(e.firstReturn);
  return Math.min(5,w[0]*p*(kind==="continuity"?1.2:.7)+w[1]*d*(kind==="transformation"?1.3:.8)+w[2]*c+w[3]*r);
 }
+// A narrow continuity option supported by the notes and the written bass.
+// Keep the anchor as written, including its extensions and spelling.
+function modalPedalReturn(chords){
+ const last=chords.at(-1);
+ if(!last||last.root===last.bass||!chords.every(chord=>chord.bass===last.bass))return null;
+ const anchors=chords.filter(chord=>chord.root===last.bass);
+ if(anchors.length<2)return null;
+ const readings=modalIdentityEvidence(chords,[last]).candidates.filter(reading=>reading.tonic===last.bass);
+ if(readings.length!==1)return null;
+ const {tonic,mode,character}=readings[0];
+ const types=["lydian","mixolydian"].includes(mode)?MAJOR_TONIC_TYPES:MINOR_TONIC_TYPES;
+ const anchor=anchors.at(-1);
+ if(!anchors.every(chord=>types.includes(chord.type)||mode==="mixolydian"&&["7","9"].includes(chord.type)))return null;
+ const characteristicChord=chords.find(chord=>chord.root!==tonic&&chord.notes.includes(character));
+ if(!characteristicChord)return null;
+ return {
+  chords:[anchor.label],title:"Vuelve al acorde de apoyo",
+  explanation:"Vuelve a "+anchor.label+" sin mover el bajo. Prueba sostener "+last.label+" un poco más antes del regreso.",
+  contextualKind:"modalReturn",grounding:{tonic,mode,character,characteristicChord:characteristicChord.label}
+ };
+}
+function directTonalReturn(chords){
+ const last=chords.at(-1);
+ if(chords.length<3||!["7","9"].includes(last.type))return null;
+ const context=tonalHypotheses(chords),center=context.candidates[0];
+ if(context.status!=="suggestive"||center.tonic!==mod(last.root+5))return null;
+ const earlier=chords.slice(0,-1).filter(chord=>chord.root===center.tonic);
+ const types=center.mode==="menor natural"?MINOR_TONIC_TYPES:MAJOR_TONIC_TYPES;
+ const otherTypes=center.mode==="menor natural"?MAJOR_TONIC_TYPES:MINOR_TONIC_TYPES;
+ if(earlier.some(chord=>otherTypes.includes(chord.type)))return null;
+ const anchor=earlier.findLast(chord=>chord.bass===chord.root&&types.includes(chord.type)&&chord.type!=="mMaj7");
+ if(!anchor||continuationExpectation(last,anchor,[center]).kind!=="resolution")return null;
+ return {
+  chords:[anchor.label],title:"Prueba una llegada directa",
+  explanation:last.label+" ya prepara un regreso a "+anchor.label+". Escucha ese enlace sin añadir una preparación nueva.",
+  contextualKind:"directReturn",grounding:{tonic:center.tonic,mode:center.mode,dominant:last.label}
+ };
+}
 function composerContinuations(chords,intent,composerId,options={}){
- if(!Object.prototype.hasOwnProperty.call(CONTINUATION_LENSES,composerId))return emotionalContinuations(chords,intent);
+ if(!Object.prototype.hasOwnProperty.call(CONTINUATION_LENSES,composerId)){
+  const paths=emotionalContinuations(chords,intent);
+  if(!options.allowShortContinuation||!paths.length||options.ending==="open")return paths;
+  const gesture=emotionCreativeProfile(intent).creativeGesture;
+  const short=gesture==="continuity"?modalPedalReturn(chords):gesture==="arrival"?directTonalReturn(chords):null;
+  return short?[short,...paths.slice(0,2)]:paths;
+ }
  const context=analyzeCompositionMaterial(chords);
  if(!context)return [];
  const lens=CONTINUATION_LENSES[composerId],last=chords.at(-1);
