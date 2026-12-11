@@ -151,8 +151,29 @@ async function checkPlans(page){
    await play.click();
    await page.locator('[data-study-open="chords"]').click();
    await page.waitForFunction(()=>!simplePreviewSession);
+   await page.locator('#workspaceExplore').click();
+   await page.locator('#simpleReference').selectOption('');
+   const input='Dm7 G/D Dm7 G/D';
+   await page.locator('#simpleChords').fill(input);
+   await page.locator('#simpleNuances').evaluate(details=>{details.open=true;});
+   await page.locator('#simpleMood').selectOption('calma');
+   await page.locator('#simpleExplore').click();
+   assert.equal(await cards.count(),3);
+   assert.equal(await card.locator('h3').textContent(),'Vuelve al acorde de apoyo');
+   assert.deepEqual(await card.locator('.simple-chips .new').allTextContents(),['Dm7']);
+   assert.equal(await card.locator('.harmonic-rhythm').count(),0,'One chord has no harmonic rhythm variants');
+   assert.equal(await cards.nth(1).locator('.harmonic-rhythm').count(),1);
+   assert.equal(await page.locator('#simpleChords').inputValue(),input);
+   const shortPlay=card.getByRole('button',{name:'Escuchar',exact:true});
+   await shortPlay.click();
+   await page.waitForFunction(()=>simplePreviewSession?.context.state==='running');
+   await shortPlay.click();
+   assert.equal(await shortPlay.getAttribute('aria-pressed'),'false');
+   await card.locator(':scope > details > summary').click();
+   await card.getByRole('button',{name:'Abrir en avanzado'}).click();
+   assert.equal(await page.locator('#userChords').inputValue(),input+' Dm7');
    assert.deepEqual(errors,[]);
-   console.log('PASS harmonic rhythm '+width+' px'+(width===390?' offline':'')+' · proportions, note identity, keyboard, switching and stopping');
+   console.log('PASS harmonic rhythm and short return '+width+' px'+(width===390?' offline':'')+' · timing, source, playback, keyboard and analysis');
    await context.close();
   }
  }finally{await browser.close();}

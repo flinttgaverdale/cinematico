@@ -46,36 +46,52 @@ async function main(){
   const records=[];
   for(const [index,trial] of cases.entries()){
    assert.ok(trial.before.length>=2&&trial.after.length===trial.before.length);
+   const timed=trial.beforePulses!==undefined||trial.afterPulses!==undefined;
+   if(timed){
+    assert.deepEqual(trial.before,trial.after,'A rhythm comparison must preserve the chords');
+    for(const pulses of [trial.beforePulses,trial.afterPulses]){
+     assert.ok(Array.isArray(pulses)&&pulses.length===trial.before.length&&pulses.every(p=>Number.isFinite(p)&&p>.08));
+    }
+    assert.equal(trial.beforePulses.reduce((sum,p)=>sum+p,0),trial.afterPulses.reduce((sum,p)=>sum+p,0),'Paired duration must match');
+   }
    const id='p'+String(index+1).padStart(2,'0');
-   const pcm=await page.evaluate(async ({trial,rate})=>{
+   const pcm=await page.evaluate(async ({trial,rate,timed})=>{
     const lists=trial.id==="control"?[trial.before]:[trial.before,trial.after],signals=[];
-    for(const labels of lists){
+    for(const [side,labels] of lists.entries()){
      const engine=CinematicoEngine;
      const plan=engine.composerListeningPlan(engine.parseUserProgression(labels.join(' ')).chords,{equalChordDuration:true});
      if(plan.status!=='ready')throw Error(plan.warning);
-     const offline=new OfflineAudioContext(1,Math.ceil(rate*(plan.totalSeconds+.4)),rate);
+     const pulses=side===0?trial.beforePulses:trial.afterPulses;
+     const duration=timed?pulses.reduce((sum,p)=>sum+p,0):plan.totalSeconds;
+     const offline=new OfflineAudioContext(1,Math.ceil(rate*(duration+.4)),rate);
      const master=createPianoMaster(offline);
-     for(const step of plan.steps)for(const hz of step.frequencies){
-      playPianoTone(offline,master,hz,.08+step.startSeconds,step.durationSeconds-.08);
+     let onset=.08;
+     for(const [i,step] of plan.steps.entries()){
+      const held=timed?pulses[i]:step.durationSeconds;
+      for(const hz of step.frequencies)playPianoTone(offline,master,hz,onset,held-.08);
+      onset+=held;
      }
      const signal=(await offline.startRendering()).getChannelData(0);
      let squares=0,peak=0;
      for(const value of signal){squares+=value*value;peak=Math.max(peak,Math.abs(value));}
      signals.push({signal,peak,rms:Math.sqrt(squares/signal.length)});
     }
-    // Match paired RMS while limiting headroom. No claim about perceived loudness.
+    // Keep a single gain for both versions of a timing-only comparison.
+    // Other trials match RMS as before. Neither mode estimates perceived loudness.
     const level=Math.min(.045,...signals.map(s=>.75*s.rms/s.peak));
+    const sharedGain=Math.min(1,.75/Math.max(...signals.map(s=>s.peak)));
     const rendered=signals.map(({signal,rms})=>{
      if(!Number.isFinite(rms)||rms<=0)throw Error('Se produjo una señal inválida');
      const data=new DataView(new ArrayBuffer(signal.length*2));
-     for(let i=0;i<signal.length;i++)data.setInt16(i*2,Math.round(signal[i]*level/rms*32767),true);
+     const gain=timed?sharedGain:level/rms;
+     for(let i=0;i<signal.length;i++)data.setInt16(i*2,Math.round(signal[i]*gain*32767),true);
      const bytes=new Uint8Array(data.buffer);
      let text='';
      for(let i=0;i<bytes.length;i+=16384)text+=String.fromCharCode(...bytes.subarray(i,i+16384));
      return btoa(text);
     });
     return trial.id==="control"?[rendered[0],rendered[0]]:rendered;
-   },{trial,rate});
+   },{trial,rate,timed});
    const order=index%2===0?['before','after']:['after','before'];
    const sides=order.map((side,position)=>{
     const name=id+'-'+(position+1)+'.wav';

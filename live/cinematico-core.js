@@ -1025,17 +1025,17 @@ function emotionalContinuations(chords,emotion){
    return {root:r,bass:r,type:suffix,notes:[...new Set(intervals.map(n=>mod(r+n)))],label:spell(r,useSharp)+suffix};
  };
  const recipes={
- misterio:{title:"Misterio",device:"Desplazamiento cromático y llegada ambigua",why:"El semitono altera el centro percibido; la llegada menor evita una confirmación tonal evidente.",patterns:[[[1,"M"],[6,"m"],[8,"m"]],[[6,"M"],[1,"m"],[8,"m"]],[[8,"M"],[1,"m"],[6,"m"]]]},
+  misterio:{title:"Misterio",device:"Desplazamiento cromático y llegada ambigua",why:"Escucha el cambio de color al moverte por semitono. Prueba si el final menor deja abiertas varias direcciones.",patterns:[[[1,"M"],[6,"m"],[8,"m"]],[[6,"M"],[1,"m"],[8,"m"]],[[8,"M"],[1,"m"],[6,"m"]]]},
  melancolia:{title:"Melancolía",device:"Predominante menor y dominante de llegada",why:"La preparación con predominante menor y dominante dibuja una dirección hacia una llegada menor.",patterns:[[[5,"m"],[7,"dom"],[0,"m"]],[[2,"dim"],[7,"dom"],[0,"m"]],[[9,"m"],[7,"dom"],[0,"m"]]]},
  tension:{title:"Tensión",device:"Dominantes encadenadas y resolución aplazada",why:"Las séptimas de dominante introducen tendencias de resolución que se posponen antes de llegar al último acorde.",patterns:[[[2,"dom"],[7,"dom"],[0,"m"]],[[9,"dom"],[2,"dom"],[7,"dom"]],[[6,"dom"],[7,"dom"],[0,"m"]]]},
  esperanza:{title:"Esperanza",device:"Apertura hacia acordes mayores",why:"El recorrido ofrece una llegada abierta, un color de séptima mayor o una dirección hacia el cuarto grado; el significado depende del fraseo.",patterns:[[[5,"M"],[7,"M"],[0,"add9"]],[[9,"m"],[5,"M"],[0,"maj7"]],[[2,"m"],[7,"M"],[5,"M"]],[[2,"m"],[5,"M"],[0,"add9"]]]},
  nostalgia:{title:"Nostalgia",device:"Mediantes y color de séptima mayor",why:"Las relaciones de tercera y la séptima mayor pueden conservar notas comunes y producir una evocación armónica menos directa.",patterns:[[[8,"M"],[5,"m"],[0,"maj7"]],[[9,"m7"],[5,"maj7"],[0,"maj7"]],[[4,"m"],[9,"m7"],[0,"maj7"]]]},
  epica:{title:"Épica",device:"Movimiento amplio de fundamentales y llegada afirmativa",why:"Los saltos entre regiones armónicas y la llegada mayor crean una base para un gesto expansivo; el carácter épico requiere además ritmo, registro y orquestación.",patterns:[[[8,"M"],[10,"M"],[0,"M"]],[[5,"M"],[10,"M"],[0,"M"]],[[3,"M"],[10,"M"],[0,"M"]],[[2,"m"],[10,"M"],[0,"M"]]]},
- tristeza:{title:"Tristeza",device:"Descenso hacia una llegada menor",why:"La llegada menor y el movimiento por regiones vecinas ofrecen un contorno más recogido que una cadencia mayor afirmativa.",patterns:[[[8,"M"],[5,"m"],[0,"m"]],[[10,"M"],[5,"m"],[0,"m"]],[[3,"M"],[7,"dom"],[0,"m"]]]},
+  tristeza:{title:"Tristeza",device:"Descenso hacia una llegada menor",why:"Prueba el regreso menor y el paso por acordes vecinos. El efecto también depende de la melodía, el registro y el ritmo.",patterns:[[[8,"M"],[5,"m"],[0,"m"]],[[10,"M"],[5,"m"],[0,"m"]],[[3,"M"],[7,"dom"],[0,"m"]]]},
  alegria:{title:"Alegría",device:"Predominante y cadencia mayor",why:"Una preparación sencilla seguida de dominante y llegada mayor ofrece claridad tonal; el ritmo decidirá gran parte del carácter.",patterns:[[[2,"m"],[7,"dom"],[0,"M"]],[[5,"M"],[7,"dom"],[0,"M"]],[[9,"m"],[7,"dom"],[0,"M"]],[[7,"M"],[2,"m"],[0,"M"]]]},
  ternura:{title:"Ternura",device:"Enlace cercano con novenas y séptimas",why:"Las notas comunes y las extensiones suaves permiten transiciones poco abruptas, especialmente con dinámica y registro contenidos.",patterns:[[[9,"m7"],[5,"maj7"],[0,"add9"]],[[5,"maj7"],[2,"m7"],[0,"maj7"]],[[4,"m7"],[5,"maj7"],[0,"add9"]]]},
  asombro:{title:"Asombro / magia",device:"Mediantes cromáticas y apertura armónica",why:"Las mediantes cromáticas cambian de región; unas rutas regresan y otras mantienen abierta una nueva dirección.",patterns:[[[4,"M"],[8,"M"],[0,"add9"]],[[8,"M"],[4,"m"],[9,"m"]],[[3,"M"],[8,"M"],[5,"maj7"]]]},
- inquietud:{title:"Inquietud",device:"Desplazamientos de semitono y acorde disminuido",why:"La proximidad cromática y la tríada disminuida generan inestabilidad sin una resolución inmediata.",patterns:[[[1,"dim"],[6,"m"],[0,"m"]],[[11,"dim"],[1,"m"],[0,"m"]],[[6,"dim"],[1,"M"],[0,"m"]]]},
+  inquietud:{title:"Inquietud",device:"Desplazamientos de semitono y acorde disminuido",why:"Escucha el roce del semitono y el disminuido. Puedes dejar ese enlace abierto y decidir después hacia dónde llevarlo.",patterns:[[[1,"dim"],[6,"m"],[0,"m"]],[[11,"dim"],[1,"m"],[0,"m"]],[[6,"dim"],[1,"M"],[0,"m"]]]},
  suspense:{title:"Suspense",device:"Suspensión de la resolución",why:"Una cuarta suspendida o una desviación menor puede retener la expectativa. No equivale a una cadencia formal confirmada.",patterns:[[[2,"m"],[7,"dom"],[0,"sus4"]],[[6,"dim"],[7,"dom"],[7,"sus4"]],[[9,"m"],[7,"dom"],[5,"m"]]]},
  oscuridad:{title:"Oscuridad",device:"Región cromática y llegada menor",why:"El contraste cromático y el acorde menor final pueden aportar densidad armónica, aunque el registro grave y la textura serán decisivos.",patterns:[[[6,"m"],[1,"M"],[0,"m"]],[[3,"m"],[6,"M"],[0,"m"]],[[8,"m"],[1,"M"],[0,"m"]]]},
  calma:{title:"Calma",device:"Continuidad por notas comunes",why:"Séptimas mayores, novenas y acordes próximos favorecen enlaces graduales si se interpretan sin acentos bruscos.",patterns:[[[5,"maj7"],[2,"m7"],[0,"maj7"]],[[9,"m7"],[5,"maj7"],[0,"add9"]],[[4,"m7"],[5,"maj7"],[0,"maj7"]]]},
@@ -3081,8 +3081,83 @@ function phraseArchScore(e,composerId,kind,mood){
  const r=e.endingPreference==="open"||mood==="delay"?Number(["open","suspended","inverted"].includes(e.arrivalKind)):Number(["dominant","dominantTriad","plagal","return"].includes(e.arrivalKind))+.5*Number(e.firstReturn);
  return Math.min(5,w[0]*p*(kind==="continuity"?1.2:.7)+w[1]*d*(kind==="transformation"?1.3:.8)+w[2]*c+w[3]*r);
 }
+// A narrow continuity option supported by the notes and the written bass.
+// Keep the anchor as written, including its extensions and spelling.
+function modalPedalReturn(chords){
+ const last=chords.at(-1);
+ if(!last||last.root===last.bass||!chords.every(chord=>chord.bass===last.bass))return null;
+ const anchors=chords.filter(chord=>chord.root===last.bass);
+ if(anchors.length<2)return null;
+ const readings=modalIdentityEvidence(chords,[last]).candidates.filter(reading=>reading.tonic===last.bass);
+ if(readings.length!==1)return null;
+ const {tonic,mode,character}=readings[0];
+ // A fixed written bass can support a different harmonic center. One
+ // triadic fifth relation over that bass is weaker than a repeated arrival
+ // or an arrival from a dominant with its leading tone and seventh written.
+ const competingArrival=tonalHypotheses(chords).candidates.some(center=>{
+  if(center.tonic===tonic)return false;
+  const arrivals=center.cadences.filter(event=>event.kind==="V–I/i");
+  return arrivals.length>1||arrivals.some(event=>["7","9"].includes(chords[event.index-1].type));
+ });
+ if(competingArrival)return null;
+ const types=["lydian","mixolydian"].includes(mode)?MAJOR_TONIC_TYPES:MINOR_TONIC_TYPES;
+ const anchor=anchors.at(-1);
+ if(!anchors.every(chord=>types.includes(chord.type)||mode==="mixolydian"&&["7","9"].includes(chord.type)))return null;
+ const characteristicChord=chords.find(chord=>chord.root!==tonic&&chord.notes.includes(character));
+ if(!characteristicChord)return null;
+ return {
+  chords:[anchor.label],title:"Vuelve al acorde de apoyo",
+  explanation:"Vuelve a "+anchor.label+" sin mover el bajo. Prueba sostener "+last.label+" un poco más antes del regreso.",
+  contextualKind:"modalReturn",grounding:{tonic,mode,character,characteristicChord:characteristicChord.label}
+ };
+}
+function beforeDominantSpan(chords,end){
+ const dominant=chords[end];
+ let index=end-1;
+ while(index>=0){
+  const chord=chords[index];
+  if(chord.root!==dominant.root||chord.bass!==dominant.bass||!["7","9"].includes(chord.type))break;
+  index--;
+ }
+ return chords[index];
+}
+function directTonalReturn(chords){
+ const last=chords.at(-1);
+ if(chords.length<3||!["7","9"].includes(last.type))return null;
+ const context=tonalHypotheses(chords),center=context.candidates[0];
+ if(context.status!=="suggestive"||center.tonic!==mod(last.root+5))return null;
+ const earlier=chords.slice(0,-1).filter(chord=>chord.root===center.tonic);
+ const types=center.mode==="menor natural"?MINOR_TONIC_TYPES:MAJOR_TONIC_TYPES;
+ const otherTypes=center.mode==="menor natural"?MAJOR_TONIC_TYPES:MINOR_TONIC_TYPES;
+ if(earlier.some(chord=>otherTypes.includes(chord.type)))return null;
+ const anchor=earlier.findLast(chord=>chord.bass===chord.root&&types.includes(chord.type)&&chord.type!=="mMaj7");
+ if(!anchor||continuationExpectation(last,anchor,[center]).kind!=="resolution")return null;
+ // A recent deceptive answer is another demonstrated option. A repeated
+ // preparation and same arrival is already playable from the user's material.
+ const priorAnswer=center.cadences.findLast(event=>["V–I/i","V–vi","V–VI"].includes(event.kind));
+ if(priorAnswer&&priorAnswer.kind!=="V–I/i")return null;
+ // A seventh/ninth change over the same written bass can prolong the
+ // dominant. Compare the preparation before the span without editing it.
+ const preparation=beforeDominantSpan(chords,chords.length-1);
+ const sameWritten=(a,b)=>a&&b&&a.root===b.root&&a.type===b.type&&a.bass===b.bass;
+ const preparesAgain=center.cadences.some(({kind,index})=>kind==="V–I/i"&&index>=2&&
+  sameWritten(chords[index],anchor)&&["7","9"].includes(chords[index-1].type)&&
+  chords[index-1].bass===last.bass&&sameWritten(beforeDominantSpan(chords,index-1),preparation));
+ if(preparesAgain)return null;
+ return {
+  chords:[anchor.label],title:"Prueba una llegada directa",
+  explanation:last.label+" ya prepara un regreso a "+anchor.label+". Escucha ese enlace sin añadir una preparación nueva.",
+  contextualKind:"directReturn",grounding:{tonic:center.tonic,mode:center.mode,dominant:last.label}
+ };
+}
 function composerContinuations(chords,intent,composerId,options={}){
- if(!Object.prototype.hasOwnProperty.call(CONTINUATION_LENSES,composerId))return emotionalContinuations(chords,intent);
+ if(!Object.prototype.hasOwnProperty.call(CONTINUATION_LENSES,composerId)){
+  const paths=emotionalContinuations(chords,intent);
+  if(!options.allowShortContinuation||!paths.length||options.ending==="open")return paths;
+  const gesture=emotionCreativeProfile(intent).creativeGesture;
+  const short=gesture==="continuity"?modalPedalReturn(chords):gesture==="arrival"?directTonalReturn(chords):null;
+  return short?[short,...paths.slice(0,2)]:paths;
+ }
  const context=analyzeCompositionMaterial(chords);
  if(!context)return [];
  const lens=CONTINUATION_LENSES[composerId],last=chords.at(-1);

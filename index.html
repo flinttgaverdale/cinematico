@@ -896,7 +896,7 @@ function simpleExplore(){
  renderUserMaterial();
  const mood=$("simpleMood").value;
  const reference=$("simpleReference").value;
- const paths=CinematicoEngine.composerContinuations(userMaterial,mood,reference,{ending:$("simpleEnding").value});
+ const paths=CinematicoEngine.composerContinuations(userMaterial,mood,reference,{ending:reference?$("simpleEnding").value:"auto",allowShortContinuation:true});
  const listening=[];
  const original=p.chords.map(c=>c.label);
  const clues=paths.map(path=>continuationClues(p.chords,path));
@@ -904,7 +904,7 @@ function simpleExplore(){
  const audition=(label,preview,composerPerformance=null)=>{const i=listening.length;listening.push({preview,fullPreview:true,composerPerformance,listenAs:label==="Escuchar"?"Escuchando la propuesta":"Escuchando "+label});return '<button class="secondary simple-play-button" type="button" data-simple-preview="'+i+'" data-listen-label="'+esc(label)+'" aria-pressed="false">'+esc(label)+'</button>';};
  const titlesByDirection={resolver:"Buscar una llegada","mantener tensión":"Dejar el final abierto",tonicizar:"Explorar otra tonalidad","cambiar dirección":"Cambiar de color"};
  const composerTitles={continuity:"Sigue tu idea",transformation:"Dale otro color",contrast:"Prueba un contraste"};
- const cardTitles=paths.map(q=>q.composerId?
+ const cardTitles=paths.map(q=>q.contextualKind?q.title:q.composerId?
   (composerTitles[q.id]||"Otra idea"):(titlesByDirection[q.direction]||"Otra idea")
  );
  $("simpleFeedback").textContent=paths.length?"":"Prueba otro matiz o cambia algún acorde.";
@@ -925,10 +925,10 @@ function simpleExplore(){
    '</div><div class="simple-audio-row">'+audition('Escuchar',[...original,...q.chords])+'</div>'+
    '<details><summary aria-label="Más opciones de esta propuesta">Más</summary><div class="simple-extra-actions">'+audition('Continuación',q.chords)+'<button class="secondary" type="button" data-open-advanced="'+i+'" '+(canAnalyze(q)?"":"disabled title=\"El estudio admite 8 acordes como máximo\"")+
    '>Abrir en avanzado</button></div>'+
-   (clue.memory?'<p class="simple-direction" data-harmonic-memory>'+esc(clue.memory)+'</p>':'')+
+   (q.contextualKind?'<p class="simple-direction">'+esc(q.explanation)+'</p>':clue.memory?'<p class="simple-direction" data-harmonic-memory>'+esc(clue.memory)+'</p>':'')+
    (clue.modal?'<p class="simple-direction" data-modal-continuity>'+esc(clue.modal)+'</p>':'')+
    (i===shortIdea?'<p>Prueba solo '+esc(q.chords[0])+' después de tu progresión.</p>'+audition('Escuchar primer paso',[...original,q.chords[0]]):'')+
-   harmonicRhythmMarkup(i,q.chords.length,audition('Escuchar ritmo',q.chords))+
+   (q.chords.length>1?harmonicRhythmMarkup(i,q.chords.length,audition('Escuchar ritmo',q.chords)):'')+
    (q.evidence&&q.composerId?'<p class="simple-source">Ejercicio original · <a href="'+esc(q.evidence.source)+'" target="_blank" rel="noopener noreferrer">'+esc(q.evidence.work)+'</a></p>':'')+
    (q.composerId?audition('Piano interpretado',[...original,...q.chords],q.composerId):'')+'</details></article>';
   }).join("");
@@ -1073,5 +1073,5 @@ $("welcomeEnter").onclick=()=>{
  window.scrollTo(0,0);
  heading.focus({preventScroll:true});
 };
-for(let pc=0;pc<12;pc++)$("neoRoot").add(new Option(CinematicoEngine.spell(pc),String(pc)));$("neoRoot").value="0";$("neoRoot").onchange=renderNeo;$("neoQuality").onchange=renderNeo;$("neoOperation").onchange=renderNeo;$("vlStyle").onchange=()=>render();$("vlSource").onchange=()=>render();$("vlChord").onchange=()=>render();$("vlVoice").onchange=()=>render();$("vlLock").onclick=()=>{const src=$("vlSource").value,i=Number($("vlChord").value),v=Number($("vlVoice").value),n=Number($("vlPitch").value);if(!Number.isInteger(n))return;voiceLocks[src][i]??={};voiceLocks[src][i][v]=n;render();};$("vlClear").onclick=()=>{voiceLocks[$("vlSource").value]={};render();};$("emotion").onchange=e=>{S.emotion=e.target.value;render();};$("composer").onchange=$("composerHere").onchange=e=>{S.composer=e.target.value;render();};$("mode").onchange=e=>{S.mode=e.target.value;render();};$("reset").onclick=()=>{Object.assign(S,{key:0,keyName:"C",emotion:"alegria",composer:"giacchino",mode:""});$("emotion").value=S.emotion;$("composer").value=S.composer;$("mode").value="";draw();render();toast("Selección restablecida");};$("emotion").value=S.emotion;$("composer").value=S.composer;draw();render();if("serviceWorker"in navigator&&location.hostname!=="appassets.androidplatform.net")addEventListener("load",()=>navigator.serviceWorker.register("service-worker.js?v=100",{updateViaCache:"none"}).then(reg=>reg.update()).catch(()=>{}));
+for(let pc=0;pc<12;pc++)$("neoRoot").add(new Option(CinematicoEngine.spell(pc),String(pc)));$("neoRoot").value="0";$("neoRoot").onchange=renderNeo;$("neoQuality").onchange=renderNeo;$("neoOperation").onchange=renderNeo;$("vlStyle").onchange=()=>render();$("vlSource").onchange=()=>render();$("vlChord").onchange=()=>render();$("vlVoice").onchange=()=>render();$("vlLock").onclick=()=>{const src=$("vlSource").value,i=Number($("vlChord").value),v=Number($("vlVoice").value),n=Number($("vlPitch").value);if(!Number.isInteger(n))return;voiceLocks[src][i]??={};voiceLocks[src][i][v]=n;render();};$("vlClear").onclick=()=>{voiceLocks[$("vlSource").value]={};render();};$("emotion").onchange=e=>{S.emotion=e.target.value;render();};$("composer").onchange=$("composerHere").onchange=e=>{S.composer=e.target.value;render();};$("mode").onchange=e=>{S.mode=e.target.value;render();};$("reset").onclick=()=>{Object.assign(S,{key:0,keyName:"C",emotion:"alegria",composer:"giacchino",mode:""});$("emotion").value=S.emotion;$("composer").value=S.composer;$("mode").value="";draw();render();toast("Selección restablecida");};$("emotion").value=S.emotion;$("composer").value=S.composer;draw();render();if("serviceWorker"in navigator&&location.hostname!=="appassets.androidplatform.net")addEventListener("load",()=>navigator.serviceWorker.register("service-worker.js?v=103",{updateViaCache:"none"}).then(reg=>reg.update()).catch(()=>{}));
 </script></body></html>
