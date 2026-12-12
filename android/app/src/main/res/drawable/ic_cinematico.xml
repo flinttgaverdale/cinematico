@@ -1,7 +1,5 @@
-<vector xmlns:android="http://schemas.android.com/apk/res/android"
-    android:width="64dp" android:height="64dp"
-    android:viewportWidth="64" android:viewportHeight="64">
-    <path android:fillColor="#151D18" android:pathData="M0,0h64v64H0z" />
-    <path android:strokeColor="#B9DDB8" android:strokeWidth="4.5" android:strokeLineCap="round"
-        android:pathData="M14,27c7,-8 12,-10 19,-5s11,5 17,-2M14,38c7,-8 12,-10 19,-5s11,5 17,-2" />
-</vector>
+<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+    <background android:drawable="@color/senda_quintas_forest" />
+    <foreground android:drawable="@drawable/ic_senda_quintas_foreground" />
+    <monochrome android:drawable="@drawable/ic_senda_quintas_foreground" />
+</adaptive-icon>
