@@ -6,7 +6,7 @@ def studioAssets = layout.buildDirectory.dir('generated/studio-assets')
 
 def bundleStudio = tasks.register('bundleStudio', Sync) {
     from(webRoot) {
-        include 'index.html', 'engine.js', 'studio.css', 'manifest.json', 'icon-192.png', 'icon-512.png', 'assets/fonts/**'
+        include 'index.html', 'engine.js', 'studio.css', 'manifest.json', 'icon-192.png', 'icon-512.png', 'assets/fonts/**', 'assets/senda-camino.svg'
     }
     into studioAssets
 }

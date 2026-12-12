@@ -14,6 +14,7 @@ const assets = new Map([
   ['/', ['index.html', 'text/html']],
   ['/index.html', ['index.html', 'text/html']],
   ['/engine.js', ['engine.js', 'text/javascript']],
+  ['/assets/senda-camino.svg', ['assets/senda-camino.svg', 'image/svg+xml']],
   ['/studio.css', ['studio.css', 'text/css']],
   ['/actualizar.html', ['actualizar.html', 'text/html']],
   ['/preview/', ['preview/index.html', 'text/html']],

@@ -185,32 +185,54 @@ details :is(ul,ol) { padding-inline-start: var(--space-5); }
 .section-lead, .tech-caption, .reference-style-note, .note { margin-block-start: var(--space-2); }
 .insight { padding: var(--space-2) 0; color: var(--muted); font-size: .875rem; }
 
-/* Welcome uses the same palette and enters the existing studio. */
+/* Portada editorial. La navegación del estudio no depende de la ilustración. */
 .welcome-cover {
   display: grid;
   place-items: center;
   min-block-size: 100dvh;
-  padding: calc(var(--space-6) + env(safe-area-inset-top, 0px)) calc(var(--gutter) + env(safe-area-inset-right, 0px))
-           calc(var(--space-6) + env(safe-area-inset-bottom, 0px)) calc(var(--gutter) + env(safe-area-inset-left, 0px));
-  background: radial-gradient(ellipse 20rem 13rem at 65% 32%, #779e6740, transparent),
-              radial-gradient(ellipse 28rem 16rem at 0% 64%, #a28f5124, transparent);
+  padding: calc(1.25rem + env(safe-area-inset-top, 0px)) calc(var(--gutter) + env(safe-area-inset-right, 0px))
+           calc(1.25rem + env(safe-area-inset-bottom, 0px)) calc(var(--gutter) + env(safe-area-inset-left, 0px));
+  background: radial-gradient(ellipse at 48% 35%, #33493a, #22362c 62%, #14271f);
   text-align: center;
 }
-.welcome-content { inline-size: min(100%, 30rem); }
-.welcome-content .welcome-mark { display: block; inline-size: clamp(5.5rem, 17vw, 8.5rem); block-size: auto; margin: 0 auto var(--space-3); }
-.welcome-content .welcome-mark path { stroke-width: 1.65; }
-.welcome-content h1 { font-size: clamp(1.375rem, 8vw, 3.125rem); font-weight: 420; line-height: 1.18; letter-spacing: -.042em; }
-.welcome-content h1 b { font-weight: 715; }
-.welcome-subtitle { margin-block-start: var(--space-1); text-transform: uppercase; letter-spacing: .16em; font-size: .75rem; color: var(--muted); }
-.welcome-line { margin-block: var(--space-6); color: var(--muted); font: italic 500 clamp(1rem, 3vw, 1.25rem)/1.45 var(--title-font); }
-.welcome-line::before { content: ""; display: block; inline-size: 5.5rem; border-block-start: 1px solid var(--edge); margin: 0 auto var(--space-6); }
-#welcomeEnter { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-3); padding-inline: var(--space-5); }
-.welcome-palette { display: flex; justify-content: center; gap: var(--space-2); margin-block-start: var(--space-7); }
-.welcome-palette span { inline-size: 1.75rem; aspect-ratio: 1; background: linear-gradient(145deg, #f8f6df31, transparent 70%), var(--palette-base, #27382b); border: 1px solid var(--line); border-radius: var(--radius-sm); }
-.welcome-palette span:nth-child(2) { --palette-base: #46664f; }
-.welcome-palette span:nth-child(3) { --palette-base: #7e6648; }
-.welcome-palette span:nth-child(4) { --palette-base: #625068; }
-.welcome-palette span:nth-child(5) { --palette-base: #426073; }
+.welcome-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(1.25rem, 3.5vh, 2rem);
+  inline-size: min(100%, 33rem);
+}
+.welcome-reader {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.welcome-art {
+  display: block;
+  inline-size: clamp(15rem, 70dvh, 31rem);
+  max-inline-size: 100%;
+  block-size: auto;
+}
+#welcomeEnter {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .75rem;
+  padding-inline: 1.35rem;
+  min-block-size: 3rem;
+  inline-size: min(100%, 16rem);
+  border: 1px solid #a48b62;
+  border-radius: 2rem;
+  background: #27392e;
+  color: #f3e6cb;
+  box-shadow: none;
+}
+#welcomeEnter:hover { background: #33493a; }
+#welcomeEnter:focus-visible { outline: 2px solid #f3e6cb; outline-offset: 4px; }
+
 #createHeading:focus { outline: none; }
 
 /* Brand and navigation */
@@ -625,26 +647,6 @@ body {
     radial-gradient(ellipse 26rem 25rem at 96% 96%,#486c4b26,transparent 80%),
     #111e16;
 }
-.welcome-cover {
-  background:
-    radial-gradient(ellipse 32rem 23rem at 48% 42%,#355b3c58,transparent 77%),
-    radial-gradient(ellipse 19rem 26rem at 0% 61%,#b0a15a37,transparent 78%),
-    radial-gradient(ellipse 22rem 30rem at 100% 100%,#50784b2a,transparent 80%),
-    linear-gradient(155deg,#102018,#0d1813 70%);
-}
-.welcome-content { inline-size:min(100%,32rem); }
-.welcome-content .welcome-mark { inline-size:clamp(6.75rem,25vw,9rem);color:#bbdfb3;filter:drop-shadow(0 0 13px #a0cf8d4a);margin-block-end:1rem; }
-.welcome-content h1 { font-size:clamp(1.375rem,7.7vw,3.125rem); }
-.welcome-subtitle { letter-spacing:.22em; }
-.welcome-line { margin-block:clamp(1.5rem,5vh,2.5rem);color:#d5d8c3; }
-.welcome-line::before { inline-size:7rem;border-color:#a6ba9b85; }
-.welcome-palette { margin-block:0 clamp(1.5rem,4vh,2.5rem);gap:clamp(.375rem,2vw,.75rem); }
-.welcome-palette span { inline-size:clamp(1.75rem,9vw,2.875rem);border-radius:.8rem;border-color:#dbe5bc45;box-shadow:inset 0 1px 5px #f4edcf35,0 4px 15px #080f0a60; }
-.welcome-palette span:nth-child(3){--palette-base:#98774a;}
-.welcome-palette span:nth-child(4){--palette-base:#765f79;}
-.welcome-palette span:nth-child(5){--palette-base:#4f7087;}
-#welcomeEnter { inline-size:min(100%,19rem);border:1px solid #a9d8a675; background:radial-gradient(ellipse 80% 130% at 20% 105%,#567e50,transparent 80%),linear-gradient(145deg,#34533a,#1d3426);color:var(--txt);box-shadow:inset 0 1px #e1efc72e,0 6px 24px #080f0a55; }
-.welcome-build { margin-block-start:1rem;font-size:.6875rem;letter-spacing:.1em;color:var(--muted); }
 .create-heading{margin-block-end:.625rem;}
 .create-heading .page-title{margin:0;}
 .area-subtitle{color:var(--muted);font-size:.8125rem;line-height:1.35;margin-block-start:.125rem;}
@@ -692,4 +694,3 @@ body {
  .workspace-switch{background:linear-gradient(153deg,#344d3a,#17271e 76%);border-color:#9bb99b52;box-shadow:inset 0 1px #edf5db20,0 8px 18px #060e0980;}
  .workspace-tabs button[aria-pressed="true"]{background:radial-gradient(ellipse 100% 70% at 45% 108%,#689b5c,transparent),linear-gradient(145deg,#405f43,#243e2c),#243e2c;box-shadow:inset 0 0 8px #d2eeb13b,0 0 8px #9dc58c25;}
 }
-@media(max-height:30rem){.welcome-line{margin-block:1rem;}.welcome-palette{margin-block-end:1rem;}.welcome-content .welcome-mark{inline-size:4.5rem;}}
