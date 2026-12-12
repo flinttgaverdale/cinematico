@@ -23,6 +23,8 @@ const BASE=process.env.CINEMATICO_TEST_URL||'http://127.0.0.1:4173/';
   await ctx.setOffline(true);
   await page.reload({waitUntil:'domcontentloaded'});
   assert.ok(await page.locator('#welcomeCover').isVisible(),'The welcome screen is available offline');
+  await page.locator('.welcome-art').evaluate(image => image.decode());
+  assert.equal(await page.locator('.welcome-art').evaluate(image => image.naturalWidth), 1000, 'The path and wheel artwork must be available offline');
   await page.locator('#welcomeEnter').click();
   assert.ok(await page.locator('#simpleChords').isVisible(),'Offline install must render Create');
   const typography=await page.evaluate(async()=>{

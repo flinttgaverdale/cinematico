@@ -74,7 +74,13 @@ async function checkSafeAreas(browser){
    await overflow(page,'Welcome '+width);
    assert.equal(await page.locator('meta[name="cinematico-design"]').getAttribute('content'),'senda.2');
    assert.equal(await page.locator('#studioShell').isVisible(),false,'Cover is the real entry page');
-   assert.equal(await page.locator('.welcome-palette span').count(),5);
+   const art=page.locator('.welcome-art');
+   assert.equal(await art.count(),1,'One path-and-wheel illustration replaces the palette');
+   await art.evaluate(image=>image.decode());
+   assert.equal(await art.evaluate(image=>image.naturalWidth),1000);
+   assert.equal(await page.getByRole('heading',{name:'Senda Harmonic',exact:true}).count(),1);
+   const button=await page.locator('#welcomeEnter').boundingBox();
+   assert.ok(button.y+button.height<=height+1,'Enter stays above the fold at '+width+'×'+height);
    await capture(page,`${width}x${height}-text${fontScale}-portada`);
    await page.locator('#welcomeEnter').click();
    const gutter=await page.locator('.shell').evaluate(el=>parseFloat(getComputedStyle(el).paddingLeft));
